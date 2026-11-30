@@ -12,8 +12,8 @@ const CONFIG = {
   // Supabase do app nativo. A chave é a pública (publishable): só consegue inserir na lista.
   supabaseUrl: "https://anigilofkelhclltbdgq.supabase.co",
   supabaseKey: "sb_publishable_3b7Ce_BBNUm1gb6FS26tBg_IWMfCEjJ",
-  // PostHog: o mesmo projeto do app, só para contar visitas e inscrições (nunca manda o e-mail).
-  posthogKey: "phc_BzRbhQh9iEO2K6Y5mr5Jvddfbk3HO1pFoVNc2YnHnNn",
+  // PostHog: o projeto do app nativo ("MyLifestyle App", 772785), só para contar visitas e inscrições (nunca manda o e-mail).
+  posthogKey: "phc_m5cDyyeiATz9abtxbst9QKcgx6yHfVsg9rHNjaBhjRCu",
   pageVersion: "site_2026_11",
 };
 

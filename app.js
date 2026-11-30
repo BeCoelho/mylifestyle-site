@@ -1,0 +1,207 @@
+/* MyLifestyle · landing (mylifestyle.pro)
+ *
+ * Antes do lançamento, os botões levam ao campo de e-mail ("Get notified") e o e-mail vai para a
+ * tabela `waitlist` do Supabase do app (migration B24 no repo mylifestyle-app). No dia do lançamento,
+ * basta preencher `appStoreUrl` abaixo: a página troca a lista de espera pelos botões da App Store.
+ */
+const CONFIG = {
+  // No lançamento: "https://apps.apple.com/app/idXXXXXXXXXX". Enquanto for null, a página é lista de espera.
+  appStoreUrl: null,
+  // Se um dia sair no Android: "https://play.google.com/store/apps/details?id=...".
+  playStoreUrl: null,
+  // Supabase do app nativo. A chave é a pública (publishable): só consegue inserir na lista.
+  supabaseUrl: "https://anigilofkelhclltbdgq.supabase.co",
+  supabaseKey: "sb_publishable_3b7Ce_BBNUm1gb6FS26tBg_IWMfCEjJ",
+  // PostHog: o mesmo projeto do app, só para contar visitas e inscrições (nunca manda o e-mail).
+  posthogKey: "phc_BzRbhQh9iEO2K6Y5mr5Jvddfbk3HO1pFoVNc2YnHnNn",
+  pageVersion: "site_2026_11",
+};
+
+const isStore = Boolean(CONFIG.appStoreUrl);
+document.documentElement.dataset.mode = isStore ? "store" : "waitlist";
+
+/* ---------- PostHog (carrega depois da página, sem travar a pintura) ---------- */
+function loadPostHog() {
+  if (!CONFIG.posthogKey) return;
+  // Snippet oficial do posthog-js (versão curta).
+  !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once identify reset opt_out_capturing opt_in_capturing get_distinct_id".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+  window.posthog.init(CONFIG.posthogKey, { api_host: "https://us.i.posthog.com", person_profiles: "identified_only" });
+  window.posthog.register({ landing_page_version: CONFIG.pageVersion });
+}
+function track(event, props) {
+  try { window.posthog && window.posthog.capture(event, Object.assign({ page_version: CONFIG.pageVersion }, props || {})); } catch (_) { /* sem analytics, segue */ }
+}
+
+/* ---------- De onde a pessoa veio (utm do anúncio), guardado na sessão ---------- */
+function referrerHost() {
+  try {
+    const host = document.referrer ? new URL(document.referrer).hostname : "";
+    return host && host !== location.hostname ? host : null;
+  } catch (_) { return null; }
+}
+
+function attribution() {
+  let saved = {};
+  try { saved = JSON.parse(sessionStorage.getItem("ml_attr") || "{}"); } catch (_) { saved = {}; }
+  const params = new URLSearchParams(location.search);
+  const next = {
+    source: params.get("utm_source") || saved.source || referrerHost() || null,
+    campaign: params.get("utm_campaign") || saved.campaign || null,
+  };
+  try { sessionStorage.setItem("ml_attr", JSON.stringify(next)); } catch (_) { /* armazenamento bloqueado */ }
+  return next;
+}
+
+/* ---------- Lista de espera ---------- */
+const EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+
+async function joinWaitlist(email, place) {
+  const attr = attribution();
+  const headers = { "Content-Type": "application/json", apikey: CONFIG.supabaseKey, Prefer: "return=minimal" };
+  if (!CONFIG.supabaseKey.startsWith("sb_")) headers.Authorization = "Bearer " + CONFIG.supabaseKey;
+  const res = await fetch(CONFIG.supabaseUrl + "/rest/v1/waitlist", {
+    method: "POST",
+    headers,
+    body: JSON.stringify({
+      email,
+      language: (navigator.language || "").slice(0, 10) || null,
+      source: attr.source ? String(attr.source).slice(0, 100) : null,
+      campaign: attr.campaign ? String(attr.campaign).slice(0, 100) : null,
+      page: (location.pathname + "#" + place).slice(0, 200),
+    }),
+  });
+  if (res.status === 201 || res.status === 204) return "new";
+  if (res.status === 409) return "already";
+  throw new Error("waitlist " + res.status);
+}
+
+function setupWaitlist(form) {
+  const input = form.querySelector("input[type=email]");
+  const button = form.querySelector("button[type=submit]");
+  const msg = form.querySelector(".form-msg");
+  const place = form.dataset.place || "form";
+  const say = (text, kind) => { msg.textContent = text; msg.className = "form-msg" + (kind ? " " + kind : ""); };
+
+  input.addEventListener("input", () => { input.removeAttribute("aria-invalid"); if (msg.classList.contains("err")) say(""); });
+
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const email = input.value.trim();
+    if (!EMAIL_RE.test(email)) {
+      input.setAttribute("aria-invalid", "true");
+      say("Check your email address.", "err");
+      input.focus();
+      return;
+    }
+    button.disabled = true;
+    say("Saving…");
+    try {
+      const result = await joinWaitlist(email, place);
+      form.classList.add("done");
+      say(result === "already" ? "You're already on the list. See you on launch day." : "You're on the list. We'll email you on launch day.", "ok");
+      track("waitlist_joined", { place, already: result === "already" });
+      // As duas caixas (topo e fim) ficam com a mesma resposta.
+      document.querySelectorAll("form.waitlist").forEach((other) => {
+        if (other === form) return;
+        other.classList.add("done");
+        const m = other.querySelector(".form-msg");
+        m.textContent = msg.textContent; m.className = msg.className;
+      });
+    } catch (_) {
+      say("Something went wrong. Try again in a moment.", "err");
+      track("waitlist_failed", { place });
+    } finally {
+      button.disabled = false;
+    }
+  });
+}
+
+/* ---------- Botões da loja (depois do lançamento) ---------- */
+function storeUrl() {
+  const ua = navigator.userAgent || "";
+  if (/android/i.test(ua) && CONFIG.playStoreUrl) return CONFIG.playStoreUrl;
+  return CONFIG.appStoreUrl;
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  const root = document.body;
+  attribution();
+
+  if (isStore) {
+    const url = storeUrl();
+    document.querySelectorAll(".js-store").forEach((a) => {
+      a.href = url;
+      a.rel = "noopener";
+      a.addEventListener("click", () => track("landing_store_clicked", { store: url.includes("apple.com") ? "app_store" : "play" }));
+    });
+    document.querySelectorAll(".js-cta").forEach((a) => { a.href = url; });
+  } else {
+    document.querySelectorAll("form.waitlist").forEach(setupWaitlist);
+    // "Get notified" do topo da página: rola até a caixa de e-mail mais próxima e põe o cursor nela.
+    document.querySelectorAll(".js-cta").forEach((a) => {
+      a.addEventListener("click", (event) => {
+        event.preventDefault();
+        track("landing_cta_clicked", { from: a.closest("header") ? "nav" : "section" });
+        const target = document.getElementById("email-final");
+        target.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" });
+        setTimeout(() => target.focus({ preventScroll: true }), 400);
+      });
+    });
+  }
+
+  /* Vídeo do topo: o pôster pinta primeiro e o arquivo só baixa quando o vídeo aparece na tela. Com
+     "Reduzir movimento" ou economia de dados, não toca sozinho: mostra os controles. Começa mudo (regra
+     do navegador); a pessoa liga o som. */
+  const video = root.querySelector("#ad");
+  const sound = root.querySelector("#sound");
+  const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const saveData = Boolean(navigator.connection && navigator.connection.saveData);
+  const loadVideo = () => {
+    if (!video || video.getAttribute("src") || !video.dataset.src) return;
+    video.src = video.dataset.src;
+  };
+  if (sound && video) {
+    sound.addEventListener("click", () => {
+      loadVideo();
+      video.muted = !video.muted;
+      if (!video.muted) {
+        video.currentTime = 0;
+        const p = video.play(); if (p) p.catch(() => undefined);
+        track("landing_sound_on");
+      }
+      sound.textContent = video.muted ? "Sound on" : "Sound off";
+      sound.setAttribute("aria-pressed", String(!video.muted));
+    });
+  }
+  if (video) {
+    video.muted = true;
+    if (reduceMotion || saveData || !("IntersectionObserver" in window)) {
+      video.controls = true;
+      loadVideo();
+    } else {
+      new IntersectionObserver((entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          loadVideo();
+          const p = video.play(); if (p) p.catch(() => undefined);
+        } else if (video.getAttribute("src")) {
+          video.pause();
+        }
+      }, { threshold: 0.25 }).observe(video);
+    }
+  }
+
+  /* As seções aparecem uma vez, de leve. */
+  const reveals = root.querySelectorAll(".reveal");
+  if (reduceMotion || !("IntersectionObserver" in window)) {
+    reveals.forEach((n) => n.classList.add("in"));
+  } else {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+    }, { rootMargin: "0px 0px -8% 0px" });
+    reveals.forEach((n) => io.observe(n));
+  }
+
+  // PostHog depois do resto, pra não disputar a primeira pintura.
+  const start = () => { loadPostHog(); track("landing_viewed", { mode: isStore ? "store" : "waitlist" }); };
+  if ("requestIdleCallback" in window) requestIdleCallback(start, { timeout: 2500 }); else setTimeout(start, 1200);
+});

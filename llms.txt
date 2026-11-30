@@ -1,0 +1,11 @@
+# MyLifestyle
+
+> Pick a ready-made guide, check off your day in a few taps and watch every area of your life grow. Coming soon to iPhone.
+
+MyLifestyle is a habit app with short, ready-made protocols for health, work, study, mind, social life and more. You check off daily tasks, keep a streak and see your progress over time.
+
+## Pages
+
+- [Home](https://mylifestyle.pro/): What MyLifestyle is and how to join the launch list.
+- [Terms and privacy](https://mylifestyle.pro/privacy/): Terms of use and privacy policy (Portuguese).
+- [Support](https://mylifestyle.pro/support/): How to get help, delete your account or export your data.

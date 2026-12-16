@@ -249,7 +249,7 @@ function page(t) {
   const featBand = (f, i) => `<section class="band feat pal-${P.f[i]}${i % 2 ? ' flip' : ''}" id="${f.id}">
   <div class="wrap feat-in">
     <div class="feat-art reveal">${phone(f.img, 'tilt')}</div>
-    <div class="feat-copy reveal">
+    <div class="feat-copy reveal stagger">
       <p class="kick">${f.kick}</p>
       <h2>${f.h}</h2>
       <p class="lead">${f.p}</p>
@@ -260,7 +260,7 @@ ${f.li.map((x) => `        <li><i>${ICON.check}</i>${x}</li>`).join('\n')}
   </div>
 </section>
 `;
-  const head = (kick, h, lead, cls = '') => `<div class="head ${cls} reveal"><p class="kick">${kick}</p><h2>${h}</h2>${lead ? `<p class="lead">${lead}</p>` : ''}</div>`;
+  const head = (kick, h, lead, cls = '') => `<div class="head ${cls} reveal stagger"><p class="kick">${kick}</p><h2>${h}</h2>${lead ? `<p class="lead">${lead}</p>` : ''}</div>`;
   const badge = `<a class="store-badge js-store only-store" href="#"><img src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/${en ? 'en-us' : 'pt-br'}" alt="${t.badgeAlt}" width="168" height="56"></a>`;
   const cta = (label, place, extra = '') => `<a class="btn btn-primary magnetic js-cta only-waitlist${extra}" href="#lista" data-place="${place}"><span>${label}</span></a>${badge}`;
   const form = (place) => `<form class="waitlist only-waitlist" data-place="${place}" novalidate>
@@ -308,6 +308,7 @@ ${f.li.map((x) => `        <li><i>${ICON.check}</i>${x}</li>`).join('\n')}
      molde e rode "node tools/landing.js .". As telas em assets/app/tela-*.webp são capturas do app (repo do app,
      midia/landing/). -->
 <header class="nav pal-${P.hero}" data-top="${P.hero}" data-stuck="${P.stuck}">
+  <div class="read-bar" aria-hidden="true"></div>
   <div class="wrap nav-in">
     <a class="brand" href="#topo" aria-label="MyLifestyle"><span class="mark">${LOGO()}</span><span class="wordmark"><span class="w-my">My</span><span class="w-life">Lifestyle</span></span></a>
     <nav class="nav-links" aria-label="${en ? 'Sections' : 'Seções'}">
@@ -324,14 +325,15 @@ ${f.li.map((x) => `        <li><i>${ICON.check}</i>${x}</li>`).join('\n')}
 <main id="topo">
 
 <section class="band hero pal-${P.hero}">
+  <div class="hero-fx" aria-hidden="true"><span class="glow g1"></span><span class="glow g2"></span><span class="dots"></span></div>
   <div class="wrap hero-in">
     <div class="hero-copy">
-      <p class="kick"><span class="only-waitlist">${t.kick}</span><span class="only-store">${t.kickStore}</span></p>
-      <h1 class="wordmark"><span class="w-my">My</span><span class="w-life">Lifestyle</span></h1>
-      <p class="tagline">${t.tagline.replace('. ', '.<br>')}</p>
-      <p class="lead">${t.lead}</p>
-      <div class="cta-row left">${cta(t.heroCta, 'hero', ' btn-lg')}</div>
-      <p class="fine">${t.heroFine}</p>
+      <p class="kick ld" style="--d:0"><span class="only-waitlist">${t.kick}</span><span class="only-store">${t.kickStore}</span></p>
+      <h1 class="wordmark"><span class="w-my ld" style="--d:1">My</span><span class="w-life ld" style="--d:2">Lifestyle</span></h1>
+      <p class="tagline ld" style="--d:3">${t.tagline.replace('. ', '.<br>')}</p>
+      <p class="lead ld" style="--d:4">${t.lead}</p>
+      <div class="cta-row left ld" style="--d:5">${cta(t.heroCta, 'hero', ' btn-lg')}</div>
+      <p class="fine ld" style="--d:6">${t.heroFine}</p>
     </div>
     <div class="hero-phones">
       ${phone('postar', 'side left', false)}
@@ -357,7 +359,7 @@ ${featBand(t.feats[0], 0)}
 <section class="band intro pal-${P.intro}" id="inicio">
   <div class="wrap">
     ${head(t.introKick, t.introH, t.introLead)}
-    <ul class="tasks reveal">
+    <ul class="tasks reveal stagger">
 ${t.tasks.map(([task, a]) => `      <li><i style="background:${AREA_COLOR[a]}"></i>${task}</li>`).join('\n')}
     </ul>
   </div>
@@ -369,7 +371,7 @@ ${t.feats.slice(1).map((f, i) => featBand(f, i + 1)).join('\n')}
 <section class="band post pal-${P.post}" id="postar">
   <div class="wrap">
     ${head(t.postKick, t.postH, t.postLead)}
-    <div class="posts reveal">
+    <div class="posts reveal stagger">
 ${t.posts.map(([img, alt]) => `      <figure class="tilt"><img src="${art(img)}" alt="${alt}" width="600" height="995" loading="lazy"></figure>`).join('\n')}
     </div>
     <!-- O VÍDEO DE DEMONSTRAÇÃO. Quando estiver pronto: salve em assets/demo.mp4 (e um pôster em assets/demo.jpg) e troque o
@@ -390,7 +392,7 @@ ${t.posts.map(([img, alt]) => `      <figure class="tilt"><img src="${art(img)}"
 <section class="band more pal-${P.more}">
   <div class="wrap">
     ${head(t.moreKick, t.moreH)}
-    <ul class="more-grid reveal">
+    <ul class="more-grid reveal stagger">
 ${t.more.map(([h, p]) => `      <li><h3>${h}</h3><p>${p}</p></li>`).join('\n')}
     </ul>
   </div>
@@ -399,7 +401,7 @@ ${t.more.map(([h, p]) => `      <li><h3>${h}</h3><p>${p}</p></li>`).join('\n')}
 <section class="band sci pal-${P.sci}">
   <div class="wrap">
     ${head(t.sciKick, t.sciH)}
-    <div class="sci-grid reveal">
+    <div class="sci-grid reveal stagger">
 ${t.sci.map(([fig, say, cite]) => `      <div class="sci-card"><p class="fig">${fig}</p><p>${say}</p><cite>${cite}</cite></div>`).join('\n')}
     </div>
     <p class="fine center">${t.sciNote}</p>
@@ -409,7 +411,7 @@ ${t.sci.map(([fig, say, cite]) => `      <div class="sci-card"><p class="fig">${
 <section class="band faq-band pal-${P.faq}" id="perguntas">
   <div class="wrap narrow">
     ${head(t.faqKick, t.faqH)}
-    <div class="faq reveal">
+    <div class="faq reveal stagger">
 ${t.faq.map(([q, a]) => `      <details><summary>${q}<i>${ICON.plus}</i></summary><p>${a}</p></details>`).join('\n')}
     </div>
     <div class="help reveal">
@@ -424,7 +426,7 @@ ${t.faq.map(([q, a]) => `      <details><summary>${q}<i>${ICON.plus}</i></summar
 </section>
 
 <section class="band final pal-${P.final}" id="lista">
-  <div class="wrap reveal">
+  <div class="wrap reveal stagger">
     <span class="app-icon" aria-hidden="true">${LOGO()}</span>
     <h2>${t.finalH}</h2>
     <p class="lead only-waitlist">${t.finalLead}</p>

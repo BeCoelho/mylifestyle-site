@@ -36,6 +36,7 @@
      molde e rode "node tools/landing.js .". As telas em assets/app/tela-*.webp são capturas do app (repo do app,
      midia/landing/). -->
 <header class="nav pal-black" data-top="black" data-stuck="black">
+  <div class="read-bar" aria-hidden="true"></div>
   <div class="wrap nav-in">
     <a class="brand" href="#topo" aria-label="MyLifestyle"><span class="mark"><svg viewBox="0 0 803 424" aria-hidden="true"><path fill="#FAFAFA" d="M 374 30 L 352 20 L 230 20 L 215 25 L 203 36 L 21 374 L 20 383 L 26 396 L 37 402 L 156 402 L 168 397 L 177 387 L 268 215 L 282 206 L 292 209 L 298 215 L 378 337 L 387 341 L 394 336 L 470 205 L 475 187 L 471 171 Z"/><path fill="#2BD475" d="M 726 24 L 715 20 L 619 20 L 602 26 L 594 34 L 489 205 L 397 365 L 393 384 L 402 398 L 413 403 L 714 403 L 727 399 L 738 389 L 780 312 L 782 302 L 778 291 L 764 282 L 633 282 L 622 271 L 622 262 L 734 50 L 735 38 Z"/></svg></span><span class="wordmark"><span class="w-my">My</span><span class="w-life">Lifestyle</span></span></a>
     <nav class="nav-links" aria-label="Seções">
@@ -52,14 +53,15 @@
 <main id="topo">
 
 <section class="band hero pal-black">
+  <div class="hero-fx" aria-hidden="true"><span class="glow g1"></span><span class="glow g2"></span><span class="dots"></span></div>
   <div class="wrap hero-in">
     <div class="hero-copy">
-      <p class="kick"><span class="only-waitlist">Chega no iPhone · janeiro de 2027</span><span class="only-store">Já no iPhone</span></p>
-      <h1 class="wordmark"><span class="w-my">My</span><span class="w-life">Lifestyle</span></h1>
-      <p class="tagline">Todas as áreas da sua vida.<br>Enfim num lugar só.</p>
-      <p class="lead">Corpo, estudos, trabalho, dinheiro e rotina num app só. Marque o dia em poucos toques, veja cada área crescer e, enfim, veja você evoluir.</p>
-      <div class="cta-row left"><a class="btn btn-primary magnetic js-cta only-waitlist btn-lg" href="#lista" data-place="hero"><span>Me avise no lançamento</span></a><a class="store-badge js-store only-store" href="#"><img src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/pt-br" alt="Baixar na App Store" width="168" height="56"></a></div>
-      <p class="fine">iPhone · English e Português (Brasil)</p>
+      <p class="kick ld" style="--d:0"><span class="only-waitlist">Chega no iPhone · janeiro de 2027</span><span class="only-store">Já no iPhone</span></p>
+      <h1 class="wordmark"><span class="w-my ld" style="--d:1">My</span><span class="w-life ld" style="--d:2">Lifestyle</span></h1>
+      <p class="tagline ld" style="--d:3">Todas as áreas da sua vida.<br>Enfim num lugar só.</p>
+      <p class="lead ld" style="--d:4">Corpo, estudos, trabalho, dinheiro e rotina num app só. Marque o dia em poucos toques, veja cada área crescer e, enfim, veja você evoluir.</p>
+      <div class="cta-row left ld" style="--d:5"><a class="btn btn-primary magnetic js-cta only-waitlist btn-lg" href="#lista" data-place="hero"><span>Me avise no lançamento</span></a><a class="store-badge js-store only-store" href="#"><img src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/pt-br" alt="Baixar na App Store" width="168" height="56"></a></div>
+      <p class="fine ld" style="--d:6">iPhone · English e Português (Brasil)</p>
     </div>
     <div class="hero-phones">
       <figure class="phone side left"><img src="../assets/app/tela-postar.webp" alt="Postar progresso: o adesivo da sequência de 34 dias numa foto, pronto pro story" width="750" height="1631"></figure>
@@ -71,7 +73,7 @@
 
 <section class="band dark pal-emerald" id="recursos">
   <div class="wrap">
-    <div class="head  reveal"><p class="kick">Widgets</p><h2>Widgets que <em>marcam por você.</em></h2><p class="lead">Marque uma tarefa, veja a sua sequência e descubra o seu dia mais fraco direto na tela inicial e na tela bloqueada.</p></div>
+    <div class="head  reveal stagger"><p class="kick">Widgets</p><h2>Widgets que <em>marcam por você.</em></h2><p class="lead">Marque uma tarefa, veja a sua sequência e descubra o seu dia mais fraco direto na tela inicial e na tela bloqueada.</p></div>
     <div class="widget-stage reveal">
       <img class="widget-img w-left" src="../assets/app/widget-sequencia-pequeno.webp" alt="O widget Sequência: 34 dias, feito hoje" width="489" height="490" loading="lazy">
       <figure class="phone tilt"><img src="../assets/app/tela-widgets.webp" alt="A tela inicial do iPhone com os widgets Constância, Sequência, Padrões e do protocolo" width="750" height="1631" loading="lazy"></figure>
@@ -83,7 +85,7 @@
 <section class="band feat pal-white" id="progresso">
   <div class="wrap feat-in">
     <div class="feat-art reveal"><figure class="phone tilt"><img src="../assets/app/tela-progresso.webp" alt="Progresso: 120 tarefas nos últimos 30 dias, por área, e um padrão que o app achou" width="750" height="1631" loading="lazy"></figure></div>
-    <div class="feat-copy reveal">
+    <div class="feat-copy reveal stagger">
       <p class="kick">Progresso</p>
       <h2>Veja cada área <em>crescer.</em></h2>
       <p class="lead">Tudo o que você marca se soma. O Progresso mostra cada área andando, e o app aprende os seus padrões: qual tarefa puxa um dia bom.</p>
@@ -98,8 +100,8 @@
 
 <section class="band intro pal-mint" id="inicio">
   <div class="wrap">
-    <div class="head  reveal"><p class="kick">Início</p><h2>O seu dia inteiro. <em>Numa tela só.</em></h2><p class="lead">Corpo, foco, trabalho, estudos, dinheiro e rotina: as tarefas de hoje de todas as áreas numa lista só, cada uma marcada num toque.</p></div>
-    <ul class="tasks reveal">
+    <div class="head  reveal stagger"><p class="kick">Início</p><h2>O seu dia inteiro. <em>Numa tela só.</em></h2><p class="lead">Corpo, foco, trabalho, estudos, dinheiro e rotina: as tarefas de hoje de todas as áreas numa lista só, cada uma marcada num toque.</p></div>
+    <ul class="tasks reveal stagger">
       <li><i style="background:#FB923C"></i>Sem açúcar depois das 18h</li>
       <li><i style="background:#818CF8"></i>2h de trabalho focado</li>
       <li><i style="background:#B5A3F2"></i>Ler todo dia</li>
@@ -115,7 +117,7 @@
 <section class="band feat pal-white flip" id="protocolos">
   <div class="wrap feat-in">
     <div class="feat-art reveal"><figure class="phone tilt"><img src="../assets/app/tela-protocolos.webp" alt="Protocolos: 3 de 4 ativos, cada um com o seu ritmo" width="750" height="1631" loading="lazy"></figure></div>
-    <div class="feat-copy reveal">
+    <div class="feat-copy reveal stagger">
       <p class="kick">Protocolos</p>
       <h2>Prontos ou seus. <em>Até 4 ao mesmo tempo.</em></h2>
       <p class="lead">Um protocolo por área, com tarefas do dia, metas da semana e uma duração. Comece de um pronto ou monte o seu, e veja o ritmo de cada um num relance.</p>
@@ -131,7 +133,7 @@
 <section class="band feat pal-mint" id="sequencia">
   <div class="wrap feat-in">
     <div class="feat-art reveal"><figure class="phone tilt"><img src="../assets/app/tela-progresso-total.webp" alt="Progresso: uma sequência de 34 dias e um total de 227 tarefas que só sobe" width="750" height="1631" loading="lazy"></figure></div>
-    <div class="feat-copy reveal">
+    <div class="feat-copy reveal stagger">
       <p class="kick">Sequência</p>
       <h2>Perdeu um dia? <em>Nada zera.</em></h2>
       <p class="lead">O seu total só sobe. O escudo da semana cobre um dia perdido, e um dia ruim não apaga a sua sequência.</p>
@@ -147,7 +149,7 @@
 <section class="band feat pal-white flip" id="cartoes">
   <div class="wrap feat-in">
     <div class="feat-art reveal"><figure class="phone tilt"><img src="../assets/app/tela-carteira.webp" alt="Concluídos: o cartão Morning routine em Aço, 65% de ritmo" width="750" height="1631" loading="lazy"></figure></div>
-    <div class="feat-copy reveal">
+    <div class="feat-copy reveal stagger">
       <p class="kick">Concluídos</p>
       <h2>Terminou um protocolo? <em>O cartão é seu.</em></h2>
       <p class="lead">Cada protocolo concluído vira um cartão de metal com o seu ritmo. As tarefas que você mantém viram hábitos que você coleciona.</p>
@@ -162,8 +164,8 @@
 
 <section class="band post pal-black" id="postar">
   <div class="wrap">
-    <div class="head  reveal"><p class="kick">Postar progresso</p><h2>Mostre os dias <em>em que você apareceu.</em></h2><p class="lead">Os seus números de verdade na sua própria foto: a sequência, a semana ou o mês, prontos pro story.</p></div>
-    <div class="posts reveal">
+    <div class="head  reveal stagger"><p class="kick">Postar progresso</p><h2>Mostre os dias <em>em que você apareceu.</em></h2><p class="lead">Os seus números de verdade na sua própria foto: a sequência, a semana ou o mês, prontos pro story.</p></div>
+    <div class="posts reveal stagger">
       <figure class="tilt"><img src="../assets/app/sequencia.webp" alt="O adesivo Sequência: 34 dias" width="600" height="995" loading="lazy"></figure>
       <figure class="tilt"><img src="../assets/app/semana.webp" alt="O adesivo Semana: 3 de 7 dias" width="600" height="995" loading="lazy"></figure>
       <figure class="tilt"><img src="../assets/app/mes.webp" alt="O adesivo Mês" width="600" height="995" loading="lazy"></figure>
@@ -185,8 +187,8 @@
 
 <section class="band more pal-mint">
   <div class="wrap">
-    <div class="head  reveal"><p class="kick">E tem mais</p><h2>Feito pro jeito que <em>você vive de verdade.</em></h2></div>
-    <ul class="more-grid reveal">
+    <div class="head  reveal stagger"><p class="kick">E tem mais</p><h2>Feito pro jeito que <em>você vive de verdade.</em></h2></div>
+    <ul class="more-grid reveal stagger">
       <li><h3>Metas da semana</h3><p>Metas da semana, junto das tarefas do dia.</p></li>
       <li><h3>Padrões</h3><p>O dia e a hora em que você rende mais.</p></li>
       <li><h3>Hábitos</h3><p>As tarefas que você mantém viram hábitos que você coleciona.</p></li>
@@ -201,8 +203,8 @@
 
 <section class="band sci pal-emerald">
   <div class="wrap">
-    <div class="head  reveal"><p class="kick">As ideias por trás do app</p><h2>Coisas pequenas, <em>todo dia.</em></h2></div>
-    <div class="sci-grid reveal">
+    <div class="head  reveal stagger"><p class="kick">As ideias por trás do app</p><h2>Coisas pequenas, <em>todo dia.</em></h2></div>
+    <div class="sci-grid reveal stagger">
       <div class="sci-card"><p class="fig">66 dias</p><p>O tempo típico para uma ação diária ficar automática. Perder um dia não desfez nada.</p><cite>Lally et al., 2010</cite></div>
       <div class="sci-card"><p class="fig">43%</p><p>Das ações do dia a dia eram feitas por hábito, enquanto a pessoa pensava em outra coisa.</p><cite>Wood, Quinn & Kashy, 2002</cite></div>
       <div class="sci-card"><p class="fig">138 estudos</p><p>Acompanhar o próprio progresso ajudou a chegar ao objetivo, mais ainda quando ficava registrado.</p><cite>Harkin et al., 2016</cite></div>
@@ -213,8 +215,8 @@
 
 <section class="band faq-band pal-white" id="perguntas">
   <div class="wrap narrow">
-    <div class="head  reveal"><p class="kick">Perguntas frequentes</p><h2>Antes de <em>decidir.</em></h2></div>
-    <div class="faq reveal">
+    <div class="head  reveal stagger"><p class="kick">Perguntas frequentes</p><h2>Antes de <em>decidir.</em></h2></div>
+    <div class="faq reveal stagger">
       <details><summary>Quando lança?<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></i></summary><p>Em janeiro de 2027, no iPhone, em inglês e em português, nos EUA e no Brasil. Deixe o seu e-mail e a gente avisa no dia do lançamento.</p></details>
       <details><summary>É um app de treino?<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></i></summary><p>Não. A academia é uma área entre várias: saúde, foco, trabalho, estudos, dinheiro e rotina. Cada protocolo é feito em volta de uma meta numa delas.</p></details>
       <details><summary>O que é um protocolo?<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></i></summary><p>Um conjunto de tarefas do dia e metas da semana para uma área da sua vida, como corpo, estudos ou dinheiro, com um objetivo e uma duração: 7 dias, 30 dias ou mais, ou contínuo. Dá pra ter até 4 ativos ao mesmo tempo.</p></details>
@@ -239,7 +241,7 @@
 </section>
 
 <section class="band final pal-black" id="lista">
-  <div class="wrap reveal">
+  <div class="wrap reveal stagger">
     <span class="app-icon" aria-hidden="true"><svg viewBox="0 0 803 424" aria-hidden="true"><path fill="#FAFAFA" d="M 374 30 L 352 20 L 230 20 L 215 25 L 203 36 L 21 374 L 20 383 L 26 396 L 37 402 L 156 402 L 168 397 L 177 387 L 268 215 L 282 206 L 292 209 L 298 215 L 378 337 L 387 341 L 394 336 L 470 205 L 475 187 L 471 171 Z"/><path fill="#2BD475" d="M 726 24 L 715 20 L 619 20 L 602 26 L 594 34 L 489 205 L 397 365 L 393 384 L 402 398 L 413 403 L 714 403 L 727 399 L 738 389 L 780 312 L 782 302 L 778 291 L 764 282 L 633 282 L 622 271 L 622 262 L 734 50 L 735 38 Z"/></svg></span>
     <h2>Baixe o MyLifestyle.</h2>
     <p class="lead only-waitlist">Chega no iPhone em janeiro. Deixe o seu e-mail e a gente avisa no dia do lançamento. Um e-mail só, mais nada.</p>

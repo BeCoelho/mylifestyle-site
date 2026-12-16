@@ -297,15 +297,64 @@ document.addEventListener("DOMContentLoaded", () => {
     onScroll();
   }
 
-  /* As seções aparecem uma vez, de leve. */
+  /* As seções aparecem uma vez, ao rolar. Nos .stagger os filhos entram um depois do outro (--i, os 8 primeiros);
+     nas listas de ✓ cada linha tem o seu --j. */
+  root.querySelectorAll(".reveal.stagger").forEach((box) => Array.from(box.children).forEach((c, i) => c.style.setProperty("--i", Math.min(i, 7))));
+  root.querySelectorAll(".ticks").forEach((ul) => Array.from(ul.children).forEach((li, j) => li.style.setProperty("--j", j)));
   const reveals = root.querySelectorAll(".reveal");
+  const countUp = (box) => box.querySelectorAll(".fig").forEach((el) => {
+    // "66 days", "43%", "138 studies": o número sobe de 0 até ele, o resto do texto fica.
+    const m = el.textContent.match(/^(\D*)(\d+)(.*)$/);
+    if (!m || reduceMotion) return;
+    const [, pre, num, post] = m, end = +num, t0 = performance.now(), dur = 1400;
+    el.setAttribute("aria-label", el.textContent);
+    const step = (t) => { const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 4); el.textContent = pre + Math.round(end * e) + post; if (k < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  });
   if (reduceMotion || !("IntersectionObserver" in window)) {
     reveals.forEach((n) => n.classList.add("in"));
   } else {
     const io = new IntersectionObserver((entries) => {
-      entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
-    }, { rootMargin: "0px 0px -8% 0px" });
+      entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        e.target.classList.add("in"); io.unobserve(e.target);
+        if (e.target.classList.contains("sci-grid")) countUp(e.target);
+      });
+    }, { rootMargin: "0px 0px -12% 0px" });
     reveals.forEach((n) => io.observe(n));
+  }
+
+  /* Profundidade ao rolar: o topo põe --s (quanto rolou, até a altura dele) e as camadas andam em velocidades
+     diferentes no CSS; os iPhones dos recursos e os widgets andam um pouco mais devagar que a página (data-par);
+     a barra da nav enche com --sp. Um quadro por vez, só quando rola. */
+  const hero = root.querySelector(".hero");
+  const par = Array.from(root.querySelectorAll(".feat-art, .w-left, .w-right")).map((el) => ({ el, k: el.classList.contains("w-left") ? .1 : el.classList.contains("w-right") ? -.06 : .07 }));
+  let ticking = false;
+  const paint = () => {
+    ticking = false;
+    const y = scrollY, vh = innerHeight, max = document.documentElement.scrollHeight - vh;
+    document.documentElement.style.setProperty("--sp", max > 0 ? (y / max).toFixed(4) : 0);
+    if (reduceMotion) return;
+    if (hero) hero.style.setProperty("--s", Math.min(y, hero.offsetHeight));
+    par.forEach(({ el, k }) => {
+      const r = el.getBoundingClientRect();
+      if (r.bottom < -200 || r.top > vh + 200) return;
+      el.style.setProperty("--py", ((r.top + r.height / 2 - vh / 2) * -k).toFixed(1) + "px");
+    });
+  };
+  addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(paint); } }, { passive: true });
+  addEventListener("resize", paint, { passive: true });
+  paint();
+
+  /* Com mouse, os iPhones do topo inclinam alguns graus pro lado do cursor (até 6° de lado, 4° de cima). */
+  if (hero && !reduceMotion && matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    const stage = hero.querySelector(".hero-phones");
+    hero.addEventListener("pointermove", (e) => {
+      const r = hero.getBoundingClientRect();
+      stage.style.setProperty("--hx", (((e.clientX - r.left) / r.width - .5) * 12).toFixed(2) + "deg");
+      stage.style.setProperty("--hy", (((e.clientY - r.top) / r.height - .5) * -8).toFixed(2) + "deg");
+    });
+    hero.addEventListener("pointerleave", () => { stage.style.setProperty("--hx", "0deg"); stage.style.setProperty("--hy", "0deg"); });
   }
 
   /* Os três efeitos de mouse (dono, 16/12): só com mouse fino e sem "Reduzir movimento". No toque, nada se mexe. */

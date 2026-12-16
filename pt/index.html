@@ -3,16 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
   <title>MyLifestyle · Todas as áreas da sua vida, enfim num lugar só</title>
   <meta name="description" content="Protocolos prontos pra saúde, foco, trabalho, estudos, dinheiro e rotina. Marque o dia em poucos toques e veja o progresso que você não via. Em breve no iPhone.">
-  <meta name="theme-color" content="#09090B">
   <link rel="canonical" href="https://mylifestyle.pro/pt/">
   <link rel="alternate" hreflang="en" href="https://mylifestyle.pro/">
   <link rel="alternate" hreflang="pt-BR" href="https://mylifestyle.pro/pt/">
   <link rel="alternate" hreflang="x-default" href="https://mylifestyle.pro/">
   <link rel="icon" href="../favicon.ico">
   <link rel="apple-touch-icon" href="../apple-touch-icon.png">
-  <!-- No lançamento: descomentar e trocar o id pelo da App Store (6845577481 no App Store Connect; conferir o id público).
+  <!-- No lançamento: descomentar e trocar o id pelo público da App Store (o do App Store Connect é 6845577481; conferir).
   <meta name="apple-itunes-app" content="app-id=0000000000">
   -->
   <meta property="og:title" content="MyLifestyle · Todas as áreas da sua vida, enfim num lugar só">
@@ -24,171 +24,282 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700..800&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=JetBrains+Mono:wght@500&display=swap">
   <link rel="stylesheet" href="../styles.css">
   <script defer src="../app.js"></script>
 </head>
 <body>
 <a class="skip" href="#topo">Pular para o conteúdo</a>
+<div class="cursor-light" aria-hidden="true"></div>
 
-<!-- Gerado por um molde só nas duas línguas (en na raiz, pt-BR em /pt/). Mudou um, mude o outro.
-     Dez/2026: a página conta o app nativo como a página da loja (docs/lojas/PAGINA_DA_LOJA_2026-12.md no
-     repositório do app): as 6 áreas, protocolos com fonte, escudo, Progresso e Padrões, Concluídos, Estúdio
-     e widgets. Sem preço. As telas em assets/app/ são provisórias: trocar pelas da conta de demonstração. -->
+<!-- Gerado por tools/landing.js nas duas línguas (en na raiz, pt-BR em /pt/). Não edite este arquivo: mude o
+     molde e rode "node tools/landing.js .". As telas em assets/app/ são provisórias: trocar pelas da conta de
+     demonstração, as mesmas das capturas da loja. -->
 <header class="nav">
   <div class="pill">
     <a class="brand" href="#topo" aria-label="MyLifestyle"><svg viewBox="0 0 803 424" aria-hidden="true"><path fill="#FAFAFA" d="M 374 30 L 352 20 L 230 20 L 215 25 L 203 36 L 21 374 L 20 383 L 26 396 L 37 402 L 156 402 L 168 397 L 177 387 L 268 215 L 282 206 L 292 209 L 298 215 L 378 337 L 387 341 L 394 336 L 470 205 L 475 187 L 471 171 Z"/><path fill="#2BD475" d="M 726 24 L 715 20 L 619 20 L 602 26 L 594 34 L 489 205 L 397 365 L 393 384 L 402 398 L 413 403 L 714 403 L 727 399 L 738 389 L 780 312 L 782 302 L 778 291 L 764 282 L 633 282 L 622 271 L 622 262 L 734 50 L 735 38 Z"/></svg><span>MyLifestyle</span></a>
     <nav class="nav-links" aria-label="Seções">
       <a href="#como-funciona">Como funciona</a>
-      <a href="#areas">Áreas</a>
-      <a href="#widgets">Widgets</a>
+      <a href="#recursos">Recursos</a>
       <a href="#perguntas">Perguntas</a>
+      <a href="../support/">Suporte</a>
     </nav>
     <a class="lang" href="../" hreflang="en" lang="en" aria-label="English">EN</a>
-    <a class="btn btn-primary btn-sm js-cta only-waitlist" href="#lista">Me avise</a>
-    <a class="btn btn-primary btn-sm js-store only-store" href="#">Baixar</a>
+    <a class="btn btn-primary btn-sm magnetic js-cta only-waitlist" href="#lista" data-place="nav"><span>Me avise</span></a>
+    <a class="btn btn-primary btn-sm magnetic js-store only-store" href="#"><span>Baixar</span></a>
   </div>
 </header>
 
 <main id="topo">
 
 <section class="hero">
-  <div class="art" aria-hidden="true"><img src="../assets/tema-health.webp" alt="" style="left:3%;top:150px;transform:rotate(-8deg)"><img src="../assets/tema-study.webp" alt="" style="left:9%;top:380px;transform:rotate(6deg)"><img src="../assets/app/tema-cutting.png" alt="" style="left:1%;top:610px;transform:rotate(-4deg)"><img src="../assets/tema-money.webp" alt="" style="right:3%;top:160px;transform:rotate(7deg)"><img src="../assets/tema-mind.webp" alt="" style="right:10%;top:390px;transform:rotate(-6deg)"><img src="../assets/app/tema-aesthetic.png" alt="" style="right:1%;top:620px;transform:rotate(5deg)"></div>
   <div class="wrap">
+    <p class="chip"><span class="dot"></span><span class="only-waitlist">Chega no iPhone em janeiro</span><span class="only-store">Já no iPhone</span></p>
     <h1>Todas as áreas da sua vida. <em>Enfim num lugar só.</em></h1>
-    <p class="lead">Escolha um protocolo pronto, marque o seu dia em poucos toques e deixe o app mostrar o que você não via sozinho.</p>
-    <form class="waitlist only-waitlist" data-place="hero" novalidate>
-      <label class="sr-only" for="email-hero">Seu e-mail</label>
-      <input id="email-hero" type="email" name="email" placeholder="Seu e-mail" autocomplete="email" inputmode="email" required>
-      <button class="btn btn-primary" type="submit">Me avise</button>
-      <p class="form-msg" role="status" aria-live="polite"></p>
-    </form>
-    <div class="cta-row only-store"><a class="btn btn-primary btn-lg js-store" href="#">Baixar na App Store</a></div>
-    <p class="note only-waitlist">Em breve no iPhone. Mandamos um e-mail só, no dia do lançamento.</p>
-    <div class="hero-phones">
-      <div class="phone top side" aria-hidden="true"><img src="../assets/app/progresso.jpg" alt=""></div>
-      <div class="phone top"><img src="../assets/app/protocolos.jpg" alt="A tela Protocolos: três protocolos ativos de áreas diferentes, cada um com os seus dias"></div>
-      <div class="phone top side" aria-hidden="true"><img src="../assets/app/protocolo.jpg" alt=""></div>
-    </div>
+    <p class="lead">Pra quem tem muita coisa acontecendo ao mesmo tempo: corpo, estudos, trabalho, dinheiro e rotina num app só. Escolha protocolos prontos, marque o dia em poucos toques e, enfim, veja você evoluir.</p>
+    <div class="cta-row"><a class="btn btn-primary magnetic js-cta only-waitlist btn-lg" href="#lista" data-place="hero"><span>Me avise no lançamento</span></a><a class="store-badge js-store only-store" href="#"><img src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/pt-br" alt="Baixar na App Store" width="168" height="56"></a></div>
+    <p class="note only-waitlist">Um e-mail só, no dia do lançamento. Mais nada.</p>
+  </div>
+  <div class="hero-phones">
+    <figure class="phone side left tilt"><img src="../assets/app/inicio.jpg" alt="A tela Início: a sequência, a semana e as tarefas de hoje" width="390" height="844"></figure>
+    <figure class="phone center tilt"><img src="../assets/app/protocolos.jpg" alt="A tela Protocolos: três protocolos ativos de áreas diferentes" width="390" height="844"></figure>
+    <figure class="phone side right tilt"><img src="../assets/app/progresso.jpg" alt="A tela Progresso: as tarefas dos últimos 30 dias por área" width="390" height="844"></figure>
   </div>
 </section>
 
-<section class="pain">
-  <div class="wrap reveal">
-    <h2>O espelho demora pra mudar. <em>O seu progresso não precisa esperar.</em></h2>
-    <p class="lead">A maioria desiste logo antes de aparecer. O MyLifestyle põe todas as áreas numa tela só e mostra, dia a dia, que está funcionando.</p>
+<section class="block" id="o-app">
+  <div class="wrap">
+    <div class="head reveal"><p class="kick">O que é</p><h2>Um app pra <em>todas as áreas da sua vida.</em></h2><p class="lead">Treinar, estudar, o primeiro emprego ou um projeto paralelo, guardar dinheiro, uma rotina que funciona. A vida pede tudo ao mesmo tempo, e manter todas as bocas do fogão acesas faz alguma coisa ficar pra trás. O MyLifestyle põe tudo numa tela só.</p></div>
+    <div class="card spot areas-card reveal">
+      <div class="mock m-areas" aria-hidden="true">
+        <div class="area tilt" style="--c:#f97316"><img src="../assets/tema-health.webp" alt="" width="96" height="96" loading="lazy"><span>Saúde</span></div>
+        <div class="area tilt" style="--c:#a78bfa"><img src="../assets/tema-mind.webp" alt="" width="96" height="96" loading="lazy"><span>Foco</span></div>
+        <div class="area tilt" style="--c:#38bdf8"><img src="../assets/tema-work.webp" alt="" width="96" height="96" loading="lazy"><span>Trabalho</span></div>
+        <div class="area tilt" style="--c:#facc15"><img src="../assets/tema-study.webp" alt="" width="96" height="96" loading="lazy"><span>Estudos</span></div>
+        <div class="area tilt" style="--c:#2bd475"><img src="../assets/tema-money.webp" alt="" width="96" height="96" loading="lazy"><span>Dinheiro</span></div>
+        <div class="area tilt" style="--c:#f472b6"><img src="../assets/tema-grooming.webp" alt="" width="96" height="96" loading="lazy"><span>Rotina</span></div>
+      </div>
+    </div>
+    <div class="facts">
+      <div class="card spot fact reveal"><p class="fact-n">01</p><h3>Até 4 ao mesmo tempo</h3><p>Um protocolo por área. Você escolhe pra onde vai a sua energia agora.</p></div>
+      <div class="card spot fact reveal"><p class="fact-n">02</p><h3>Pronto em minutos</h3><p>Algumas perguntas e você começa. Nada pra montar, sem tutorial pesado.</p></div>
+      <div class="card spot fact reveal"><p class="fact-n">03</p><h3>Metas, não tarefinhas</h3><p>Cada protocolo tem um objetivo, uma duração e metas da semana. A ideia é avançar, não só manter a sequência.</p></div>
+    </div>
   </div>
 </section>
 
 <section class="block" id="como-funciona">
   <div class="wrap">
-    <div class="head reveal">
-      <h2>Escolha. Marque. <em>Veja somar.</em></h2>
-      <p class="lead">Fácil de começar, rápido de marcar e claro sobre se você está melhorando.</p>
-    </div>
-    <div class="rows">
-      <article class="row reveal">
-        <div class="copy">
-          <p class="kicker">Protocolos prontos</p>
-          <h2>Comece hoje. <em>Nada pra montar.</em></h2>
-          <p class="lead">Um protocolo pra cada área, de 7 dias fáceis a desafios de 30 dias. Cada tarefa diz como fazer e de onde vem a ideia.</p>
-          <ul class="ticks"><li><b>Com as fontes:</b> o estudo ou a diretriz por trás de cada hábito.</li><li><b>Vários ao mesmo tempo:</b> um por área, ou monte o seu.</li><li><b>Nem tudo é diário:</b> metas da semana, como academia 3 vezes.</li></ul>
+    <div class="head reveal"><p class="kick">Como funciona</p><h2>Escolha. Marque. <em>Veja somar.</em></h2></div>
+    <ol class="steps-rail reveal" aria-hidden="true">
+      <li>Passo 1</li>
+      <li>Passo 2</li>
+      <li>Passo 3</li>
+    </ol>
+    <div class="steps">
+      <article class="card spot tilt step reveal">
+        <p class="step-n">Passo 1</p><h3>Escolha um protocolo</h3><p>Pronto, com a origem de cada tarefa, ou o seu. Um por área, até 4 ao mesmo tempo.</p>
+        <div class="mock m-protos" aria-hidden="true">
+          <div class="mrow"><div class="mrow-top"><b>Secar</b><span class="tag" style="--c:#f97316">30 dias</span></div><i class="bar"><i style="width:40%;background:#f97316"></i></i><small>Dia 12 de 30</small></div>
+          <div class="mrow"><div class="mrow-top"><b>Trabalho focado</b><span class="tag" style="--c:#38bdf8">contínuo</span></div><i class="bar"><i style="width:72%;background:#38bdf8"></i></i><small>Dia 76</small></div>
         </div>
-        <div class="media"><div class="phone"><img src="../assets/app/protocolo.jpg" alt="Um protocolo aberto: dia 27 de 30, o ritmo e cada tarefa" loading="lazy"></div></div>
       </article>
-      <article class="row reveal">
-        <div class="copy">
-          <p class="kicker">O seu dia</p>
-          <h2>Poucos toques. <em>Um dia ruim não zera nada.</em></h2>
-          <p class="lead">A Início mostra todos os protocolos ativos numa tela só. Marque a primeira tarefa e a sequência acende.</p>
-          <ul class="ticks"><li><b>Escudo da semana:</b> perdeu um dia? Ele cobre.</li><li><b>Lembrete</b> na hora que você escolher.</li><li><b>Marcos</b> desde a primeira semana.</li></ul>
+      <article class="card spot tilt step reveal">
+        <p class="step-n">Passo 2</p><h3>Marque o seu dia</h3><p>Todas as áreas numa tela só. Poucos toques e a sequência acende.</p>
+        <div class="mock m-day" aria-hidden="true">
+          <div class="streak"><img src="../assets/chama-1.webp" alt="" width="56" height="56" loading="lazy"><b>5</b><span>dias seguidos</span></div>
+          <p class="task on"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i>Proteína em 2 refeições</p>
+          <p class="task on"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i>8.000 passos</p>
+          <p class="task"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i>25 min de estudo</p>
         </div>
-        <div class="media"><div class="phone"><img src="../assets/app/inicio.jpg" alt="A tela Início: a sequência, a semana e as tarefas de hoje" loading="lazy"></div></div>
       </article>
-      <article class="row reveal">
-        <div class="copy">
-          <p class="kicker">Progresso</p>
-          <h2>Veja o progresso <em>que você não via.</em></h2>
-          <p class="lead">Tudo o que você faz nos últimos 30 dias se soma, área por área. E o app aprende com o que você marca e quando.</p>
-          <ul class="ticks"><li><b>Padrões:</b> qual tarefa puxa um dia bom, quantas cabem, o seu dia mais fraco da semana.</li><li><b>Ritmo:</b> o calendário do que você fez, por semana, mês e ano.</li></ul>
+      <article class="card spot tilt step reveal">
+        <p class="step-n">Passo 3</p><h3>Veja o que mudou</h3><p>O Progresso soma tudo, e o app acha os seus padrões.</p>
+        <div class="mock m-prog" aria-hidden="true">
+          <p class="big">96<span> tarefas</span></p><small>últimos 30 dias</small>
+          <div class="stack"><i style="flex:38;background:#f97316"></i><i style="flex:24;background:#facc15"></i><i style="flex:21;background:#38bdf8"></i><i style="flex:13;background:#a78bfa"></i></div>
+          <ul><li><i style="background:#f97316"></i>Saúde<b>38</b></li><li><i style="background:#facc15"></i>Estudos<b>24</b></li><li><i style="background:#38bdf8"></i>Trabalho<b>21</b></li><li><i style="background:#a78bfa"></i>Foco<b>13</b></li></ul>
         </div>
-        <div class="media"><div class="phone"><img src="../assets/app/progresso.jpg" alt="A tela Progresso: as tarefas dos últimos 30 dias por área e um padrão que o app achou" loading="lazy"></div></div>
-      </article>
-      <article class="row reveal">
-        <div class="copy">
-          <p class="kicker">Concluídos</p>
-          <h2>Terminou o protocolo? <em>Fica na coleção.</em></h2>
-          <p class="lead">Os protocolos concluídos ficam em Concluídos, em cartões de metal, do Grafite ao Black. A prova do que você fez, não só um check.</p>
-        </div>
-        <div class="media"><div class="phone"><img src="../assets/app/concluidos.jpg" alt="A tela Concluídos: um protocolo terminado num cartão Grafite, 100% de ritmo" loading="lazy"></div></div>
-      </article>
-      <article class="row reveal">
-        <div class="copy">
-          <p class="kicker">Estúdio</p>
-          <h2>Poste o seu progresso. <em>Com os seus números.</em></h2>
-          <p class="lead">O Estúdio transforma os seus números reais num adesivo pra foto ou pro story: o seu dia, a sua semana ou o seu desafio.</p>
-        </div>
-        <div class="media"><div class="phone"><img src="../assets/app/estudio.jpg" alt="O Estúdio: um adesivo com os números do dia numa foto" loading="lazy"></div></div>
       </article>
     </div>
   </div>
 </section>
 
-<section class="block" id="areas">
+<section class="block" id="telas">
   <div class="wrap">
-    <div class="head reveal">
-      <h2>Seis áreas. <em>Uma tela.</em></h2>
-      <p class="lead">As áreas que a gente tenta arrumar todas de uma vez. Escolha uma pra começar e some as outras quando quiser.</p>
+    <div class="head reveal"><p class="kick">Por dentro</p><h2>Conheça <em>o app.</em></h2></div>
+  </div>
+  <div class="gallery" tabindex="0" role="region" aria-label="Por dentro">
+    <figure class="shot">
+      <div class="phone tilt"><img src="../assets/app/inicio.jpg" alt="Início: Todos os protocolos ativos numa tela só." width="390" height="844" loading="lazy"></div>
+      <figcaption><b>Início</b><span>Todos os protocolos ativos numa tela só.</span></figcaption>
+    </figure>
+    <figure class="shot">
+      <div class="phone tilt"><img src="../assets/app/protocolos.jpg" alt="Protocolos: Até 4 ao mesmo tempo, um por área." width="390" height="844" loading="lazy"></div>
+      <figcaption><b>Protocolos</b><span>Até 4 ao mesmo tempo, um por área.</span></figcaption>
+    </figure>
+    <figure class="shot">
+      <div class="phone tilt"><img src="../assets/app/protocolo.jpg" alt="Um protocolo: O seu ritmo, dia a dia." width="390" height="844" loading="lazy"></div>
+      <figcaption><b>Um protocolo</b><span>O seu ritmo, dia a dia.</span></figcaption>
+    </figure>
+    <figure class="shot">
+      <div class="phone tilt"><img src="../assets/app/progresso.jpg" alt="Progresso: Os últimos 30 dias, por área." width="390" height="844" loading="lazy"></div>
+      <figcaption><b>Progresso</b><span>Os últimos 30 dias, por área.</span></figcaption>
+    </figure>
+    <figure class="shot">
+      <div class="phone tilt"><img src="../assets/app/concluidos.jpg" alt="Concluídos: Um cartão de metal pra cada um que você termina." width="390" height="844" loading="lazy"></div>
+      <figcaption><b>Concluídos</b><span>Um cartão de metal pra cada um que você termina.</span></figcaption>
+    </figure>
+    <figure class="shot">
+      <div class="phone tilt"><img src="../assets/app/estudio.jpg" alt="Estúdio: Os seus números de verdade, prontos pra postar." width="390" height="844" loading="lazy"></div>
+      <figcaption><b>Estúdio</b><span>Os seus números de verdade, prontos pra postar.</span></figcaption>
+    </figure>
+  </div>
+  <div class="wrap"><p class="fine center">Telas da versão atual.</p></div>
+</section>
+
+<section class="block" id="recursos">
+  <div class="wrap">
+    <div class="head reveal"><p class="kick">Recursos</p><h2>Não é mais um <em>app de hábitos.</em></h2><p class="lead">Ele é feito em volta das suas metas em cada área da vida. E não é um app de treino: a academia é uma área entre várias.</p></div>
+    <div class="vs reveal">
+      <div class="card vs-other"><h3>Planners que você monta</h3><p>Horas montando páginas antes de fazer qualquer coisa.</p></div>
+      <div class="card vs-other"><h3>Apps de hábitos</h3><p>Escovar os dentes, beber água. Não as suas metas.</p></div>
+      <div class="card vs-other"><h3>Apps de treino</h3><p>Ótimos pra academia. A sua vida é mais que a academia.</p></div>
+      <div class="card spot vs-mine"><span class="brand" aria-hidden="true"><svg viewBox="0 0 803 424" aria-hidden="true"><path fill="#FAFAFA" d="M 374 30 L 352 20 L 230 20 L 215 25 L 203 36 L 21 374 L 20 383 L 26 396 L 37 402 L 156 402 L 168 397 L 177 387 L 268 215 L 282 206 L 292 209 L 298 215 L 378 337 L 387 341 L 394 336 L 470 205 L 475 187 L 471 171 Z"/><path fill="#2BD475" d="M 726 24 L 715 20 L 619 20 L 602 26 L 594 34 L 489 205 L 397 365 L 393 384 L 402 398 L 413 403 L 714 403 L 727 399 L 738 389 L 780 312 L 782 302 L 778 291 L 764 282 L 633 282 L 622 271 L 622 262 L 734 50 L 735 38 Z"/></svg></span><h3>MyLifestyle</h3><p>Protocolos prontos pra cada área, feitos em volta das suas metas, prontos em minutos.</p></div>
     </div>
-    <div class="areas">
-      <div class="area reveal"><img src="../assets/tema-health.webp" alt="" loading="lazy"><div><h3>Saúde e bem-estar</h3><p>Treino, proteína, passos, cuidado com a pele.</p></div></div>
-      <div class="area reveal"><img src="../assets/tema-mind.webp" alt="" loading="lazy"><div><h3>Foco</h3><p>Menos celular, cabeça mais leve.</p></div></div>
-      <div class="area reveal"><img src="../assets/tema-work.webp" alt="" loading="lazy"><div><h3>Trabalho e projetos</h3><p>Tempo no projeto, a próxima ação escrita.</p></div></div>
-      <div class="area reveal"><img src="../assets/tema-study.webp" alt="" loading="lazy"><div><h3>Estudos</h3><p>Blocos de estudo, questões misturadas, revisão.</p></div></div>
-      <div class="area reveal"><img src="../assets/tema-money.webp" alt="" loading="lazy"><div><h3>Dinheiro</h3><p>Guardar parte do que entra, esperar antes de comprar.</p></div></div>
-      <div class="area reveal"><img src="../assets/tema-grooming.webp" alt="" loading="lazy"><div><h3>Rotina</h3><p>Planejar o amanhã, manhã em ordem, sempre apresentável.</p></div></div>
+    <div class="bento">
+      <article class="card spot reveal">
+        <div class="mock m-src" aria-hidden="true">
+          <p class="task on"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i>Proteína em 2 refeições</p>
+          <div class="note-box"><small>Como fazer</small><p>Ponha uma palma de proteína no almoço e no jantar.</p></div>
+          <div class="note-box"><small>Por que funciona</small><p>Planos do tipo “quando X acontecer, eu faço Y” ajudaram mais do que só querer.</p><cite>Gollwitzer & Sheeran, 2006</cite></div>
+        </div>
+        <div class="copy"><h3>Pronto, e com a fonte</h3><p>Comece hoje sem montar nada. Cada tarefa diz como fazer e de onde vem a ideia.</p></div>
+      </article>
+      <article class="card spot reveal">
+        <div class="mock m-shield" aria-hidden="true">
+          <div class="week"><div class="day on"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>S</span></div><div class="day on"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>T</span></div><div class="day on"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>Q</span></div><div class="day sh"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5.5c0 4.4-3 8.2-7 9.5-4-1.3-7-5.1-7-9.5V6l7-3z" fill="currentColor"/></svg></i><span>Q</span></div><div class="day on"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>S</span></div><div class="day on"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>S</span></div><div class="day today"><i></i><span>D</span></div></div>
+          <p class="pill-tag"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5.5c0 4.4-3 8.2-7 9.5-4-1.3-7-5.1-7-9.5V6l7-3z" fill="currentColor"/></svg></i>Escudo usado</p>
+        </div>
+        <div class="copy"><h3>Um dia ruim não zera nada</h3><p>Perdeu um dia? O escudo da semana cobre, e a sua sequência continua.</p></div>
+      </article>
+      <article class="card spot reveal">
+        <div class="mock m-pat" aria-hidden="true">
+          <p class="mhead">Nos dias com treino</p>
+          <div class="cmp"><span>Com</span><i class="bar"><i style="width:82%"></i></i><b>82%</b></div>
+          <div class="cmp dim"><span>Sem</span><i class="bar"><i style="width:61%"></i></i><b>61%</b></div>
+          <small>das tarefas feitas</small>
+        </div>
+        <div class="copy"><h3>Padrões que o app acha pra você</h3><p>O app aprende com o que você marca e quando: qual tarefa puxa um dia bom e qual o seu dia mais fraco da semana.</p></div>
+      </article>
+      <article class="card spot reveal">
+        <div class="mock m-meds" aria-hidden="true">
+          <figure><img src="../assets/medalha-primeira-chama.webp" alt="" width="88" height="88" loading="lazy"><figcaption>Primeira chama</figcaption></figure>
+          <figure><img src="../assets/medalha-dia-fechado.webp" alt="" width="88" height="88" loading="lazy"><figcaption>Dia fechado</figcaption></figure>
+          <figure><img src="../assets/medalha-sete-dias-seguidos.webp" alt="" width="88" height="88" loading="lazy"><figcaption>7 seguidos</figcaption></figure>
+        </div>
+        <div class="copy"><h3>Um marco pra hoje</h3><p>Pequenas vitórias desde o 1º dia: a primeira chama, um dia fechado, 7 dias seguidos.</p></div>
+      </article>
+      <article class="card spot reveal">
+        <div class="mock m-metal" aria-hidden="true">
+          <div class="metal tilt"><span class="tier">Grafite</span><svg viewBox="0 0 803 424" aria-hidden="true"><path fill="#FAFAFA" d="M 374 30 L 352 20 L 230 20 L 215 25 L 203 36 L 21 374 L 20 383 L 26 396 L 37 402 L 156 402 L 168 397 L 177 387 L 268 215 L 282 206 L 292 209 L 298 215 L 378 337 L 387 341 L 394 336 L 470 205 L 475 187 L 471 171 Z"/><path fill="#2BD475" d="M 726 24 L 715 20 L 619 20 L 602 26 L 594 34 L 489 205 L 397 365 L 393 384 L 402 398 L 413 403 L 714 403 L 727 399 L 738 389 L 780 312 L 782 302 L 778 291 L 764 282 L 633 282 L 622 271 L 622 262 L 734 50 L 735 38 Z"/></svg><b>Secar</b><small>30 dias · 100% de ritmo</small></div>
+        </div>
+        <div class="copy"><h3>Terminou? É seu.</h3><p>Cada protocolo concluído vira um cartão de metal em Concluídos, do Grafite ao Preto.</p></div>
+      </article>
+      <article class="card spot reveal">
+        <div class="mock m-post" aria-hidden="true">
+          <img src="../assets/sticker-semana.webp" alt="" width="160" height="160" loading="lazy">
+          <img src="../assets/sticker-hoje.webp" alt="" width="160" height="160" loading="lazy">
+        </div>
+        <div class="copy"><h3>Poste seus números de verdade</h3><p>O Estúdio transforma os seus números num adesivo pra foto ou pro story.</p></div>
+      </article>
+      <article class="card spot wide reveal">
+        <div class="copy"><h3>Widgets</h3><p>Marque tarefas e veja a sequência na tela inicial e na tela bloqueada.</p></div>
+        <div class="mock m-widgets" aria-hidden="true">
+          <div class="widget tilt"><p class="w-title">Constância</p><div class="grid-days"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div></div>
+          <div class="widget tilt"><p class="w-title">Sequência</p><p class="streak-n">23<small>dias</small></p>
+            <p class="w-check on"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i>Proteína em 2 refeições</p><p class="w-check"><i></i>6.000 passos</p></div>
+        </div>
+      </article>
+    </div>
+    <div class="science reveal">
+      <p class="kick center">As ideias por trás do app</p>
+      <div class="sci">
+        <div class="card spot"><p class="fig">66 dias</p><p>O tempo típico para uma ação diária ficar automática. Perder um dia não desfez nada.</p><cite>Lally et al., 2010</cite></div>
+        <div class="card spot"><p class="fig">43%</p><p>Das ações do dia a dia eram feitas por hábito, enquanto a pessoa pensava em outra coisa.</p><cite>Wood, Quinn & Kashy, 2002</cite></div>
+        <div class="card spot"><p class="fig">138 estudos</p><p>Acompanhar o próprio progresso ajudou a chegar ao objetivo, mais ainda quando ficava registrado.</p><cite>Harkin et al., 2016</cite></div>
+      </div>
+      <p class="fine center">Estes estudos são as ideias por trás do app. Nenhum deles testou o MyLifestyle.</p>
     </div>
   </div>
 </section>
 
-<section class="block" id="widgets">
+<section class="block" id="como-e">
   <div class="wrap">
-    <div class="head reveal">
-      <h2>O seu dia, <em>sem abrir o app.</em></h2>
-      <p class="lead">Marque tarefas e veja a sua sequência direto da tela de início e da tela bloqueada.</p>
+    <div class="head reveal"><p class="kick">Como é usar</p><h2>A sua vida, <em>sob controle.</em></h2></div>
+    <div class="feels">
+      <div class="card spot feel reveal"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><h3>Sensação de controle</h3><p>Todas as áreas numa tela só, e você sabe o que importa hoje.</p></div>
+      <div class="card spot feel reveal"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><h3>Chega de se sentir parado</h3><p>Você vê o que mudou, semana a semana, área por área.</p></div>
+      <div class="card spot feel reveal"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><h3>Planejar sem estresse</h3><p>O protocolo já diz o que fazer. Você só faz.</p></div>
+      <div class="card spot feel reveal"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><h3>Dá vontade de voltar</h3><p>Marcos, cartões e padrões deixam o seu progresso gostoso de ver.</p></div>
     </div>
-    <div class="widgets reveal" aria-hidden="true">
-      <div class="widget"><p class="w-title">Constância. <span>Cada dia que você aparece.</span></p><div class="grid-days"><i></i><i></i><i></i><i class="off"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="off"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="off"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
-      <div class="widget"><p class="w-title">Sequência</p><p class="streak-n">23<small>dias</small></p>
-        <div><p class="w-check"><i class="on"></i>Proteína em 2 refeições</p><p class="w-check"><i></i>6 mil passos ou 20 min</p></div></div>
+    <div class="cta-row reveal"><a class="btn btn-primary magnetic js-cta only-waitlist btn-lg" href="#lista" data-place="feel"><span>Quero começar em janeiro</span></a><a class="store-badge js-store only-store" href="#"><img src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/pt-br" alt="Baixar na App Store" width="168" height="56"></a></div>
+  </div>
+</section>
+
+<section class="block" id="video">
+  <div class="wrap">
+    <div class="head reveal"><p class="kick">Vídeo</p><h2>Veja o app <em>em 1 minuto.</em></h2></div>
+    <!-- O VÍDEO DE DEMONSTRAÇÃO. Quando estiver pronto: salve em assets/demo.mp4 (e um pôster em assets/demo.jpg) e troque o
+         <div class="video-slot"> abaixo por:
+         <div class="video-slot card"><video id="ad" data-src="../assets/demo.mp4" poster="../assets/demo.jpg" playsinline muted loop preload="none"></video>
+         <button id="sound" class="btn btn-ghost btn-sm" type="button" aria-pressed="false">Ligar o som</button></div>
+         O app.js já toca o vídeo quando ele aparece na tela e cuida do botão de som. Vídeo em pé (9:16)? Some "vertical" à classe. -->
+    <div class="video-slot card spot reveal" role="img" aria-label="O vídeo de demonstração chega em breve.">
+      <span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span>
+      <p>O vídeo de demonstração chega em breve.</p>
     </div>
   </div>
 </section>
 
 <section class="block" id="perguntas">
-  <div class="wrap">
-    <div class="head reveal"><h2><em>Antes de começar</em></h2></div>
+  <div class="wrap narrow">
+    <div class="head reveal"><p class="kick">Perguntas frequentes</p><h2>Antes de <em>decidir.</em></h2></div>
     <div class="faq reveal">
-      <details><summary>É grátis?</summary><p>Não. O MyLifestyle é por assinatura: anual, que começa com 7 dias grátis, ou mensal. Também tem a compra única Vitalício. Você cancela quando quiser, nos ajustes da sua Conta Apple.</p></details>
-      <details><summary>Preciso seguir um protocolo pronto?</summary><p>Não. Comece de um pronto, monte o seu do zero ou misture os dois. O protocolo é um atalho, não uma regra.</p></details>
-      <details><summary>Funciona em qual celular?</summary><p>iPhone. Os widgets funcionam na tela de início e na tela bloqueada.</p></details>
-      <details><summary>Preciso de conta?</summary><p>Sim, você cria no app logo depois de começar: com e-mail, Apple ou Google. Deixar o e-mail aqui só põe você na lista do lançamento.</p></details>
-      <details><summary>E os meus dados?</summary><p>Sem propaganda e sem rastreio. Você exporta ou apaga tudo no app, em Menu › Conta e privacidade.</p></details>
+      <details><summary>Quando lança?<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></i></summary><p>Em janeiro de 2027, no iPhone, em inglês e em português, nos EUA e no Brasil. Deixe o seu e-mail e a gente avisa no dia do lançamento.</p></details>
+      <details><summary>É um app de treino?<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></i></summary><p>Não. A academia é uma área entre várias: saúde, foco, trabalho, estudos, dinheiro e rotina. Cada protocolo é feito em volta de uma meta numa delas.</p></details>
+      <details><summary>Quanto tempo leva pra começar?<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></i></summary><p>Poucos minutos. Você responde algumas perguntas, cria a conta e escolhe protocolos prontos, ou monta os seus. Nada pra configurar e sem tutorial pesado.</p></details>
+      <details><summary>Como funciona o teste grátis?<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></i></summary><p>Os 7 dias grátis vêm no plano anual. Pra começar você não paga nada. Se não cancelar, o valor do anual é cobrado no 7º dia e renova todo ano. Com as notificações ligadas, a gente avisa no 5º dia. A App Store dá um teste grátis por Apple ID.</p></details>
+      <details><summary>Como eu cancelo?<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></i></summary><p>Quando quiser: nos Ajustes do iPhone › seu nome › Assinaturas, ou no app em Menu › Assinatura. Cancele até 24 horas antes da renovação e não há nova cobrança. O acesso continua até o fim do período pago, ou do teste.</p></details>
+      <details><summary>O que é um protocolo?<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></i></summary><p>Um conjunto de tarefas do dia e metas da semana para uma área da sua vida, como corpo, estudos ou dinheiro, com um objetivo e uma duração: 7 dias, 30 dias ou mais, ou contínuo. Dá pra ter até 4 ativos ao mesmo tempo.</p></details>
+      <details><summary>Preciso de um protocolo? Não dá pra só pôr as minhas tarefas?<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></i></summary><p>Toda tarefa mora dentro de um protocolo: é assim que o app mostra o seu progresso por área. Mas ele não precisa ser um dos nossos. Crie o seu protocolo com as suas tarefas, ou comece de um pronto e mude o que quiser.</p></details>
+      <details><summary>Qual a diferença entre os planos?<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></i></summary><p>Anual: 7 dias grátis, depois uma cobrança por ano. Mensal: cobrado desde o início e todo mês, sem teste. Vitalício: um pagamento só, sem renovação, enquanto o MyLifestyle estiver na App Store. Os três liberam o mesmo app.</p></details>
+      <details><summary>O que acontece com os meus dados?<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></i></summary><p>Seus protocolos e checks ficam guardados na sua conta, para você não perder nada ao trocar de celular. Sem anúncios, sem vender seus dados, sem rastrear você em outros apps. No Menu dá pra exportar tudo ou excluir a conta; ela é apagada na hora (as cópias de segurança somem em até 30 dias).</p></details>
+      <details><summary>Já paguei ou troquei de celular. E agora?<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></i></summary><p>Na tela de planos do app, toque em Restaurar compra. A compra é do seu Apple ID, então volta em qualquer iPhone com ele.</p></details>
+      <details><summary>Funciona em qual celular?<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></i></summary><p>No iPhone. Os widgets funcionam na tela inicial e na tela bloqueada.</p></details>
     </div>
+    <div class="card spot help reveal">
+      <div><h3>Ficou alguma dúvida?</h3><p>Escreva pra gente e uma pessoa responde.</p></div>
+      <div class="help-links">
+        <a class="btn btn-ghost" href="mailto:support@mylifestyle.pro">support@mylifestyle.pro</a>
+        <a class="btn btn-ghost" href="../support/">Central de suporte <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+    </div>
+    <p class="fine legal">A assinatura renova sozinha até ser cancelada. Ao assinar, você aceita os <a href="../termos/">Termos de Uso</a> e a <a href="../privacidade/">Política de Privacidade</a>.</p>
   </div>
 </section>
 
 <section class="final" id="lista">
   <div class="wrap reveal">
-    <h2>Todas as áreas da sua vida. <em>Num lugar só.</em></h2>
-    <p class="lead only-waitlist">Em breve no iPhone. Seja o primeiro a saber.</p>
+    <h2>Este é o ano. <em>Todas as áreas, num lugar só.</em></h2>
+    <p class="lead only-waitlist">Chega no iPhone em janeiro. Deixe o seu e-mail e a gente avisa no dia do lançamento.</p>
     <form class="waitlist only-waitlist" data-place="final" novalidate>
       <label class="sr-only" for="email-final">Seu e-mail</label>
-      <input id="email-final" type="email" name="email" placeholder="Seu e-mail" autocomplete="email" inputmode="email" required>
-      <button class="btn btn-primary" type="submit">Me avise</button>
+      <input id="email-final" type="email" name="email" autocomplete="email" inputmode="email" placeholder="Seu e-mail" required>
+      <button class="btn btn-primary magnetic" type="submit"><span>Me avise</span></button>
       <p class="form-msg" role="status" aria-live="polite"></p>
     </form>
-    <div class="cta-row only-store"><a class="btn btn-primary btn-lg js-store" href="#">Baixar na App Store</a></div>
+    <div class="cta-row only-store"><a class="store-badge js-store only-store" href="#"><img src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/pt-br" alt="Baixar na App Store" width="168" height="56"></a></div>
   </div>
 </section>
 
@@ -197,13 +308,15 @@
 <footer>
   <div class="wrap">
     <nav aria-label="Rodapé">
-      <a href="#como-funciona">Como funciona</a>
-      <a href="../termos/">Termos</a>
       <a href="../privacidade/">Privacidade</a>
+      <a href="../termos/">Termos</a>
       <a href="../support/">Suporte</a>
-      <a href="../" lang="en">English</a>
+      <a href="../support/#delete">Excluir conta</a>
+      <a href="mailto:support@mylifestyle.pro">Contato</a>
     </nav>
-    <span>© 2026 MyLifestyle</span>
+    <p class="copy-line"><span class="brand" aria-hidden="true"><svg viewBox="0 0 803 424" aria-hidden="true"><path fill="#FAFAFA" d="M 374 30 L 352 20 L 230 20 L 215 25 L 203 36 L 21 374 L 20 383 L 26 396 L 37 402 L 156 402 L 168 397 L 177 387 L 268 215 L 282 206 L 292 209 L 298 215 L 378 337 L 387 341 L 394 336 L 470 205 L 475 187 L 471 171 Z"/><path fill="#2BD475" d="M 726 24 L 715 20 L 619 20 L 602 26 L 594 34 L 489 205 L 397 365 L 393 384 L 402 398 L 413 403 L 714 403 L 727 399 L 738 389 L 780 312 L 782 302 L 778 291 L 764 282 L 633 282 L 622 271 L 622 262 L 734 50 L 735 38 Z"/></svg></span>© 2026 MyLifestyle</p>
+    <p class="langs"><a href="../" lang="en" hreflang="en">English</a><a href="../pt/" aria-current="page" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</a></p>
+    <p class="tm">Apple, iPhone e App Store são marcas da Apple Inc., registradas nos EUA e em outros países.</p>
   </div>
 </footer>
 

@@ -129,6 +129,87 @@ function setupWaitlist(form) {
   });
 }
 
+/* ---------- Efeitos de mouse ----------
+ * 1. Botão magnético: perto do botão, ele e o texto andam um pouco na direção do cursor e voltam com mola.
+ * 2. A luz do cursor: um círculo de luz segue o mouse; os cartões .spot perto dele acendem a borda e o fundo
+ *    no ponto do cursor (--mx/--my), o que dá profundidade.
+ * 3. Inclinação: os .tilt giram alguns graus seguindo o cursor e voltam ao sair.
+ * Tudo num requestAnimationFrame só, lendo a posição do último movimento. */
+function setupPointerEffects(root) {
+  document.documentElement.classList.add("has-pointer");
+  const light = root.querySelector(".cursor-light");
+  const magnets = Array.from(root.querySelectorAll(".magnetic"));
+  const spots = Array.from(root.querySelectorAll(".spot"));
+  const tilts = Array.from(root.querySelectorAll(".tilt"));
+  const MAGNET_REACH = 70; // px além da borda do botão
+  const MAGNET_PULL = 0.32; // quanto o botão anda (o texto anda o dobro disso)
+  const TILT_MAX = 7; // graus
+  const SPOT_REACH = 260; // px: a borda acende quando o cursor está a essa distância
+  let x = -9999, y = -9999, queued = false;
+
+  const frame = () => {
+    queued = false;
+    if (light) light.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+
+    magnets.forEach((el) => {
+      const r = el.getBoundingClientRect();
+      if (!r.width) return;
+      const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+      const dx = x - cx, dy = y - cy;
+      const near = Math.abs(dx) < r.width / 2 + MAGNET_REACH && Math.abs(dy) < r.height / 2 + MAGNET_REACH;
+      const label = el.firstElementChild;
+      if (near) {
+        el.classList.add("is-moving");
+        el.style.transform = `translate3d(${dx * MAGNET_PULL}px, ${dy * MAGNET_PULL}px, 0)`;
+        if (label) label.style.transform = `translate3d(${dx * MAGNET_PULL * 0.5}px, ${dy * MAGNET_PULL * 0.5}px, 0)`;
+      } else if (el.classList.contains("is-moving")) {
+        el.classList.remove("is-moving");
+        el.style.transform = "";
+        if (label) label.style.transform = "";
+      }
+    });
+
+    spots.forEach((el) => {
+      const r = el.getBoundingClientRect();
+      if (r.bottom < -SPOT_REACH || r.top > innerHeight + SPOT_REACH) return;
+      const lit = x > r.left - SPOT_REACH && x < r.right + SPOT_REACH && y > r.top - SPOT_REACH && y < r.bottom + SPOT_REACH;
+      el.classList.toggle("lit", lit);
+      if (lit) {
+        el.style.setProperty("--mx", `${x - r.left}px`);
+        el.style.setProperty("--my", `${y - r.top}px`);
+      }
+    });
+
+    tilts.forEach((el) => {
+      const r = el.getBoundingClientRect();
+      const inside = x >= r.left && x <= r.right && y >= r.top && y <= r.bottom;
+      if (inside) {
+        const px = (x - r.left) / r.width - 0.5, py = (y - r.top) / r.height - 0.5;
+        el.classList.add("is-tilting");
+        el.style.setProperty("--rx", `${(-py * TILT_MAX).toFixed(2)}deg`);
+        // Os telefones do lado do topo já vêm girados: a inclinação soma ao giro deles.
+        const base = parseFloat(el.dataset.ry || "0");
+        el.style.setProperty("--ry", `${(base + px * TILT_MAX).toFixed(2)}deg`);
+      } else if (el.classList.contains("is-tilting")) {
+        el.classList.remove("is-tilting");
+        el.style.setProperty("--rx", "0deg");
+        el.style.setProperty("--ry", `${el.dataset.ry || 0}deg`);
+      }
+    });
+  };
+  const queue = () => { if (!queued) { queued = true; requestAnimationFrame(frame); } };
+
+  tilts.forEach((el) => { el.dataset.ry = getComputedStyle(el).getPropertyValue("--ry").trim().replace("deg", "") || "0"; });
+  addEventListener("pointermove", (event) => {
+    if (event.pointerType !== "mouse") return;
+    x = event.clientX; y = event.clientY;
+    if (light) light.classList.add("on");
+    queue();
+  }, { passive: true });
+  addEventListener("scroll", queue, { passive: true });
+  document.addEventListener("pointerleave", () => { x = y = -9999; if (light) light.classList.remove("on"); queue(); });
+}
+
 /* ---------- Botões da loja (depois do lançamento) ---------- */
 function storeUrl() {
   const ua = navigator.userAgent || "";
@@ -213,6 +294,10 @@ document.addEventListener("DOMContentLoaded", () => {
     }, { rootMargin: "0px 0px -8% 0px" });
     reveals.forEach((n) => io.observe(n));
   }
+
+  /* Os três efeitos de mouse (dono, 16/12): só com mouse fino e sem "Reduzir movimento". No toque, nada se mexe. */
+  const finePointer = matchMedia("(hover: hover) and (pointer: fine)").matches;
+  if (finePointer && !reduceMotion) setupPointerEffects(root);
 
   // PostHog depois do resto, pra não disputar a primeira pintura.
   const start = () => { loadPostHog(); track("landing_viewed", { mode: isStore ? "store" : "waitlist" }); };

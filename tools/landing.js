@@ -10,6 +10,12 @@
 // app de treino, lançamento em janeiro). As perguntas vêm da paywall (src/components/onboarding/PaywallMore.tsx,
 // com o inglês do dicionário do app) mais três do posicionamento. Sem preço. No modo loja o botão vira o selo oficial
 // da App Store, sem mudar (diretrizes de marketing da Apple), e o rodapé tem a nota de marca da Apple.
+// Rodada 3 (dono, 16/12: "use as fontes do app", "só os elementos visuais e widgets diretos do app, os oficiais"):
+// Bricolage Display nos títulos, Inter no texto, Geist Mono nos rótulos, as cores de src/theme/tokens.ts, e só
+// artes do app (assets/art/mistura, assets/streak, assets/mascote, assets/moments, assets/welcome) e widgets
+// recortados de capturas reais do iPhone. Nada de tela inventada em HTML. As telas do app entram quando existirem as
+// capturas oficiais: assets/app/tela-<id>-<en|pt>.webp (ou tela-<id>.webp); enquanto não houver, o topo mostra as
+// artes do "Pra você" e a seção das telas não aparece.
 const fs = require('fs');
 const path = require('path');
 const out = process.argv[2];
@@ -27,8 +33,13 @@ const ICON = {
   bars: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 19V11M12 19V5M18 19v-6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>',
 };
 
-/* As cores das áreas na página (uma por área, como os pontos de categoria do app). */
-const AREA_COLOR = { corpo: '#f97316', foco: '#a78bfa', trabalho: '#38bdf8', estudos: '#facc15', dinheiro: '#2bd475', rotina: '#f472b6' };
+/* As cores das áreas, as do app (src/theme/tokens.ts: color.area e color.areaTone). */
+const AREA_COLOR = { corpo: '#FB923C', foco: '#818CF8', trabalho: '#22D3EE', estudos: '#B5A3F2', dinheiro: '#60A5FA', rotina: '#F472B6' };
+const AREA_TONE = { corpo: '#FED7AA', foco: '#C7D2FE', trabalho: '#A5F3FC', estudos: '#DDD6FE', dinheiro: '#BFDBFE', rotina: '#FBCFE8' };
+const AREAS = ['corpo', 'foco', 'trabalho', 'estudos', 'dinheiro', 'rotina'];
+/* As telas do app, na ordem da galeria (as três primeiras vão no topo). Só entram as que têm captura. */
+const SCREEN_IDS = ['inicio', 'explorar', 'progresso', 'protocolo', 'padroes', 'concluidos', 'estudio'];
+const shotFile = (id, lang) => [`tela-${id}-${lang}.webp`, `tela-${id}.webp`].find((f) => fs.existsSync(path.join(out, 'assets', 'app', f)));
 
 const T = {
   en: {
@@ -43,7 +54,6 @@ const T = {
     h1: 'Every area of your life. <em>Finally in one place.</em>',
     lead: 'For young adults with a lot going on: body, studies, work, money and routine in one simple app. Pick ready-made protocols, check off your day in a few taps and finally see yourself evolve.',
     note: 'One email, on launch day. Nothing else.',
-    alt: ['The Today screen: the streak, the week and today\'s tasks', 'The Protocols screen: three active protocols from different areas', 'The Progress screen: tasks from the last 30 days by area'],
 
     appKick: 'What it is', appH: 'One app for <em>every area of your life.</em>',
     appLead: 'Training, studying, a first job or a side project, saving money, a routine that works. Life asks for everything at once, and keeping every burner on means something gets left behind. MyLifestyle puts it all on one screen.',
@@ -60,9 +70,9 @@ const T = {
       ['Check off your day', 'Every area on one screen. A few taps and your streak lights up.'],
       ['See what changed', 'Progress adds it all up, and the app finds your patterns.'],
     ],
-    m1: [['Get lean', '30 days', 'Day 12 of 30', 40, 'corpo'], ['Deep work', 'ongoing', 'Day 76', 72, 'trabalho']],
-    m2: [['Protein at 2 meals', true], ['8,000 steps', true], ['25 min of study', false]], m2s: 'day streak',
-    m3: ['tasks', 'last 30 days'], m3a: [['Health', 38, 'corpo'], ['Studies', 24, 'estudos'], ['Work', 21, 'trabalho'], ['Focus', 13, 'foco']],
+    objAlt: 'Three 7-day protocols in the app: a kettlebell for Health, books for Studies, a wallet for Money',
+    w2Alt: 'The Today widget on the iPhone Home Screen: two tasks, one checked',
+    w3Alt: 'The Streak widget: 6 days, done today',
 
     feelKick: 'How it feels', feelH: 'Your life, <em>under control.</em>',
     feels: [
@@ -74,15 +84,17 @@ const T = {
     startCta: 'I want to start in January',
 
     screensKick: 'Inside the app', screensH: 'Meet <em>the app.</em>',
-    screensNote: 'Screens from the current version.',
-    screens: [
-      ['inicio.jpg', 'Today', 'Every active protocol on one screen.'],
-      ['protocolos.jpg', 'Protocols', 'Up to 4 at once, one per area.'],
-      ['protocolo.jpg', 'A protocol', 'Your rhythm, day by day.'],
-      ['progresso.jpg', 'Progress', 'The last 30 days, by area.'],
-      ['concluidos.jpg', 'Completed', 'A metal card for each one you finish.'],
-      ['estudio.jpg', 'Studio', 'Your real numbers, ready to post.'],
-    ],
+    screensNote: 'Screens from the current version, on an iPhone.',
+    screens: {
+      inicio: ['Today', 'Every active protocol on one screen.'],
+      explorar: ['Explore', 'Ready-made protocols for each area.'],
+      progresso: ['Progress', 'Everything you do adds up.'],
+      protocolo: ['A protocol', 'Your rhythm, day by day.'],
+      padroes: ['Patterns', 'What the app learns about you.'],
+      concluidos: ['Completed', 'A metal card for each one you finish.'],
+      estudio: ['Studio', 'Your real numbers, ready to post.'],
+    },
+    heroArt: [['corpo', 'Health'], ['estudos', 'Studies'], ['dinheiro', 'Money']],
 
     featKick: 'Features', featH: 'Not another <em>habit tracker.</em>',
     featLead: 'It’s built around your goals in each area of life. And it isn’t a fitness app: the gym is one area among many.',
@@ -92,19 +104,16 @@ const T = {
       ['Fitness apps', 'Great for the gym. Your life is more than the gym.'],
     ],
     vsMine: ['MyLifestyle', 'Ready-made protocols for every area, built around your goals, ready in minutes.'],
-    areas: [['tema-health', 'Health', 'corpo'], ['tema-mind', 'Focus', 'foco'], ['tema-work', 'Work', 'trabalho'], ['tema-study', 'Studies', 'estudos'], ['tema-money', 'Money', 'dinheiro'], ['tema-grooming', 'Routine', 'rotina']],
+    areas: ['Health', 'Focus', 'Work', 'Studies', 'Money', 'Routine'],
     srcTitle: 'Ready-made, with sources', srcText: 'Start today with nothing to build. Every task says how to do it and where the idea comes from.',
-    srcTask: 'Protein at 2 meals', srcHow: 'How to do it', srcHowText: 'Add a palm of protein to lunch and dinner.', srcWhy: 'Why it works', srcWhyText: '“When X happens, I do Y” plans helped more than just wanting to.', srcCite: 'Gollwitzer & Sheeran, 2006',
-    shieldTitle: 'A bad day resets nothing', shieldText: 'Missed a day? One shield a week covers it, and your streak keeps going.', week: ['M', 'T', 'W', 'T', 'F', 'S', 'S'], shieldTag: 'Shield used',
+    shieldTitle: 'A bad day resets nothing', shieldText: 'Missed a day? One shield a week covers it, and your streak keeps going.',
     patTitle: 'Patterns the app finds for you', patText: 'The app learns from what you check and when: which task sets up a good day, and your weakest day of the week.',
-    patHead: 'On days with a workout', patWith: 'With', patWithout: 'Without', patOf: 'of tasks done',
-    medTitle: 'A milestone for today', medText: 'Small wins from the first day: your first flame, a day fully done, 7 days in a row.',
-    meds: [['medalha-primeira-chama', 'First flame'], ['medalha-dia-fechado', 'Day done'], ['medalha-sete-dias-seguidos', '7 in a row']],
+    mascTitle: 'A mascot that grows with you', mascText: 'Keep your streak and a new mascot shows up every few days. Nine of them, from a tiny flame to a rocket.',
+    masc: [['streak-1', 'Day 1'], ['streak-5', 'Day 12'], ['streak-9', 'Day 27']],
     cardTitle: 'Finish it. Keep it.', cardText: 'Each protocol you finish becomes a metal card in Completed, from Graphite to Black.',
-    cardName: 'Get lean', cardMeta: '30 days · 100% rhythm', cardTier: 'Graphite',
-    postTitle: 'Post your real numbers', postText: 'The Studio turns your own numbers into a sticker for a photo or a story.',
-    wTitle: 'Widgets', wText: 'Check off tasks and see your streak on the Home Screen and the Lock Screen.',
-    w1: 'Consistency', w2: 'Streak', w2n: 'days', w3: ['Protein at 2 meals', '6,000 steps'],
+    postTitle: 'Post your real numbers', postText: 'The Studio turns your own numbers into a sticker for a photo or a story.', postAlt: 'A study photo with the This week sticker from the Studio',
+    wTitle: 'Widgets', wText: 'Check off tasks and see your streak on the Home Screen and the Lock Screen. These are real widgets on an iPhone.',
+    wAlt: ['The Deep Focus protocol widget: 2 of 2 tasks', 'The Streak widget: 5 days and the next task'],
     sciKick: 'The ideas behind the app',
     sci: [['66 days', 'The typical time for a daily action to become automatic. Missing one day didn’t undo it.', 'Lally et al., 2010'], ['43%', 'Of everyday actions were done out of habit, while people thought about something else.', 'Wood, Quinn & Kashy, 2002'], ['138 studies', 'Tracking your own progress helped people reach their goal, more so when it was recorded.', 'Harkin et al., 2016']],
     sciNote: 'These studies are the ideas behind the app. None of them tested MyLifestyle.',
@@ -146,7 +155,6 @@ const T = {
     h1: 'Todas as áreas da sua vida. <em>Enfim num lugar só.</em>',
     lead: 'Pra quem tem muita coisa acontecendo ao mesmo tempo: corpo, estudos, trabalho, dinheiro e rotina num app só. Escolha protocolos prontos, marque o dia em poucos toques e, enfim, veja você evoluir.',
     note: 'Um e-mail só, no dia do lançamento. Mais nada.',
-    alt: ['A tela Início: a sequência, a semana e as tarefas de hoje', 'A tela Protocolos: três protocolos ativos de áreas diferentes', 'A tela Progresso: as tarefas dos últimos 30 dias por área'],
 
     appKick: 'O que é', appH: 'Um app pra <em>todas as áreas da sua vida.</em>',
     appLead: 'Treinar, estudar, o primeiro emprego ou um projeto paralelo, guardar dinheiro, uma rotina que funciona. A vida pede tudo ao mesmo tempo, e manter todas as bocas do fogão acesas faz alguma coisa ficar pra trás. O MyLifestyle põe tudo numa tela só.',
@@ -163,9 +171,9 @@ const T = {
       ['Marque o seu dia', 'Todas as áreas numa tela só. Poucos toques e a sequência acende.'],
       ['Veja o que mudou', 'O Progresso soma tudo, e o app acha os seus padrões.'],
     ],
-    m1: [['Secar', '30 dias', 'Dia 12 de 30', 40, 'corpo'], ['Trabalho focado', 'contínuo', 'Dia 76', 72, 'trabalho']],
-    m2: [['Proteína em 2 refeições', true], ['8.000 passos', true], ['25 min de estudo', false]], m2s: 'dias seguidos',
-    m3: ['tarefas', 'últimos 30 dias'], m3a: [['Saúde', 38, 'corpo'], ['Estudos', 24, 'estudos'], ['Trabalho', 21, 'trabalho'], ['Foco', 13, 'foco']],
+    objAlt: 'Três protocolos de 7 dias no app: um kettlebell pra Saúde, livros pra Estudos, uma carteira pra Dinheiro',
+    w2Alt: 'O widget Hoje na tela inicial do iPhone: duas tarefas, uma marcada',
+    w3Alt: 'O widget Sequência: 6 dias, feito hoje',
 
     feelKick: 'Como é usar', feelH: 'A sua vida, <em>sob controle.</em>',
     feels: [
@@ -177,15 +185,17 @@ const T = {
     startCta: 'Quero começar em janeiro',
 
     screensKick: 'Por dentro', screensH: 'Conheça <em>o app.</em>',
-    screensNote: 'Telas da versão atual.',
-    screens: [
-      ['inicio.jpg', 'Início', 'Todos os protocolos ativos numa tela só.'],
-      ['protocolos.jpg', 'Protocolos', 'Até 4 ao mesmo tempo, um por área.'],
-      ['protocolo.jpg', 'Um protocolo', 'O seu ritmo, dia a dia.'],
-      ['progresso.jpg', 'Progresso', 'Os últimos 30 dias, por área.'],
-      ['concluidos.jpg', 'Concluídos', 'Um cartão de metal pra cada um que você termina.'],
-      ['estudio.jpg', 'Estúdio', 'Os seus números de verdade, prontos pra postar.'],
-    ],
+    screensNote: 'Telas da versão atual, num iPhone.',
+    screens: {
+      inicio: ['Início', 'Todos os protocolos ativos numa tela só.'],
+      explorar: ['Explorar', 'Protocolos prontos pra cada área.'],
+      progresso: ['Progresso', 'Tudo o que você faz se soma.'],
+      protocolo: ['Um protocolo', 'O seu ritmo, dia a dia.'],
+      padroes: ['Padrões', 'O que o app aprende sobre você.'],
+      concluidos: ['Concluídos', 'Um cartão de metal pra cada um que você termina.'],
+      estudio: ['Estúdio', 'Os seus números de verdade, prontos pra postar.'],
+    },
+    heroArt: [['corpo', 'Saúde'], ['estudos', 'Estudos'], ['dinheiro', 'Dinheiro']],
 
     featKick: 'Recursos', featH: 'Não é mais um <em>app de hábitos.</em>',
     featLead: 'Ele é feito em volta das suas metas em cada área da vida. E não é um app de treino: a academia é uma área entre várias.',
@@ -195,19 +205,16 @@ const T = {
       ['Apps de treino', 'Ótimos pra academia. A sua vida é mais que a academia.'],
     ],
     vsMine: ['MyLifestyle', 'Protocolos prontos pra cada área, feitos em volta das suas metas, prontos em minutos.'],
-    areas: [['tema-health', 'Saúde', 'corpo'], ['tema-mind', 'Foco', 'foco'], ['tema-work', 'Trabalho', 'trabalho'], ['tema-study', 'Estudos', 'estudos'], ['tema-money', 'Dinheiro', 'dinheiro'], ['tema-grooming', 'Rotina', 'rotina']],
+    areas: ['Saúde', 'Foco', 'Trabalho', 'Estudos', 'Dinheiro', 'Rotina'],
     srcTitle: 'Pronto, e com a fonte', srcText: 'Comece hoje sem montar nada. Cada tarefa diz como fazer e de onde vem a ideia.',
-    srcTask: 'Proteína em 2 refeições', srcHow: 'Como fazer', srcHowText: 'Ponha uma palma de proteína no almoço e no jantar.', srcWhy: 'Por que funciona', srcWhyText: 'Planos do tipo “quando X acontecer, eu faço Y” ajudaram mais do que só querer.', srcCite: 'Gollwitzer & Sheeran, 2006',
-    shieldTitle: 'Um dia ruim não zera nada', shieldText: 'Perdeu um dia? O escudo da semana cobre, e a sua sequência continua.', week: ['S', 'T', 'Q', 'Q', 'S', 'S', 'D'], shieldTag: 'Escudo usado',
+    shieldTitle: 'Um dia ruim não zera nada', shieldText: 'Perdeu um dia? O escudo da semana cobre, e a sua sequência continua.',
     patTitle: 'Padrões que o app acha pra você', patText: 'O app aprende com o que você marca e quando: qual tarefa puxa um dia bom e qual o seu dia mais fraco da semana.',
-    patHead: 'Nos dias com treino', patWith: 'Com', patWithout: 'Sem', patOf: 'das tarefas feitas',
-    medTitle: 'Um marco pra hoje', medText: 'Pequenas vitórias desde o 1º dia: a primeira chama, um dia fechado, 7 dias seguidos.',
-    meds: [['medalha-primeira-chama', 'Primeira chama'], ['medalha-dia-fechado', 'Dia fechado'], ['medalha-sete-dias-seguidos', '7 seguidos']],
+    mascTitle: 'Um mascote que cresce com você', mascText: 'Mantenha a sequência e um mascote novo aparece a cada poucos dias. São nove, de uma chaminha até o foguete.',
+    masc: [['streak-1', 'Dia 1'], ['streak-5', 'Dia 12'], ['streak-9', 'Dia 27']],
     cardTitle: 'Terminou? É seu.', cardText: 'Cada protocolo concluído vira um cartão de metal em Concluídos, do Grafite ao Preto.',
-    cardName: 'Secar', cardMeta: '30 dias · 100% de ritmo', cardTier: 'Grafite',
-    postTitle: 'Poste seus números de verdade', postText: 'O Estúdio transforma os seus números num adesivo pra foto ou pro story.',
-    wTitle: 'Widgets', wText: 'Marque tarefas e veja a sequência na tela inicial e na tela bloqueada.',
-    w1: 'Constância', w2: 'Sequência', w2n: 'dias', w3: ['Proteína em 2 refeições', '6.000 passos'],
+    postTitle: 'Poste seus números de verdade', postText: 'O Estúdio transforma os seus números num adesivo pra foto ou pro story.', postAlt: 'Uma foto de estudo com o adesivo Semana do Estúdio',
+    wTitle: 'Widgets', wText: 'Marque tarefas e veja a sequência na tela inicial e na tela bloqueada. Estes são os widgets de verdade, num iPhone.',
+    wAlt: ['O widget do protocolo Deep Focus: 2 de 2 tarefas', 'O widget Sequência: 5 dias e a próxima tarefa'],
     sciKick: 'As ideias por trás do app',
     sci: [['66 dias', 'O tempo típico para uma ação diária ficar automática. Perder um dia não desfez nada.', 'Lally et al., 2010'], ['43%', 'Das ações do dia a dia eram feitas por hábito, enquanto a pessoa pensava em outra coisa.', 'Wood, Quinn & Kashy, 2002'], ['138 estudos', 'Acompanhar o próprio progresso ajudou a chegar ao objetivo, mais ainda quando ficava registrado.', 'Harkin et al., 2016']],
     sciNote: 'Estes estudos são as ideias por trás do app. Nenhum deles testou o MyLifestyle.',
@@ -251,10 +258,21 @@ function page(t) {
       <button class="btn btn-primary magnetic" type="submit"><span>${t.notify}</span></button>
       <p class="form-msg" role="status" aria-live="polite"></p>
     </form>`;
-  const bar = (pct, area) => `<i class="bar"><i style="width:${pct}%;background:${AREA_COLOR[area]}"></i></i>`;
-  const total = t.m3a.reduce((s, a) => s + a[1], 0);
-  // Constância do widget: 5 semanas × 7 dias, com alguns vazios (fixos, pra página não mudar a cada carga).
-  const days = Array.from({ length: 35 }, (_, i) => `<i class="${[3, 9, 10, 17, 24, 30].includes(i) ? '' : 'on'}"></i>`).join('');
+  const L = en ? 'en' : 'pt';
+  const art = (name) => `${b}assets/app/${name}.webp`;
+  const shots = SCREEN_IDS.map((id) => [id, shotFile(id, L)]).filter(([, f]) => f);
+  const heroShots = ['inicio', 'explorar', 'progresso'].map((id) => shots.find(([k]) => k === id)).filter(Boolean);
+  const phone = ([id, f], cls, lazy) => `<figure class="phone ${cls} tilt"><img src="${b}assets/app/${f}" alt="${t.screens[id][0]}: ${t.screens[id][1]}" width="390" height="844"${lazy ? ' loading="lazy"' : ''}></figure>`;
+  // O topo: três telas do app quando houver as capturas oficiais; até lá, as artes do "Pra você" do Explorar.
+  const heroVisual = heroShots.length === 3
+    ? `<div class="hero-phones">
+    ${phone(heroShots[0], 'side left')}
+    ${phone(heroShots[1], 'center')}
+    ${phone(heroShots[2], 'side right')}
+  </div>`
+    : `<div class="hero-art">
+${t.heroArt.map(([a, name], i) => `    <figure class="art-card tilt ${['left', 'center', 'right'][i]}"><img src="${art('heroi-' + a)}" alt="" width="960" height="537"><figcaption><i style="background:${AREA_COLOR[a]}"></i>${name}</figcaption></figure>`).join('\n')}
+  </div>`;
 
   return `<!doctype html>
 <html lang="${t.lang}">
@@ -282,7 +300,8 @@ function page(t) {
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=JetBrains+Mono:wght@500&display=swap">
+  <link rel="preload" href="${b}assets/fonts/BricolageDisplay_800ExtraBold.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
   <link rel="stylesheet" href="${b}styles.css">
   <script defer src="${b}app.js"></script>
 </head>
@@ -291,8 +310,8 @@ function page(t) {
 <div class="cursor-light" aria-hidden="true"></div>
 
 <!-- Gerado por tools/landing.js nas duas línguas (en na raiz, pt-BR em /pt/). Não edite este arquivo: mude o
-     molde e rode "node tools/landing.js .". As telas em assets/app/ são provisórias: trocar pelas da conta de
-     demonstração, as mesmas das capturas da loja. -->
+     molde e rode "node tools/landing.js .". As imagens em assets/app/ são do app (as artes e widgets
+     recortados de capturas reais do iPhone). As telas entram como assets/app/tela-<id>-<en|pt>.webp. -->
 <header class="nav">
   <div class="pill">
     <a class="brand" href="#topo" aria-label="MyLifestyle">${LOGO}<span>MyLifestyle</span></a>
@@ -318,20 +337,14 @@ function page(t) {
     <div class="cta-row">${cta(t.heroCta, 'hero', ' btn-lg')}</div>
     <p class="note only-waitlist">${t.note}</p>
   </div>
-  <div class="hero-phones">
-    <figure class="phone side left tilt"><img src="${b}assets/app/inicio.jpg" alt="${t.alt[0]}" width="390" height="844"></figure>
-    <figure class="phone center tilt"><img src="${b}assets/app/protocolos.jpg" alt="${t.alt[1]}" width="390" height="844"></figure>
-    <figure class="phone side right tilt"><img src="${b}assets/app/progresso.jpg" alt="${t.alt[2]}" width="390" height="844"></figure>
-  </div>
+  ${heroVisual}
 </section>
 
 <section class="block" id="o-app">
   <div class="wrap">
     ${head(t.appKick, t.appH, t.appLead)}
-    <div class="card spot areas-card reveal">
-      <div class="mock m-areas" aria-hidden="true">
-${t.areas.map(([img, name, a]) => `        <div class="area tilt" style="--c:${AREA_COLOR[a]}"><img src="${b}assets/${img}.webp" alt="" width="96" height="96" loading="lazy"><span>${name}</span></div>`).join('\n')}
-      </div>
+    <div class="areas reveal">
+${AREAS.map((a, i) => `      <figure class="area tilt"><img src="${art('pessoa-' + a)}" alt="" width="720" height="484" loading="lazy"><figcaption><i style="background:${AREA_COLOR[a]}"></i>${t.areas[i]}</figcaption></figure>`).join('\n')}
     </div>
     <div class="facts">
 ${t.facts.map(([h, p], i) => `      <div class="card spot fact reveal"><p class="fact-n">0${i + 1}</p><h3>${h}</h3><p>${p}</p></div>`).join('\n')}
@@ -348,43 +361,36 @@ ${t.steps.map((_, i) => `      <li>${t.step} ${i + 1}</li>`).join('\n')}
     <div class="steps">
       <article class="card spot tilt step reveal">
         <p class="step-n">${t.step} 1</p><h3>${t.steps[0][0]}</h3><p>${t.steps[0][1]}</p>
-        <div class="mock m-protos" aria-hidden="true">
-${t.m1.map(([n, len, day, pct, area]) => `          <div class="mrow"><div class="mrow-top"><b>${n}</b><span class="tag" style="--c:${AREA_COLOR[area]}">${len}</span></div>${bar(pct, area)}<small>${day}</small></div>`).join('\n')}
+        <div class="visual objs" role="img" aria-label="${t.objAlt}">
+${[['kettlebell', 'corpo'], ['livros', 'estudos'], ['carteira', 'dinheiro']].map(([o, a]) => `          <span style="background:${AREA_TONE[a]}"><img src="${art(o)}" alt="" width="440" height="440" loading="lazy"></span>`).join('\n')}
         </div>
       </article>
       <article class="card spot tilt step reveal">
         <p class="step-n">${t.step} 2</p><h3>${t.steps[1][0]}</h3><p>${t.steps[1][1]}</p>
-        <div class="mock m-day" aria-hidden="true">
-          <div class="streak"><img src="${b}assets/chama-1.webp" alt="" width="56" height="56" loading="lazy"><b>5</b><span>${t.m2s}</span></div>
-${t.m2.map(([n, on]) => `          <p class="task${on ? ' on' : ''}"><i>${ICON.check}</i>${n}</p>`).join('\n')}
-        </div>
+        <div class="visual"><img class="widget-img" src="${art('w-hoje')}" alt="${t.w2Alt}" width="492" height="490" loading="lazy"></div>
       </article>
       <article class="card spot tilt step reveal">
         <p class="step-n">${t.step} 3</p><h3>${t.steps[2][0]}</h3><p>${t.steps[2][1]}</p>
-        <div class="mock m-prog" aria-hidden="true">
-          <p class="big">${total}<span> ${t.m3[0]}</span></p><small>${t.m3[1]}</small>
-          <div class="stack">${t.m3a.map(([, n, a]) => `<i style="flex:${n};background:${AREA_COLOR[a]}"></i>`).join('')}</div>
-          <ul>${t.m3a.map(([name, n, a]) => `<li><i style="background:${AREA_COLOR[a]}"></i>${name}<b>${n}</b></li>`).join('')}</ul>
-        </div>
+        <div class="visual"><img class="widget-img" src="${art('w-sequencia')}" alt="${t.w3Alt}" width="492" height="490" loading="lazy"></div>
       </article>
     </div>
   </div>
 </section>
 
-<section class="block" id="telas">
+${shots.length ? `<section class="block" id="telas">
   <div class="wrap">
     ${head(t.screensKick, t.screensH)}
   </div>
   <div class="gallery" tabindex="0" role="region" aria-label="${t.screensKick}">
-${t.screens.map(([img, name, line]) => `    <figure class="shot">
-      <div class="phone tilt"><img src="${b}assets/app/${img}" alt="${name}: ${line}" width="390" height="844" loading="lazy"></div>
-      <figcaption><b>${name}</b><span>${line}</span></figcaption>
+${shots.map(([id, f]) => `    <figure class="shot">
+      <div class="phone tilt"><img src="${b}assets/app/${f}" alt="${t.screens[id][0]}: ${t.screens[id][1]}" width="390" height="844" loading="lazy"></div>
+      <figcaption><b>${t.screens[id][0]}</b><span>${t.screens[id][1]}</span></figcaption>
     </figure>`).join('\n')}
   </div>
   <div class="wrap"><p class="fine center">${t.screensNote}</p></div>
 </section>
 
-<section class="block" id="recursos">
+` : ''}<section class="block" id="recursos">
   <div class="wrap">
     ${head(t.featKick, t.featH, t.featLead)}
     <div class="vs reveal">
@@ -393,54 +399,39 @@ ${t.vs.map(([h, p]) => `      <div class="card vs-other"><h3>${h}</h3><p>${p}</p
     </div>
     <div class="bento">
       <article class="card spot reveal">
-        <div class="mock m-src" aria-hidden="true">
-          <p class="task on"><i>${ICON.check}</i>${t.srcTask}</p>
-          <div class="note-box"><small>${t.srcHow}</small><p>${t.srcHowText}</p></div>
-          <div class="note-box"><small>${t.srcWhy}</small><p>${t.srcWhyText}</p><cite>${t.srcCite}</cite></div>
-        </div>
+        <div class="visual"><img class="art-wide" src="${art('lockin30')}" alt="" width="960" height="537" loading="lazy"></div>
         <div class="copy"><h3>${t.srcTitle}</h3><p>${t.srcText}</p></div>
       </article>
       <article class="card spot reveal">
-        <div class="mock m-shield" aria-hidden="true">
-          <div class="week">${t.week.map((d, i) => `<div class="day${i === 3 ? ' sh' : i < 6 ? ' on' : ' today'}"><i>${i === 3 ? ICON.shield : i < 6 ? ICON.check : ''}</i><span>${d}</span></div>`).join('')}</div>
-          <p class="pill-tag"><i>${ICON.shield}</i>${t.shieldTag}</p>
-        </div>
+        <div class="visual"><img class="mascot" src="${art('estado-escudo')}" alt="" width="360" height="549" loading="lazy"></div>
         <div class="copy"><h3>${t.shieldTitle}</h3><p>${t.shieldText}</p></div>
       </article>
       <article class="card spot reveal">
-        <div class="mock m-pat" aria-hidden="true">
-          <p class="mhead">${t.patHead}</p>
-          <div class="cmp"><span>${t.patWith}</span><i class="bar"><i style="width:82%"></i></i><b>82%</b></div>
-          <div class="cmp dim"><span>${t.patWithout}</span><i class="bar"><i style="width:61%"></i></i><b>61%</b></div>
-          <small>${t.patOf}</small>
-        </div>
+        <div class="visual"><img class="mascot" src="${art('pose-lupa')}" alt="" width="360" height="360" loading="lazy"></div>
         <div class="copy"><h3>${t.patTitle}</h3><p>${t.patText}</p></div>
       </article>
       <article class="card spot reveal">
-        <div class="mock m-meds" aria-hidden="true">
-${t.meds.map(([img, name]) => `          <figure><img src="${b}assets/${img}.webp" alt="" width="88" height="88" loading="lazy"><figcaption>${name}</figcaption></figure>`).join('\n')}
+        <div class="visual levels">
+${t.masc.map(([img, d]) => `          <figure><img src="${art(img)}" alt="" width="360" height="360" loading="lazy"><figcaption>${d}</figcaption></figure>`).join('\n')}
         </div>
-        <div class="copy"><h3>${t.medTitle}</h3><p>${t.medText}</p></div>
+        <div class="copy"><h3>${t.mascTitle}</h3><p>${t.mascText}</p></div>
       </article>
       <article class="card spot reveal">
-        <div class="mock m-metal" aria-hidden="true">
-          <div class="metal tilt"><span class="tier">${t.cardTier}</span>${LOGO}<b>${t.cardName}</b><small>${t.cardMeta}</small></div>
-        </div>
+        <div class="visual"><img class="mascot" src="${art('protocolo-concluido')}" alt="" width="560" height="560" loading="lazy"></div>
         <div class="copy"><h3>${t.cardTitle}</h3><p>${t.cardText}</p></div>
       </article>
       <article class="card spot reveal">
-        <div class="mock m-post" aria-hidden="true">
-          <img src="${b}assets/sticker-semana.webp" alt="" width="160" height="160" loading="lazy">
-          <img src="${b}assets/sticker-hoje.webp" alt="" width="160" height="160" loading="lazy">
+        <div class="visual post" role="img" aria-label="${t.postAlt}">
+          <img src="${art('foto-estudo')}" alt="" width="540" height="960" loading="lazy">
+          <img class="sticker" src="${art(en ? 'sticker-semana-en' : 'sticker-semana')}" alt="" width="420" height="288" loading="lazy">
         </div>
         <div class="copy"><h3>${t.postTitle}</h3><p>${t.postText}</p></div>
       </article>
       <article class="card spot wide reveal">
         <div class="copy"><h3>${t.wTitle}</h3><p>${t.wText}</p></div>
-        <div class="mock m-widgets" aria-hidden="true">
-          <div class="widget tilt"><p class="w-title">${t.w1}</p><div class="grid-days">${days}</div></div>
-          <div class="widget tilt"><p class="w-title">${t.w2}</p><p class="streak-n">23<small>${t.w2n}</small></p>
-            <p class="w-check on"><i>${ICON.check}</i>${t.w3[0]}</p><p class="w-check"><i></i>${t.w3[1]}</p></div>
+        <div class="visual widgets">
+          <img class="widget-img tilt" src="${art('w-protocolo')}" alt="${t.wAlt[0]}" width="492" height="490" loading="lazy">
+          <img class="widget-img tilt" src="${art('w-sequencia-5')}" alt="${t.wAlt[1]}" width="492" height="490" loading="lazy">
         </div>
       </article>
     </div>
@@ -458,7 +449,7 @@ ${t.sci.map(([fig, say, cite]) => `        <div class="card spot"><p class="fig"
   <div class="wrap">
     ${head(t.feelKick, t.feelH)}
     <div class="feels">
-${t.feels.map(([h, p]) => `      <div class="card spot feel reveal"><i>${ICON.check}</i><h3>${h}</h3><p>${p}</p></div>`).join('\n')}
+${t.feels.map(([h, p]) => `      <div class="card spot feel reveal"><h3>${h}</h3><p>${p}</p></div>`).join('\n')}
     </div>
     <div class="cta-row reveal">${cta(t.startCta, 'feel', ' btn-lg')}</div>
   </div>

@@ -24,7 +24,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=JetBrains+Mono:wght@500&display=swap">
+  <link rel="preload" href="assets/fonts/BricolageDisplay_800ExtraBold.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
   <link rel="stylesheet" href="styles.css">
   <script defer src="app.js"></script>
 </head>
@@ -33,8 +34,8 @@
 <div class="cursor-light" aria-hidden="true"></div>
 
 <!-- Gerado por tools/landing.js nas duas línguas (en na raiz, pt-BR em /pt/). Não edite este arquivo: mude o
-     molde e rode "node tools/landing.js .". As telas em assets/app/ são provisórias: trocar pelas da conta de
-     demonstração, as mesmas das capturas da loja. -->
+     molde e rode "node tools/landing.js .". As imagens em assets/app/ são do app (as artes e widgets
+     recortados de capturas reais do iPhone). As telas entram como assets/app/tela-<id>-<en|pt>.webp. -->
 <header class="nav">
   <div class="pill">
     <a class="brand" href="#topo" aria-label="MyLifestyle"><svg viewBox="0 0 803 424" aria-hidden="true"><path fill="#FAFAFA" d="M 374 30 L 352 20 L 230 20 L 215 25 L 203 36 L 21 374 L 20 383 L 26 396 L 37 402 L 156 402 L 168 397 L 177 387 L 268 215 L 282 206 L 292 209 L 298 215 L 378 337 L 387 341 L 394 336 L 470 205 L 475 187 L 471 171 Z"/><path fill="#2BD475" d="M 726 24 L 715 20 L 619 20 L 602 26 L 594 34 L 489 205 L 397 365 L 393 384 L 402 398 L 413 403 L 714 403 L 727 399 L 738 389 L 780 312 L 782 302 L 778 291 L 764 282 L 633 282 L 622 271 L 622 262 L 734 50 L 735 38 Z"/></svg><span>MyLifestyle</span></a>
@@ -60,25 +61,23 @@
     <div class="cta-row"><a class="btn btn-primary magnetic js-cta only-waitlist btn-lg" href="#lista" data-place="hero"><span>Get notified at launch</span></a><a class="store-badge js-store only-store" href="#"><img src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us" alt="Download on the App Store" width="168" height="56"></a></div>
     <p class="note only-waitlist">One email, on launch day. Nothing else.</p>
   </div>
-  <div class="hero-phones">
-    <figure class="phone side left tilt"><img src="assets/app/inicio.jpg" alt="The Today screen: the streak, the week and today's tasks" width="390" height="844"></figure>
-    <figure class="phone center tilt"><img src="assets/app/protocolos.jpg" alt="The Protocols screen: three active protocols from different areas" width="390" height="844"></figure>
-    <figure class="phone side right tilt"><img src="assets/app/progresso.jpg" alt="The Progress screen: tasks from the last 30 days by area" width="390" height="844"></figure>
+  <div class="hero-art">
+    <figure class="art-card tilt left"><img src="assets/app/heroi-corpo.webp" alt="" width="960" height="537"><figcaption><i style="background:#FB923C"></i>Health</figcaption></figure>
+    <figure class="art-card tilt center"><img src="assets/app/heroi-estudos.webp" alt="" width="960" height="537"><figcaption><i style="background:#B5A3F2"></i>Studies</figcaption></figure>
+    <figure class="art-card tilt right"><img src="assets/app/heroi-dinheiro.webp" alt="" width="960" height="537"><figcaption><i style="background:#60A5FA"></i>Money</figcaption></figure>
   </div>
 </section>
 
 <section class="block" id="o-app">
   <div class="wrap">
     <div class="head reveal"><p class="kick">What it is</p><h2>One app for <em>every area of your life.</em></h2><p class="lead">Training, studying, a first job or a side project, saving money, a routine that works. Life asks for everything at once, and keeping every burner on means something gets left behind. MyLifestyle puts it all on one screen.</p></div>
-    <div class="card spot areas-card reveal">
-      <div class="mock m-areas" aria-hidden="true">
-        <div class="area tilt" style="--c:#f97316"><img src="assets/tema-health.webp" alt="" width="96" height="96" loading="lazy"><span>Health</span></div>
-        <div class="area tilt" style="--c:#a78bfa"><img src="assets/tema-mind.webp" alt="" width="96" height="96" loading="lazy"><span>Focus</span></div>
-        <div class="area tilt" style="--c:#38bdf8"><img src="assets/tema-work.webp" alt="" width="96" height="96" loading="lazy"><span>Work</span></div>
-        <div class="area tilt" style="--c:#facc15"><img src="assets/tema-study.webp" alt="" width="96" height="96" loading="lazy"><span>Studies</span></div>
-        <div class="area tilt" style="--c:#2bd475"><img src="assets/tema-money.webp" alt="" width="96" height="96" loading="lazy"><span>Money</span></div>
-        <div class="area tilt" style="--c:#f472b6"><img src="assets/tema-grooming.webp" alt="" width="96" height="96" loading="lazy"><span>Routine</span></div>
-      </div>
+    <div class="areas reveal">
+      <figure class="area tilt"><img src="assets/app/pessoa-corpo.webp" alt="" width="720" height="484" loading="lazy"><figcaption><i style="background:#FB923C"></i>Health</figcaption></figure>
+      <figure class="area tilt"><img src="assets/app/pessoa-foco.webp" alt="" width="720" height="484" loading="lazy"><figcaption><i style="background:#818CF8"></i>Focus</figcaption></figure>
+      <figure class="area tilt"><img src="assets/app/pessoa-trabalho.webp" alt="" width="720" height="484" loading="lazy"><figcaption><i style="background:#22D3EE"></i>Work</figcaption></figure>
+      <figure class="area tilt"><img src="assets/app/pessoa-estudos.webp" alt="" width="720" height="484" loading="lazy"><figcaption><i style="background:#B5A3F2"></i>Studies</figcaption></figure>
+      <figure class="area tilt"><img src="assets/app/pessoa-dinheiro.webp" alt="" width="720" height="484" loading="lazy"><figcaption><i style="background:#60A5FA"></i>Money</figcaption></figure>
+      <figure class="area tilt"><img src="assets/app/pessoa-rotina.webp" alt="" width="720" height="484" loading="lazy"><figcaption><i style="background:#F472B6"></i>Routine</figcaption></figure>
     </div>
     <div class="facts">
       <div class="card spot fact reveal"><p class="fact-n">01</p><h3>Up to 4 at once</h3><p>One protocol per area. You choose where your energy goes right now.</p></div>
@@ -99,63 +98,22 @@
     <div class="steps">
       <article class="card spot tilt step reveal">
         <p class="step-n">Step 1</p><h3>Pick a protocol</h3><p>Ready-made, with where each task comes from, or your own. One per area, up to 4 at once.</p>
-        <div class="mock m-protos" aria-hidden="true">
-          <div class="mrow"><div class="mrow-top"><b>Get lean</b><span class="tag" style="--c:#f97316">30 days</span></div><i class="bar"><i style="width:40%;background:#f97316"></i></i><small>Day 12 of 30</small></div>
-          <div class="mrow"><div class="mrow-top"><b>Deep work</b><span class="tag" style="--c:#38bdf8">ongoing</span></div><i class="bar"><i style="width:72%;background:#38bdf8"></i></i><small>Day 76</small></div>
+        <div class="visual objs" role="img" aria-label="Three 7-day protocols in the app: a kettlebell for Health, books for Studies, a wallet for Money">
+          <span style="background:#FED7AA"><img src="assets/app/kettlebell.webp" alt="" width="440" height="440" loading="lazy"></span>
+          <span style="background:#DDD6FE"><img src="assets/app/livros.webp" alt="" width="440" height="440" loading="lazy"></span>
+          <span style="background:#BFDBFE"><img src="assets/app/carteira.webp" alt="" width="440" height="440" loading="lazy"></span>
         </div>
       </article>
       <article class="card spot tilt step reveal">
         <p class="step-n">Step 2</p><h3>Check off your day</h3><p>Every area on one screen. A few taps and your streak lights up.</p>
-        <div class="mock m-day" aria-hidden="true">
-          <div class="streak"><img src="assets/chama-1.webp" alt="" width="56" height="56" loading="lazy"><b>5</b><span>day streak</span></div>
-          <p class="task on"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i>Protein at 2 meals</p>
-          <p class="task on"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i>8,000 steps</p>
-          <p class="task"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i>25 min of study</p>
-        </div>
+        <div class="visual"><img class="widget-img" src="assets/app/w-hoje.webp" alt="The Today widget on the iPhone Home Screen: two tasks, one checked" width="492" height="490" loading="lazy"></div>
       </article>
       <article class="card spot tilt step reveal">
         <p class="step-n">Step 3</p><h3>See what changed</h3><p>Progress adds it all up, and the app finds your patterns.</p>
-        <div class="mock m-prog" aria-hidden="true">
-          <p class="big">96<span> tasks</span></p><small>last 30 days</small>
-          <div class="stack"><i style="flex:38;background:#f97316"></i><i style="flex:24;background:#facc15"></i><i style="flex:21;background:#38bdf8"></i><i style="flex:13;background:#a78bfa"></i></div>
-          <ul><li><i style="background:#f97316"></i>Health<b>38</b></li><li><i style="background:#facc15"></i>Studies<b>24</b></li><li><i style="background:#38bdf8"></i>Work<b>21</b></li><li><i style="background:#a78bfa"></i>Focus<b>13</b></li></ul>
-        </div>
+        <div class="visual"><img class="widget-img" src="assets/app/w-sequencia.webp" alt="The Streak widget: 6 days, done today" width="492" height="490" loading="lazy"></div>
       </article>
     </div>
   </div>
-</section>
-
-<section class="block" id="telas">
-  <div class="wrap">
-    <div class="head reveal"><p class="kick">Inside the app</p><h2>Meet <em>the app.</em></h2></div>
-  </div>
-  <div class="gallery" tabindex="0" role="region" aria-label="Inside the app">
-    <figure class="shot">
-      <div class="phone tilt"><img src="assets/app/inicio.jpg" alt="Today: Every active protocol on one screen." width="390" height="844" loading="lazy"></div>
-      <figcaption><b>Today</b><span>Every active protocol on one screen.</span></figcaption>
-    </figure>
-    <figure class="shot">
-      <div class="phone tilt"><img src="assets/app/protocolos.jpg" alt="Protocols: Up to 4 at once, one per area." width="390" height="844" loading="lazy"></div>
-      <figcaption><b>Protocols</b><span>Up to 4 at once, one per area.</span></figcaption>
-    </figure>
-    <figure class="shot">
-      <div class="phone tilt"><img src="assets/app/protocolo.jpg" alt="A protocol: Your rhythm, day by day." width="390" height="844" loading="lazy"></div>
-      <figcaption><b>A protocol</b><span>Your rhythm, day by day.</span></figcaption>
-    </figure>
-    <figure class="shot">
-      <div class="phone tilt"><img src="assets/app/progresso.jpg" alt="Progress: The last 30 days, by area." width="390" height="844" loading="lazy"></div>
-      <figcaption><b>Progress</b><span>The last 30 days, by area.</span></figcaption>
-    </figure>
-    <figure class="shot">
-      <div class="phone tilt"><img src="assets/app/concluidos.jpg" alt="Completed: A metal card for each one you finish." width="390" height="844" loading="lazy"></div>
-      <figcaption><b>Completed</b><span>A metal card for each one you finish.</span></figcaption>
-    </figure>
-    <figure class="shot">
-      <div class="phone tilt"><img src="assets/app/estudio.jpg" alt="Studio: Your real numbers, ready to post." width="390" height="844" loading="lazy"></div>
-      <figcaption><b>Studio</b><span>Your real numbers, ready to post.</span></figcaption>
-    </figure>
-  </div>
-  <div class="wrap"><p class="fine center">Screens from the current version.</p></div>
 </section>
 
 <section class="block" id="recursos">
@@ -169,56 +127,41 @@
     </div>
     <div class="bento">
       <article class="card spot reveal">
-        <div class="mock m-src" aria-hidden="true">
-          <p class="task on"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i>Protein at 2 meals</p>
-          <div class="note-box"><small>How to do it</small><p>Add a palm of protein to lunch and dinner.</p></div>
-          <div class="note-box"><small>Why it works</small><p>“When X happens, I do Y” plans helped more than just wanting to.</p><cite>Gollwitzer & Sheeran, 2006</cite></div>
-        </div>
+        <div class="visual"><img class="art-wide" src="assets/app/lockin30.webp" alt="" width="960" height="537" loading="lazy"></div>
         <div class="copy"><h3>Ready-made, with sources</h3><p>Start today with nothing to build. Every task says how to do it and where the idea comes from.</p></div>
       </article>
       <article class="card spot reveal">
-        <div class="mock m-shield" aria-hidden="true">
-          <div class="week"><div class="day on"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>M</span></div><div class="day on"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>T</span></div><div class="day on"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>W</span></div><div class="day sh"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5.5c0 4.4-3 8.2-7 9.5-4-1.3-7-5.1-7-9.5V6l7-3z" fill="currentColor"/></svg></i><span>T</span></div><div class="day on"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>F</span></div><div class="day on"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>S</span></div><div class="day today"><i></i><span>S</span></div></div>
-          <p class="pill-tag"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5.5c0 4.4-3 8.2-7 9.5-4-1.3-7-5.1-7-9.5V6l7-3z" fill="currentColor"/></svg></i>Shield used</p>
-        </div>
+        <div class="visual"><img class="mascot" src="assets/app/estado-escudo.webp" alt="" width="360" height="549" loading="lazy"></div>
         <div class="copy"><h3>A bad day resets nothing</h3><p>Missed a day? One shield a week covers it, and your streak keeps going.</p></div>
       </article>
       <article class="card spot reveal">
-        <div class="mock m-pat" aria-hidden="true">
-          <p class="mhead">On days with a workout</p>
-          <div class="cmp"><span>With</span><i class="bar"><i style="width:82%"></i></i><b>82%</b></div>
-          <div class="cmp dim"><span>Without</span><i class="bar"><i style="width:61%"></i></i><b>61%</b></div>
-          <small>of tasks done</small>
-        </div>
+        <div class="visual"><img class="mascot" src="assets/app/pose-lupa.webp" alt="" width="360" height="360" loading="lazy"></div>
         <div class="copy"><h3>Patterns the app finds for you</h3><p>The app learns from what you check and when: which task sets up a good day, and your weakest day of the week.</p></div>
       </article>
       <article class="card spot reveal">
-        <div class="mock m-meds" aria-hidden="true">
-          <figure><img src="assets/medalha-primeira-chama.webp" alt="" width="88" height="88" loading="lazy"><figcaption>First flame</figcaption></figure>
-          <figure><img src="assets/medalha-dia-fechado.webp" alt="" width="88" height="88" loading="lazy"><figcaption>Day done</figcaption></figure>
-          <figure><img src="assets/medalha-sete-dias-seguidos.webp" alt="" width="88" height="88" loading="lazy"><figcaption>7 in a row</figcaption></figure>
+        <div class="visual levels">
+          <figure><img src="assets/app/streak-1.webp" alt="" width="360" height="360" loading="lazy"><figcaption>Day 1</figcaption></figure>
+          <figure><img src="assets/app/streak-5.webp" alt="" width="360" height="360" loading="lazy"><figcaption>Day 12</figcaption></figure>
+          <figure><img src="assets/app/streak-9.webp" alt="" width="360" height="360" loading="lazy"><figcaption>Day 27</figcaption></figure>
         </div>
-        <div class="copy"><h3>A milestone for today</h3><p>Small wins from the first day: your first flame, a day fully done, 7 days in a row.</p></div>
+        <div class="copy"><h3>A mascot that grows with you</h3><p>Keep your streak and a new mascot shows up every few days. Nine of them, from a tiny flame to a rocket.</p></div>
       </article>
       <article class="card spot reveal">
-        <div class="mock m-metal" aria-hidden="true">
-          <div class="metal tilt"><span class="tier">Graphite</span><svg viewBox="0 0 803 424" aria-hidden="true"><path fill="#FAFAFA" d="M 374 30 L 352 20 L 230 20 L 215 25 L 203 36 L 21 374 L 20 383 L 26 396 L 37 402 L 156 402 L 168 397 L 177 387 L 268 215 L 282 206 L 292 209 L 298 215 L 378 337 L 387 341 L 394 336 L 470 205 L 475 187 L 471 171 Z"/><path fill="#2BD475" d="M 726 24 L 715 20 L 619 20 L 602 26 L 594 34 L 489 205 L 397 365 L 393 384 L 402 398 L 413 403 L 714 403 L 727 399 L 738 389 L 780 312 L 782 302 L 778 291 L 764 282 L 633 282 L 622 271 L 622 262 L 734 50 L 735 38 Z"/></svg><b>Get lean</b><small>30 days · 100% rhythm</small></div>
-        </div>
+        <div class="visual"><img class="mascot" src="assets/app/protocolo-concluido.webp" alt="" width="560" height="560" loading="lazy"></div>
         <div class="copy"><h3>Finish it. Keep it.</h3><p>Each protocol you finish becomes a metal card in Completed, from Graphite to Black.</p></div>
       </article>
       <article class="card spot reveal">
-        <div class="mock m-post" aria-hidden="true">
-          <img src="assets/sticker-semana.webp" alt="" width="160" height="160" loading="lazy">
-          <img src="assets/sticker-hoje.webp" alt="" width="160" height="160" loading="lazy">
+        <div class="visual post" role="img" aria-label="A study photo with the This week sticker from the Studio">
+          <img src="assets/app/foto-estudo.webp" alt="" width="540" height="960" loading="lazy">
+          <img class="sticker" src="assets/app/sticker-semana-en.webp" alt="" width="420" height="288" loading="lazy">
         </div>
         <div class="copy"><h3>Post your real numbers</h3><p>The Studio turns your own numbers into a sticker for a photo or a story.</p></div>
       </article>
       <article class="card spot wide reveal">
-        <div class="copy"><h3>Widgets</h3><p>Check off tasks and see your streak on the Home Screen and the Lock Screen.</p></div>
-        <div class="mock m-widgets" aria-hidden="true">
-          <div class="widget tilt"><p class="w-title">Consistency</p><div class="grid-days"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div></div>
-          <div class="widget tilt"><p class="w-title">Streak</p><p class="streak-n">23<small>days</small></p>
-            <p class="w-check on"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i>Protein at 2 meals</p><p class="w-check"><i></i>6,000 steps</p></div>
+        <div class="copy"><h3>Widgets</h3><p>Check off tasks and see your streak on the Home Screen and the Lock Screen. These are real widgets on an iPhone.</p></div>
+        <div class="visual widgets">
+          <img class="widget-img tilt" src="assets/app/w-protocolo.webp" alt="The Deep Focus protocol widget: 2 of 2 tasks" width="492" height="490" loading="lazy">
+          <img class="widget-img tilt" src="assets/app/w-sequencia-5.webp" alt="The Streak widget: 5 days and the next task" width="492" height="490" loading="lazy">
         </div>
       </article>
     </div>
@@ -238,10 +181,10 @@
   <div class="wrap">
     <div class="head reveal"><p class="kick">How it feels</p><h2>Your life, <em>under control.</em></h2></div>
     <div class="feels">
-      <div class="card spot feel reveal"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><h3>A sense of control</h3><p>Every area on one screen, so you know what matters today.</p></div>
-      <div class="card spot feel reveal"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><h3>No more feeling stuck</h3><p>You see what changed, week by week, area by area.</p></div>
-      <div class="card spot feel reveal"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><h3>Planning without stress</h3><p>The protocol already says what to do. You just do it.</p></div>
-      <div class="card spot feel reveal"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><h3>Fun to come back to</h3><p>Milestones, cards and patterns make your progress satisfying to see.</p></div>
+      <div class="card spot feel reveal"><h3>A sense of control</h3><p>Every area on one screen, so you know what matters today.</p></div>
+      <div class="card spot feel reveal"><h3>No more feeling stuck</h3><p>You see what changed, week by week, area by area.</p></div>
+      <div class="card spot feel reveal"><h3>Planning without stress</h3><p>The protocol already says what to do. You just do it.</p></div>
+      <div class="card spot feel reveal"><h3>Fun to come back to</h3><p>Milestones, cards and patterns make your progress satisfying to see.</p></div>
     </div>
     <div class="cta-row reveal"><a class="btn btn-primary magnetic js-cta only-waitlist btn-lg" href="#lista" data-place="feel"><span>I want to start in January</span></a><a class="store-badge js-store only-store" href="#"><img src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us" alt="Download on the App Store" width="168" height="56"></a></div>
   </div>

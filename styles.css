@@ -1,300 +1,197 @@
-/* Landing do mylifestyle.pro. Mesmo layout da landing do daily-command (src/pages/landing, 01/12/2026). */
-/* Valores espelhados de src/theme/tokens.ts do app iOS (identidade de 26/11: cinzas neutros e frios,
-   Bricolage Grotesque pesada nos títulos e no nome, Inter no texto).
-   Layout de 01/12: tudo centralizado (referência pattrn.io), nav em pílula flutuante, cartões escuros grandes. */
-.ml-landing{
-  --bg:#09090B; --surface:#18181B; --surface-lo:#111113; --surface-hi:#27272A;
-  --ink:#FAFAFA; --ink2:#A1A1AA; --ink3:rgba(250,250,250,.54); --ink-dim:#71717A;
-  --line:rgba(250,250,250,.08); --hair:rgba(82,82,91,.55); --btn-line:#3F3F46;
-  --primary:#FAFAFA; --primary-ink:#09090B;
-  --em:#2BD475; --amber:#F2B84B;
-  --display:'Bricolage Grotesque',system-ui,sans-serif; --body:'Inter',system-ui,sans-serif; --mono:'Geist Mono',ui-monospace,monospace;
-  --wrap:1120px; --gutter:20px; --nav-h:88px;
-}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-.ml-landing{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.45;letter-spacing:normal;-webkit-font-smoothing:antialiased;overflow-x:clip;min-height:100dvh}
-.ml-landing [id]{scroll-margin-top:var(--nav-h)}
-img,video{display:block;max-width:100%}
-a{color:inherit}
-.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--gutter)}
-/* Títulos: Bricolage Grotesque pesada e com as letras juntas; a segunda parte em cinza (<em>), sem itálico. */
-h1,h2,h3{font-family:var(--display);font-weight:800;letter-spacing:-.045em;text-wrap:balance;font-optical-sizing:auto}
-h1{font-size:clamp(46px,8vw,96px);line-height:.96;letter-spacing:-.06em;word-spacing:.06em}
-h2{font-size:clamp(34px,5vw,60px);line-height:1}
-h3{font-size:22px;line-height:1.15;font-weight:700;letter-spacing:-.03em}
-h1 em,h2 em{font-style:normal;color:var(--ink-dim)}
-p{text-wrap:pretty}
-.lead{font-size:clamp(17px,1.7vw,20px);color:var(--ink2);max-width:32em;margin-left:auto;margin-right:auto}
-.note{font-size:13px;color:var(--ink3)}
+/* MyLifestyle · landing (mylifestyle.pro), dez/2026.
+   A cara do app nativo: fundo quase preto, títulos em Bricolage com a 1ª parte apagada e a 2ª clara,
+   texto em Inter, a tela real do app. Sem preço, sem selo, sem moldura inclinada (as regras da página da loja). */
 
-/* Botões: o principal é branco com tinta escura (pílula); o verde não é cor de botão. */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 28px;border-radius:999px;
-  font:600 17px/1 var(--body);letter-spacing:-.01em;text-decoration:none;border:0;cursor:pointer;transition:transform .12s ease,opacity .12s ease}
-.btn:active{transform:scale(.97)}
-.btn-primary{background:var(--primary);color:var(--primary-ink)}
-.btn-primary:hover{opacity:.9}
-.btn-sm{min-height:44px;padding:0 18px;font-size:15px}
-.btn-lg{min-height:58px;padding:0 34px;font-size:18px}
-:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:8px}
-.cta-row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:center;margin-top:32px}
-
-/* Topo: pílula flutuante e centralizada, com fundo de vidro */
-.nav{position:fixed;top:16px;left:0;right:0;z-index:50;display:flex;justify-content:center;padding:0 12px;pointer-events:none}
-.pill{pointer-events:auto;display:flex;align-items:center;gap:6px;padding:6px 6px 6px 18px;border-radius:999px;
-  background:rgba(24,24,27,.72);border:1px solid rgba(250,250,250,.1);box-shadow:0 10px 40px rgba(0,0,0,.45);
-  backdrop-filter:saturate(150%) blur(18px);-webkit-backdrop-filter:saturate(150%) blur(18px)}
-.brand{display:flex;align-items:center;gap:9px;min-height:44px;padding-right:10px;text-decoration:none;font:800 18px/1 var(--display);letter-spacing:-.035em}
-.brand svg{width:26px;height:14px;flex:none}
-.nav-links{display:flex}
-.nav-links a{display:flex;align-items:center;min-height:44px;padding:0 13px;text-decoration:none;color:var(--ink2);font-size:15px;border-radius:999px}
-.nav-links a:hover{color:var(--ink)}
-@media (max-width:760px){
-  .nav-links{display:none}
-  .nav{top:max(10px,env(safe-area-inset-top))}
-  .pill{width:min(100%,440px);justify-content:space-between;padding-left:16px}
+:root {
+  color-scheme: dark;
+  --bg: #09090b;
+  --panel: #18181b;
+  --panel-2: #1f1f23;
+  --line: #27272a;
+  --ink: #fafafa;
+  --ink-2: #a1a1aa;
+  --dim: #71717a;
+  --green: #2bd475;
+  --radius: 28px;
+  --wrap: 1180px;
+  --pad: max(5vw, 20px);
+  --display: "Bricolage Grotesque", Inter, system-ui, sans-serif;
 }
 
-/* Hero: tudo no centro, o vídeo entre duas telas em leque */
-.hero{position:relative;padding:calc(var(--nav-h) + 72px) 0 40px;text-align:center;overflow:hidden}
-.hero::before{content:"";position:absolute;left:50%;top:-180px;width:1100px;height:760px;transform:translateX(-50%);
-  background:radial-gradient(50% 50% at 50% 50%,rgba(250,250,250,.07),transparent 70%);pointer-events:none}
-.hero .wrap{position:relative}
-.hero-title{max-width:11.5em;margin:0 auto}
-.hero .lead{margin-top:24px;max-width:30em}
-.hero .note{margin-top:16px}
-.hero .note.alt{margin-top:4px}
-.hero .note.alt a{display:inline-block;padding:12px 2px;color:var(--ink2);text-decoration:none}
-.hero .note.alt a:hover{color:var(--ink)}
-.hero-visual{position:relative;display:flex;justify-content:center;margin-top:56px;padding-bottom:20px}
-.hero-visual::after{content:"";position:absolute;left:-20px;right:-20px;bottom:0;height:34%;background:linear-gradient(180deg,transparent,var(--bg));pointer-events:none;z-index:1}
-.film{position:relative;z-index:2;width:min(340px,72vw);aspect-ratio:9/16;border-radius:38px;overflow:hidden;background:#FAFAFA;
-  border:1px solid rgba(250,250,250,.16);box-shadow:0 40px 100px rgba(0,0,0,.65),0 0 0 8px #050505,0 0 0 9px rgba(250,250,250,.12)}
-.film video{width:100%;height:100%;object-fit:cover}
-.sound{position:absolute;right:12px;bottom:12px;z-index:3;min-width:44px;height:44px;padding:0 14px;border-radius:22px;border:0;cursor:pointer;
-  background:rgba(9,9,11,.72);color:var(--ink);font:600 13px/1 var(--body);display:inline-flex;align-items:center;gap:8px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
-.phone.side{position:absolute;top:13%;left:50%;width:min(270px,30vw)}
-.side.l{transform:translateX(-128%) rotate(-8deg)}
-.side.r{transform:translateX(28%) rotate(8deg)}
-.side .screen{filter:brightness(.8)}
-/* Celular: o título inteiro e boa parte do vídeo cabem na primeira tela (conferido no iPhone SE, 375×667).
-   Os avisos pequenos (grátis, português, entrar) descem para depois do vídeo. */
-@media (max-width:640px){
-  .ml-landing{--nav-h:72px}
-  .hero{padding-top:calc(var(--nav-h) + 20px);padding-bottom:24px}
-  .hero::before{top:-260px;width:700px;height:640px}
-  .hero .wrap{display:flex;flex-direction:column;align-items:center}
-  .hero-title{font-size:clamp(38px,11.2vw,56px);line-height:.95}
-  .hero-title em{display:block}
-  .hero .lead{margin-top:14px;font-size:16px;line-height:1.4;max-width:22em}
-  .hero .cta-row{margin-top:20px;width:100%}
-  .hero .cta-row .btn{width:min(100%,320px);min-height:54px}
-  .hero-visual{order:4;width:100%;margin-top:28px;padding-bottom:8px}
-  .hero .note{order:5;margin-top:18px;max-width:24em}
-  .hero .note.alt{order:6;margin-top:0}
-  .phone.side{width:40vw;top:12%}
-  .side.l{transform:translateX(-118%) rotate(-8deg)}
-  .side.r{transform:translateX(18%) rotate(8deg)}
-  .film{width:min(58vw,260px);border-radius:28px;box-shadow:0 30px 70px rgba(0,0,0,.65),0 0 0 6px #050505,0 0 0 7px rgba(250,250,250,.12)}
-  .sound{right:10px;bottom:10px}
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-padding-top: 96px; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 17px/1.55 Inter, -apple-system, "Segoe UI", system-ui, sans-serif;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
 }
-/* Telas bem baixas (iPhone SE e afins): o título um pouco menor para o vídeo subir. */
-@media (max-width:640px) and (max-height:700px){
-  .hero-title{font-size:clamp(36px,10.4vw,48px)}
-  .hero-visual{margin-top:24px}
+img { display: block; max-width: 100%; }
+a { color: inherit; }
+h1, h2, h3 { font-family: var(--display); font-weight: 800; letter-spacing: -0.025em; line-height: 1.02; margin: 0; }
+h1 em, h2 em, h3 em { font-style: normal; color: var(--ink); }
+h1, h2 { color: var(--dim); }
+p { margin: 0; }
+
+.wrap { max-width: var(--wrap); margin: 0 auto; padding-inline: var(--pad); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.skip { position: absolute; left: 12px; top: -60px; z-index: 20; background: var(--ink); color: var(--bg); padding: 10px 16px; border-radius: 999px; font-weight: 600; text-decoration: none; }
+.skip:focus { top: 12px; }
+:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+
+/* Modo: antes do lançamento mostra a lista de espera; depois, os botões da App Store (app.js). */
+html[data-mode="waitlist"] .only-store,
+html[data-mode="store"] .only-waitlist { display: none !important; }
+
+/* ---------- botões ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 52px; padding: 0 24px; border-radius: 999px; border: 0;
+  font: 600 16px/1 Inter, system-ui, sans-serif; text-decoration: none; cursor: pointer;
+  transition: transform .15s ease, background-color .15s ease;
 }
+.btn:active { transform: scale(.98); }
+.btn-primary { background: var(--ink); color: var(--bg); }
+.btn-primary:hover { background: #e4e4e7; }
+.btn-sm { min-height: 44px; padding: 0 18px; font-size: 15px; }
+.btn-lg { min-height: 58px; padding: 0 30px; font-size: 17px; }
 
-/* iPhone desenhado em CSS em volta das capturas reais */
-.phone{position:relative;border-radius:13.5% / 6.3%;padding:2.6%;background:#050505;border:1px solid rgba(250,250,250,.14);box-shadow:0 24px 60px rgba(0,0,0,.5)}
-.phone .screen{position:relative;border-radius:11.5% / 5.3%;overflow:hidden;background:var(--bg);aspect-ratio:804/1748}
-.phone img{width:100%;height:100%;object-fit:cover;object-position:top}
-.phone .island{position:absolute;top:1.5%;left:50%;width:31%;aspect-ratio:3.4/1;transform:translateX(-50%);background:#000;border-radius:999px}
-.phone .time{position:absolute;top:2.3%;left:11%;font:600 clamp(9px,1.1vw,13px)/1 var(--body);color:var(--ink)}
-/* Telas dentro dos cartões: só o topo do celular aparece, cortado pela borda de baixo do cartão. */
-.phone.crop{width:min(300px,82%);margin:32px auto 0;aspect-ratio:auto;height:360px;overflow:hidden;border-bottom:0;border-radius:40px 40px 0 0;padding-bottom:0;box-shadow:0 -10px 50px rgba(0,0,0,.4)}
-.phone.crop .screen{border-radius:32px 32px 0 0;aspect-ratio:804/1748}
-
-/* Faixa da dor */
-.pain{padding:120px 0 40px;text-align:center}
-.pain h2{max-width:15em;margin:0 auto;font-size:clamp(32px,4.6vw,56px)}
-.pain .lead{margin-top:22px}
-
-section.block{padding:120px 0}
-.head{max-width:760px;margin:0 auto;text-align:center}
-.head .lead{margin-top:20px}
-
-/* Como funciona: três cartões com as telas */
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:64px}
-.step,.card{background:var(--surface-lo);border:1px solid var(--line);border-radius:30px;overflow:hidden}
-.step{padding:30px 26px 0;text-align:center;display:flex;flex-direction:column}
-.step-n{font-size:14px;font-weight:600;color:var(--ink-dim)}
-.step h3{margin-top:8px;font-size:26px}
-.step > p:not(.step-n){margin-top:10px;color:var(--ink2);font-size:16px}
-.step .phone.crop{margin-top:auto;height:340px;width:min(260px,86%)}
-.step > p:last-of-type{margin-bottom:30px}
-#como-funciona .cta-row{margin-top:48px}
-@media (max-width:900px){
-  .steps{grid-template-columns:1fr;max-width:460px;margin-left:auto;margin-right:auto}
+/* ---------- topo ---------- */
+.nav { position: fixed; inset: 14px 0 auto; z-index: 10; padding-inline: 12px; pointer-events: none; }
+.nav .pill {
+  pointer-events: auto; max-width: 860px; margin: 0 auto; display: flex; align-items: center; gap: 8px;
+  padding: 6px 6px 6px 16px; border-radius: 999px;
+  background: rgba(24, 24, 27, .78); backdrop-filter: blur(16px) saturate(1.4); -webkit-backdrop-filter: blur(16px) saturate(1.4);
+  border: 1px solid rgba(255, 255, 255, .08);
 }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 700; font-size: 16px; min-height: 44px; }
+.brand svg { width: 30px; height: auto; }
+.nav-links { display: flex; gap: 2px; margin-left: auto; }
+.nav-links a, .lang { color: var(--ink-2); text-decoration: none; font-size: 15px; font-weight: 500; padding: 0 12px; min-height: 44px; display: inline-flex; align-items: center; border-radius: 999px; }
+.nav-links a:hover, .lang:hover { color: var(--ink); background: rgba(255, 255, 255, .06); }
+.lang { font-weight: 600; }
+@media (max-width: 760px) { .nav-links { display: none; } .lang { margin-left: auto; } }
 
-/* Recursos: grade de cartões, tudo centralizado */
-.bento{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:64px}
-.tile{padding:34px 28px 30px;text-align:center}
-.tile.wide{grid-column:1 / -1}
-.tile h3{font-size:clamp(24px,2.6vw,30px)}
-.tile > p{margin:10px auto 0;color:var(--ink2);max-width:30em;font-size:16px}
-.tile.wide:has(.phone.crop){padding-bottom:0}
-@media (max-width:820px){.bento{grid-template-columns:1fr}}
+/* ---------- herói ---------- */
+.hero { position: relative; padding: 150px 0 0; text-align: center; overflow: hidden; }
+.hero h1 { font-size: clamp(42px, 8vw, 100px); max-width: 14ch; margin: 0 auto; }
+.hero h1 em, .final h2 em { display: block; }
+.hero .lead { margin: 24px auto 0; max-width: 34ch; }
+.lead { font-size: clamp(18px, 2vw, 21px); color: var(--ink-2); }
+.note { margin-top: 14px; font-size: 14px; color: var(--dim); }
 
-/* Áreas */
-.areas{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:30px}
-.area{display:flex;align-items:center;gap:10px;padding:8px 18px 8px 8px;border-radius:999px;background:var(--surface);border:1px solid var(--line)}
-.area img{width:44px;height:44px;object-fit:contain;flex:none}
-.area span{font:700 17px/1 var(--display);letter-spacing:-.03em}
+.art { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
+.art img { position: absolute; width: clamp(84px, 11vw, 150px); opacity: .95; }
+.hero > .wrap { position: relative; z-index: 1; }
+@media (max-width: 760px) { .art { display: none; } .hero { padding-top: 124px; } }
 
-/* Chamas */
-.flames{margin-top:30px}
-.flame-row{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;align-items:end;max-width:380px;margin:0 auto}
-.flame-row figure,.rares figure{margin:0;text-align:center}
-.flame-row img{margin:0 auto;height:auto}
-.flame-row figcaption,.rares figcaption{margin-top:8px;font-size:12px;color:var(--ink3)}
-.rares{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:380px;margin:24px auto 0;padding-top:22px;border-top:1px solid var(--hair)}
-.rares img{height:76px;width:auto;margin:0 auto}
-.rares figcaption b{color:var(--amber);font-weight:600}
+.waitlist { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; max-width: 520px; margin: 32px auto 0; }
+.waitlist input {
+  flex: 1 1 240px; min-height: 52px; padding: 0 22px; border-radius: 999px;
+  background: var(--panel); border: 1px solid #52525b; color: var(--ink); font: 400 16px Inter, system-ui, sans-serif;
+}
+.waitlist input::placeholder { color: var(--dim); }
+.waitlist input[aria-invalid="true"] { border-color: #f87171; }
+.waitlist.done input, .waitlist.done button { display: none; }
+.form-msg { flex-basis: 100%; min-height: 1.4em; font-size: 15px; color: var(--ink-2); }
+.form-msg.ok { color: var(--green); font-weight: 600; }
+.form-msg.err { color: #fca5a5; }
+.cta-row { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 32px; }
 
-/* Hábitos colecionáveis (os cinco materiais de habitMaterials.ts) */
-.wallet{position:relative;height:330px;margin-top:30px}
-.metal{position:absolute;left:0;right:0;margin:0 auto;width:min(100%,320px);aspect-ratio:1.586;border-radius:18px;padding:16px 18px;display:flex;flex-direction:column;justify-content:space-between;text-align:left;
-  box-shadow:0 14px 30px rgba(0,0,0,.5),inset 0 0 0 .5px rgba(255,255,255,.18)}
-.metal .m-top{display:flex;justify-content:space-between;font:500 12px/1 var(--body);opacity:.7}
-.metal .m-name{font:800 20px/1.15 var(--display);letter-spacing:-.035em}
-.metal .m-n{font:600 14px/1 var(--body);opacity:.75;margin-top:6px}
-.m-grafite{top:0;background:linear-gradient(135deg,#3E3E43,#222225 52%,#303034);color:#F2F2F7}
-.m-aco{top:32px;background:linear-gradient(135deg,#F1F3F5,#AEB5BD 40%,#DDE0E4 66%,#8D949C);color:#14161A}
-.m-titanio{top:64px;background:linear-gradient(135deg,#A39D94,#5E5A54 44%,#8A847C 70%,#47443F);color:#FBF8F3}
-.m-ouro{top:96px;background:linear-gradient(135deg,#FCEBBB,#D2A44F 40%,#F2D48C 66%,#AA7A2C);color:#2E1F00}
-.m-black{top:128px;background:linear-gradient(135deg,#1B1B1B,#070707 55%,#151515);color:#fff}
-@media (max-width:420px){.wallet{height:300px}}
+/* o iPhone: a tela real dentro de um contorno simples, de frente */
+.phone {
+  width: 300px; aspect-ratio: 598 / 1300; border-radius: 48px; padding: 9px;
+  background: #1c1c1f; border: 1px solid #3a3a40;
+  box-shadow: 0 40px 80px -30px rgba(0, 0, 0, .9), inset 0 0 0 2px #0c0c0e;
+}
+.phone img { width: 100%; height: 100%; object-fit: cover; object-position: top; border-radius: 40px; }
+.phone.top { aspect-ratio: 598 / 1000; border-radius: 48px 48px 0 0; border-bottom: 0; padding-bottom: 0; }
+.phone.top img { border-radius: 40px 40px 0 0; }
 
-/* Mais: lista curta em três colunas, centralizada */
-.more{display:grid;grid-template-columns:repeat(3,1fr);gap:40px 28px;margin-top:88px;text-align:center}
-.more h3{font-size:20px}
-.more p{margin:6px auto 0;color:var(--ink2);font-size:15.5px;max-width:20em}
-@media (max-width:820px){.more{grid-template-columns:1fr 1fr}}
-@media (max-width:480px){.more{gap:28px 16px;margin-top:64px}.more h3{font-size:18px}.more p{font-size:14.5px}}
+.hero-phones { display: flex; justify-content: center; align-items: flex-end; gap: clamp(12px, 3vw, 36px); margin-top: 64px; }
+.hero-phones .phone { flex: none; }
+.hero-phones .phone.side { width: 250px; opacity: .55; }
+@media (max-width: 860px) { .hero-phones .phone.side { display: none; } }
+@media (max-width: 400px) { .hero-phones .phone { width: 86vw; } }
 
-/* Stickers */
-.stories{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:64px}
-.story{position:relative;aspect-ratio:9/16;border-radius:24px;overflow:hidden;border:1px solid var(--line);background:var(--surface)}
-.story > img.ph{width:100%;height:100%;object-fit:cover}
-.story::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05),rgba(0,0,0,.38))}
-.story img.st{position:absolute;z-index:1;left:6%;width:88%;height:auto}
-.story:nth-child(1) img.st{top:8%}
-.story:nth-child(2) img.st{bottom:8%}
-.story:nth-child(3) img.st{bottom:7%}
-.story:nth-child(4) img.st{bottom:10%}
-.story:nth-child(even){margin-top:28px}
-#postar .note{text-align:center;margin-top:56px}
-@media (max-width:820px){
-  .stories{grid-auto-flow:column;grid-auto-columns:62%;grid-template-columns:none;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(var(--gutter) * -1);padding:0 var(--gutter) 30px;scrollbar-width:none}
-  .stories::-webkit-scrollbar{display:none}
-  .story{scroll-snap-align:center}
-  #postar .note{margin-top:20px}
+/* ---------- blocos ---------- */
+.block { padding: clamp(80px, 11vw, 140px) 0; }
+.block + .block { border-top: 1px solid var(--line); }
+.head { text-align: center; max-width: 760px; margin: 0 auto; }
+.head h2, .row h2 { font-size: clamp(36px, 5.4vw, 64px); }
+.head .lead { margin-top: 18px; }
+
+.pain { padding: clamp(80px, 11vw, 140px) 0; border-top: 1px solid var(--line); background: linear-gradient(180deg, #0f0f12, var(--bg)); }
+.pain h2 { font-size: clamp(34px, 5vw, 60px); max-width: 18ch; margin: 0 auto; text-align: center; }
+.pain .lead { text-align: center; max-width: 40ch; margin: 22px auto 0; }
+
+/* uma função por linha: o texto de um lado, a tela do outro */
+.rows { display: grid; gap: clamp(80px, 10vw, 140px); margin-top: clamp(56px, 7vw, 96px); }
+.row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: clamp(32px, 6vw, 96px); }
+.row:nth-child(even) .copy { order: 2; }
+.row .media { display: flex; justify-content: center; }
+.row .phone { width: min(320px, 78vw); }
+.row .lead { margin-top: 18px; max-width: 40ch; }
+.kicker { font-size: 14px; font-weight: 600; letter-spacing: .02em; color: var(--green); margin-bottom: 14px; }
+.ticks { list-style: none; padding: 0; margin: 24px 0 0; display: grid; gap: 12px; }
+.ticks li { position: relative; padding-left: 30px; color: var(--ink-2); }
+.ticks li::before { content: ""; position: absolute; left: 0; top: .3em; width: 18px; height: 18px; border-radius: 50%; background: var(--panel-2); box-shadow: inset 0 0 0 1.5px var(--green); }
+.ticks li::after { content: ""; position: absolute; left: 6px; top: calc(.3em + 5px); width: 6px; height: 4px; border-left: 1.5px solid var(--green); border-bottom: 1.5px solid var(--green); transform: rotate(-45deg); }
+.ticks b { color: var(--ink); font-weight: 600; }
+@media (max-width: 860px) {
+  .row { grid-template-columns: minmax(0, 1fr); text-align: center; }
+  .row:nth-child(even) .copy { order: 0; }
+  .row .lead { margin-inline: auto; }
+  .ticks { text-align: left; max-width: 420px; margin-inline: auto; }
 }
 
-/* Perguntas */
-.faq{max-width:720px;margin:48px auto 0}
-.faq details{border-bottom:1px solid var(--hair)}
-.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:68px;font:700 20px/1.25 var(--display);letter-spacing:-.03em}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";font:400 26px/1 var(--body);color:var(--ink3);transition:transform .2s ease}
-.faq details[open] summary::after{transform:rotate(45deg)}
-.faq details p{padding:0 0 22px;color:var(--ink2);max-width:36em}
+/* as 6 áreas */
+.areas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 56px; }
+.area { background: var(--panel); border-radius: var(--radius); padding: 22px 22px 26px; display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 16px; align-items: center; }
+.area img { width: 84px; height: 84px; object-fit: contain; }
+.area h3 { font-size: 22px; }
+.area p { margin-top: 6px; color: var(--ink-2); font-size: 15px; }
+@media (max-width: 960px) { .areas { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .areas { grid-template-columns: minmax(0, 1fr); } }
 
-/* Fecho */
-.final{position:relative;text-align:center;padding:100px 0 130px;overflow:hidden}
-.final::before{content:"";position:absolute;left:50%;bottom:-300px;width:1000px;height:640px;transform:translateX(-50%);
-  background:radial-gradient(50% 50% at 50% 50%,rgba(250,250,250,.06),transparent 70%);pointer-events:none}
-.final .wrap{position:relative}
-.final img.wave{width:128px;height:auto;margin:0 auto 26px}
-.final h2{font-size:clamp(42px,7vw,84px);max-width:10em;margin:0 auto}
-.final .lead{margin-top:20px}
-footer{border-top:1px solid var(--line);padding:32px 0 48px;font-size:14px;color:var(--ink3);text-align:center}
-footer .wrap{display:flex;flex-direction:column;align-items:center;gap:8px}
-footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 24px}
-footer a{display:inline-block;text-decoration:none;color:var(--ink2);padding:12px 0}
-footer a:hover{color:var(--ink)}
+/* widgets: o desenho do widget de Constância e o de Sequência, em CSS */
+.widgets { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 56px; max-width: 760px; margin-inline: auto; }
+.widget { background: #111113; border: 1px solid var(--line); border-radius: 32px; padding: 22px; min-height: 180px; display: flex; flex-direction: column; justify-content: space-between; }
+.widget .w-title { font-weight: 600; font-size: 16px; }
+.widget .w-title span { color: var(--dim); }
+.grid-days { display: grid; grid-template-columns: repeat(14, minmax(0, 1fr)); gap: 5px; margin-top: 18px; }
+.grid-days i { aspect-ratio: 1; border-radius: 4px; background: var(--ink); }
+.grid-days i.off { background: #2a2a2e; }
+.streak-n { font-family: var(--display); font-weight: 800; font-size: 72px; line-height: 1; letter-spacing: -.03em; }
+.streak-n small { font-family: Inter, sans-serif; font-weight: 600; font-size: 20px; color: var(--dim); letter-spacing: 0; margin-left: 6px; }
+.w-check { display: flex; align-items: center; gap: 12px; margin-top: 14px; color: var(--ink-2); font-size: 15px; }
+.w-check i { flex: none; width: 24px; height: 24px; border-radius: 50%; box-shadow: inset 0 0 0 2px #52525b; }
+.w-check i.on { background: var(--green); box-shadow: none; }
+@media (max-width: 640px) { .widgets { grid-template-columns: minmax(0, 1fr); } }
 
-/* Celular: seções mais juntas, as três telas num carrossel que se arrasta para o lado. */
-@media (max-width:640px){
-  section.block{padding:84px 0}
-  .pain{padding:72px 0 8px}
-  .head .lead{margin-top:14px;font-size:16px}
-  .steps{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:84%;gap:12px;max-width:none;margin:40px calc(var(--gutter) * -1) 0;
-    padding:0 var(--gutter) 4px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 var(--gutter);scrollbar-width:none}
-  .steps::-webkit-scrollbar{display:none}
-  .step{scroll-snap-align:center;padding:26px 20px 0;border-radius:26px}
-  .step h3{font-size:24px}
-  .step > p:not(.step-n){font-size:15px}
-  .step .phone.crop{height:300px;width:min(240px,84%)}
-  #como-funciona .cta-row{margin-top:32px}
-  .bento{margin-top:40px;gap:12px}
-  .tile{padding:28px 18px 24px;border-radius:26px}
-  .tile > p{font-size:15px}
-  .area{padding:6px 14px 6px 6px}
-  .area img{width:36px;height:36px}
-  .area span{font-size:15px}
-  .phone.crop{height:320px}
-  .stories{margin-top:40px}
-  .faq{margin-top:28px}
-  .faq summary{font-size:18px;min-height:60px}
-  .final{padding:72px 0 96px}
-  .final img.wave{width:104px}
-}
+/* perguntas */
+.faq { max-width: 760px; margin: 48px auto 0; display: grid; gap: 10px; }
+.faq details { background: var(--panel); border-radius: 22px; padding: 0 24px; }
+.faq summary { cursor: pointer; list-style: none; min-height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 16px; font-weight: 600; font-size: 17px; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; font-size: 24px; font-weight: 400; color: var(--dim); transition: transform .2s ease; }
+.faq details[open] summary::after { transform: rotate(45deg); }
+.faq details p { padding: 0 0 22px; color: var(--ink-2); }
 
-/* Entrada das seções: curta, uma vez, e desligada com "Reduzir movimento". */
-.reveal{opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .5s cubic-bezier(.2,.7,.2,1)}
-.reveal.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  .reveal{opacity:1;transform:none;transition:none}
-  .btn{transition:none}
-}
+/* fecho */
+.final { padding: clamp(90px, 12vw, 160px) 0; text-align: center; border-top: 1px solid var(--line); position: relative; overflow: hidden; }
+.final h2 { font-size: clamp(40px, 7vw, 88px); max-width: 14ch; margin: 0 auto; }
+.final .lead { margin-top: 20px; }
 
-/* Página solta (sem o reset do Tailwind do PWA): zera margens e usa border-box. */
-html,body{margin:0;background:#09090B}
-*,*::before,*::after{box-sizing:border-box}
-h1,h2,h3,p,ul,figure{margin:0}
+footer { border-top: 1px solid var(--line); padding: 32px 0 48px; color: var(--dim); font-size: 14px; }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; justify-content: space-between; }
+footer nav { display: flex; flex-wrap: wrap; gap: 4px 18px; }
+footer a { color: var(--ink-2); text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
+footer a:hover { color: var(--ink); }
 
-.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-.skip{position:absolute;left:12px;top:-60px;z-index:100;padding:12px 16px;border-radius:12px;background:var(--ink);color:var(--primary-ink);font-weight:600;text-decoration:none}
-.skip:focus{top:12px}
-
-/* Antes do lançamento: lista de espera. No lançamento (app.js → appStoreUrl), os botões da loja. */
-html:not([data-mode="store"]) .only-store{display:none !important}
-html[data-mode="store"] .only-waitlist{display:none !important}
-
-/* Campo de e-mail + botão, numa linha (quebra no celular estreito). */
-.waitlist{display:flex;flex-wrap:wrap;gap:10px;margin-top:32px;max-width:460px}
-.waitlist input{flex:1 1 220px;min-width:0;min-height:52px;padding:0 20px;border-radius:999px;border:0;background:var(--surface);color:var(--ink);
-  box-shadow:inset 0 0 0 1px var(--btn-line);font:500 17px/1 var(--body)}
-.waitlist input::placeholder{color:var(--ink-dim)}
-.waitlist input:focus{outline:none;box-shadow:inset 0 0 0 2px var(--ink)}
-.waitlist input[aria-invalid="true"]{box-shadow:inset 0 0 0 2px #F87171}
-.waitlist .btn{flex:0 0 auto}
-.waitlist .btn[disabled]{opacity:.6;cursor:default}
-.form-msg{flex-basis:100%;min-height:20px;margin-top:2px;font-size:14px;color:var(--ink2)}
-.form-msg.ok{color:var(--em)}
-.form-msg.err{color:#F87171}
-.waitlist.done input,.waitlist.done .btn{display:none}
-.waitlist.done .form-msg{font-size:16px;margin-top:0}
-.waitlist{margin-left:auto;margin-right:auto;justify-content:center}
-.form-msg{text-align:center}
-.hero .waitlist{margin-top:32px}
-.final .waitlist{margin-top:32px}
-@media (max-width:640px){
-  .hero .waitlist{margin-top:20px;width:100%;max-width:420px;flex-wrap:wrap;gap:8px}
-  .waitlist input{flex:1 1 0;min-height:54px;padding:0 18px}
-  .waitlist .btn{flex:0 0 auto;min-height:54px;padding:0 20px}
-  .hero .form-msg{min-height:0}
-  .hero .form-msg:empty{display:none}
-}
+/* aparece uma vez, de leve */
+html.js-ready .reveal { opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s ease; }
+html.js-ready .reveal.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { html.js-ready .reveal { opacity: 1; transform: none; transition: none; } .btn { transition: none; } }

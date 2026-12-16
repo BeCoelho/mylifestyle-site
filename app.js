@@ -14,11 +14,24 @@ const CONFIG = {
   supabaseKey: "sb_publishable_3b7Ce_BBNUm1gb6FS26tBg_IWMfCEjJ",
   // PostHog: o projeto do app nativo ("MyLifestyle App", 772785), só para contar visitas e inscrições (nunca manda o e-mail).
   posthogKey: "phc_m5cDyyeiATz9abtxbst9QKcgx6yHfVsg9rHNjaBhjRCu",
-  pageVersion: "site_2026_11",
+  pageVersion: "site_2026_12",
 };
 
 const isStore = Boolean(CONFIG.appStoreUrl);
+
+/* As frases do formulário nas duas línguas da página (o <html lang> decide). */
+const PT = (document.documentElement.lang || "").toLowerCase().startsWith("pt");
+const MSG = PT ? {
+  bad: "Confira o seu e-mail.", saving: "Salvando…",
+  already: "Você já está na lista. Até o dia do lançamento.", ok: "Pronto, você está na lista. Mandamos um e-mail no dia do lançamento.",
+  fail: "Não deu certo. Tente de novo daqui a pouco.", soundOn: "Ligar o som", soundOff: "Desligar o som",
+} : {
+  bad: "Check your email address.", saving: "Saving…",
+  already: "You're already on the list. See you on launch day.", ok: "You're on the list. We'll email you on launch day.",
+  fail: "Something went wrong. Try again in a moment.", soundOn: "Sound on", soundOff: "Sound off",
+};
 document.documentElement.dataset.mode = isStore ? "store" : "waitlist";
+document.documentElement.classList.add("js-ready");
 
 /* ---------- PostHog (carrega depois da página, sem travar a pintura) ---------- */
 function loadPostHog() {
@@ -89,16 +102,16 @@ function setupWaitlist(form) {
     const email = input.value.trim();
     if (!EMAIL_RE.test(email)) {
       input.setAttribute("aria-invalid", "true");
-      say("Check your email address.", "err");
+      say(MSG.bad, "err");
       input.focus();
       return;
     }
     button.disabled = true;
-    say("Saving…");
+    say(MSG.saving);
     try {
       const result = await joinWaitlist(email, place);
       form.classList.add("done");
-      say(result === "already" ? "You're already on the list. See you on launch day." : "You're on the list. We'll email you on launch day.", "ok");
+      say(result === "already" ? MSG.already : MSG.ok, "ok");
       track("waitlist_joined", { place, already: result === "already" });
       // As duas caixas (topo e fim) ficam com a mesma resposta.
       document.querySelectorAll("form.waitlist").forEach((other) => {
@@ -108,7 +121,7 @@ function setupWaitlist(form) {
         m.textContent = msg.textContent; m.className = msg.className;
       });
     } catch (_) {
-      say("Something went wrong. Try again in a moment.", "err");
+      say(MSG.fail, "err");
       track("waitlist_failed", { place });
     } finally {
       button.disabled = false;
@@ -169,7 +182,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const p = video.play(); if (p) p.catch(() => undefined);
         track("landing_sound_on");
       }
-      sound.textContent = video.muted ? "Sound on" : "Sound off";
+      sound.textContent = video.muted ? MSG.soundOn : MSG.soundOff;
       sound.setAttribute("aria-pressed", String(!video.muted));
     });
   }

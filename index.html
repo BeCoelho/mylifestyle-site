@@ -3,45 +3,48 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>MyLifestyle · Your whole life, finally in one place</title>
-  <meta name="description" content="Body, studies, work, money: a ready-made guide for each area, a few taps a day, and you see yourself getting better. Coming soon to iPhone.">
+  <title>MyLifestyle · Every area of your life, finally in one place</title>
+  <meta name="description" content="Ready-made protocols for health, focus, work, studies, money and routine. Check off your day in a few taps and see the progress you couldn't see. Coming soon to iPhone.">
   <meta name="theme-color" content="#09090B">
   <link rel="canonical" href="https://mylifestyle.pro/">
+  <link rel="alternate" hreflang="en" href="https://mylifestyle.pro/">
+  <link rel="alternate" hreflang="pt-BR" href="https://mylifestyle.pro/pt/">
+  <link rel="alternate" hreflang="x-default" href="https://mylifestyle.pro/">
   <link rel="icon" href="favicon.ico">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <!-- No lançamento: descomentar e trocar o id pelo da App Store (faixa "Abrir na App Store" no Safari do iPhone).
+  <!-- No lançamento: descomentar e trocar o id pelo da App Store (6845577481 no App Store Connect; conferir o id público).
   <meta name="apple-itunes-app" content="app-id=0000000000">
   -->
-  <meta property="og:title" content="MyLifestyle · Your whole life, finally in one place">
-  <meta property="og:description" content="Body, studies, work, money: a ready-made guide for each area, a few taps a day, and you see yourself getting better. Coming soon to iPhone.">
+  <meta property="og:title" content="MyLifestyle · Every area of your life, finally in one place">
+  <meta property="og:description" content="Ready-made protocols for health, focus, work, studies, money and routine. Check off your day in a few taps and see the progress you couldn't see. Coming soon to iPhone.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://mylifestyle.pro/">
-  <meta property="og:image" content="https://mylifestyle.pro/assets/poster-anuncio.jpg">
+  <meta property="og:image" content="https://mylifestyle.pro/assets/og-en.png">
   <meta property="og:site_name" content="MyLifestyle">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700..800&family=Geist+Mono:wght@500&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700..800&family=Inter:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="styles.css">
   <script defer src="app.js"></script>
 </head>
-<body class="ml-landing">
+<body>
 <a class="skip" href="#topo">Skip to content</a>
 
-<!-- Layout de 01/12/2026: tudo centralizado (referência: pattrn.io). Nav em pílula flutuante, título-gancho,
-     subtítulo curto, botão embaixo, o vídeo do app no meio de duas telas em leque e, depois, as telas. -->
+<!-- Gerado por um molde só nas duas línguas (en na raiz, pt-BR em /pt/). Mudou um, mude o outro.
+     Dez/2026: a página conta o app nativo como a página da loja (docs/lojas/PAGINA_DA_LOJA_2026-12.md no
+     repositório do app): as 6 áreas, protocolos com fonte, escudo, Progresso e Padrões, Concluídos, Estúdio
+     e widgets. Sem preço. As telas em assets/app/ são provisórias: trocar pelas da conta de demonstração. -->
 <header class="nav">
   <div class="pill">
-    <a class="brand" href="#topo" aria-label="MyLifestyle, back to top">
-      <svg viewBox="0 0 803 424" aria-hidden="true"><path fill="#FAFAFA" d="M 374 30 L 352 20 L 230 20 L 215 25 L 203 36 L 21 374 L 20 383 L 26 396 L 37 402 L 156 402 L 168 397 L 177 387 L 268 215 L 282 206 L 292 209 L 298 215 L 378 337 L 387 341 L 394 336 L 470 205 L 475 187 L 471 171 Z"/><path fill="#2BD475" d="M 726 24 L 715 20 L 619 20 L 602 26 L 594 34 L 489 205 L 397 365 L 393 384 L 402 398 L 413 403 L 714 403 L 727 399 L 738 389 L 780 312 L 782 302 L 778 291 L 764 282 L 633 282 L 622 271 L 622 262 L 734 50 L 735 38 Z"/></svg>
-      <span>MyLifestyle</span>
-    </a>
+    <a class="brand" href="#topo" aria-label="MyLifestyle"><svg viewBox="0 0 803 424" aria-hidden="true"><path fill="#FAFAFA" d="M 374 30 L 352 20 L 230 20 L 215 25 L 203 36 L 21 374 L 20 383 L 26 396 L 37 402 L 156 402 L 168 397 L 177 387 L 268 215 L 282 206 L 292 209 L 298 215 L 378 337 L 387 341 L 394 336 L 470 205 L 475 187 L 471 171 Z"/><path fill="#2BD475" d="M 726 24 L 715 20 L 619 20 L 602 26 L 594 34 L 489 205 L 397 365 L 393 384 L 402 398 L 413 403 L 714 403 L 727 399 L 738 389 L 780 312 L 782 302 L 778 291 L 764 282 L 633 282 L 622 271 L 622 262 L 734 50 L 735 38 Z"/></svg><span>MyLifestyle</span></a>
     <nav class="nav-links" aria-label="Sections">
       <a href="#como-funciona">How it works</a>
-      <a href="#recursos">Features</a>
-      <a href="#postar">Stickers</a>
+      <a href="#areas">Areas</a>
+      <a href="#widgets">Widgets</a>
       <a href="#perguntas">FAQ</a>
     </nav>
+    <a class="lang" href="pt/" hreflang="pt-BR" lang="pt-BR" aria-label="Português">PT</a>
     <a class="btn btn-primary btn-sm js-cta only-waitlist" href="#lista">Get notified</a>
     <a class="btn btn-primary btn-sm js-store only-store" href="#">Download</a>
   </div>
@@ -49,11 +52,11 @@
 
 <main id="topo">
 
-<!-- HERO: gancho, subtítulo, botão e o vídeo -->
 <section class="hero">
+  <div class="art" aria-hidden="true"><img src="assets/tema-health.webp" alt="" style="left:3%;top:150px;transform:rotate(-8deg)"><img src="assets/tema-study.webp" alt="" style="left:9%;top:380px;transform:rotate(6deg)"><img src="assets/app/tema-cutting.png" alt="" style="left:1%;top:610px;transform:rotate(-4deg)"><img src="assets/tema-money.webp" alt="" style="right:3%;top:160px;transform:rotate(7deg)"><img src="assets/tema-mind.webp" alt="" style="right:10%;top:390px;transform:rotate(-6deg)"><img src="assets/app/tema-aesthetic.png" alt="" style="right:1%;top:620px;transform:rotate(5deg)"></div>
   <div class="wrap">
-    <h1 class="hero-title">Your whole life, <em>finally in one place.</em></h1>
-    <p class="lead">Body, studies, work, money. A ready-made guide for each area, a few taps a day, and you see yourself getting better.</p>
+    <h1>Every area of your life. <em>Finally in one place.</em></h1>
+    <p class="lead">Pick a ready-made protocol, check off your day in a few taps and let the app show you what you couldn't see on your own.</p>
     <form class="waitlist only-waitlist" data-place="hero" novalidate>
       <label class="sr-only" for="email-hero">Your email</label>
       <input id="email-hero" type="email" name="email" placeholder="Your email" autocomplete="email" inputmode="email" required>
@@ -61,168 +64,123 @@
       <p class="form-msg" role="status" aria-live="polite"></p>
     </form>
     <div class="cta-row only-store"><a class="btn btn-primary btn-lg js-store" href="#">Download on the App Store</a></div>
-    <p class="note only-waitlist">Coming soon to iPhone. Free, and we'll email you once, on launch day.</p>
-
-    <div class="hero-visual">
-      <div class="phone side l" aria-hidden="true"><div class="screen"><img src="assets/tela-protocolos.webp" alt=""></div></div>
-      <div class="phone side r" aria-hidden="true"><div class="screen"><img src="assets/tela-progresso.webp" alt=""></div></div>
-      <div class="film">
-        <video id="ad" data-src="assets/anuncio.mp4" poster="assets/poster-anuncio.webp" muted loop playsinline preload="none"
-               aria-label="MyLifestyle video: pick a guide, check off the day, keep the streak, collect habits and share your progress"></video>
-        <button class="sound" id="sound" type="button" aria-pressed="false">Sound on</button>
-      </div>
+    <p class="note only-waitlist">Coming soon to iPhone. We'll email you once, on launch day.</p>
+    <div class="hero-phones">
+      <div class="phone top side" aria-hidden="true"><img src="assets/app/progresso.jpg" alt=""></div>
+      <div class="phone top"><img src="assets/app/protocolos.jpg" alt="The Protocols screen: three active protocols from different areas, each with its days"></div>
+      <div class="phone top side" aria-hidden="true"><img src="assets/app/protocolo.jpg" alt=""></div>
     </div>
   </div>
 </section>
 
-<!-- A DOR -->
 <section class="pain">
   <div class="wrap reveal">
-    <h2>Too many areas, too little clarity. <em>It's not you. It's how you've been planning.</em></h2>
-    <p class="lead">MyLifestyle puts every area on one screen and shows you, day by day, that it's working.</p>
-    <div class="cta-row"><a class="btn btn-primary js-cta only-waitlist" href="#lista">Get notified</a><a class="btn btn-primary js-store only-store" href="#">Download on the App Store</a></div>
+    <h2>The mirror takes weeks to change. <em>Your progress doesn't have to wait.</em></h2>
+    <p class="lead">Most people quit right before it shows. MyLifestyle keeps every area on one screen and shows you, day by day, that it's working.</p>
   </div>
 </section>
 
-<!-- COMO FUNCIONA: as três telas -->
 <section class="block" id="como-funciona">
   <div class="wrap">
     <div class="head reveal">
-      <h2>Three screens. <em>That's all you need.</em></h2>
-      <p class="lead">Easy to open, quick to check off and clear about whether you're improving.</p>
+      <h2>Pick. Check off. <em>See it add up.</em></h2>
+      <p class="lead">Easy to start, quick to check off, clear about whether you're improving.</p>
     </div>
-    <div class="steps">
-      <article class="step reveal">
-        <p class="step-n">Step 1</p>
-        <h3>Pick a guide</h3>
-        <p>29 ready-made guides by area, from an easy 7 days to 30-day challenges. Or build your own.</p>
-        <div class="phone crop"><div class="screen"><img src="assets/tela-protocolos.webp" alt="The Protocols screen: ready-made guides for the Body area" loading="lazy"><span class="island"></span><span class="time">9:41</span></div></div>
+    <div class="rows">
+      <article class="row reveal">
+        <div class="copy">
+          <p class="kicker">Ready-made protocols</p>
+          <h2>Start today. <em>Nothing to build.</em></h2>
+          <p class="lead">A protocol for each area, from an easy 7 days to 30-day challenges. Every task says how to do it and where the idea comes from.</p>
+          <ul class="ticks"><li><b>With sources:</b> the study or guideline behind each habit.</li><li><b>A few at once:</b> one per area, or build your own.</li><li><b>Not everything is daily:</b> weekly goals, like the gym 3 times a week.</li></ul>
+        </div>
+        <div class="media"><div class="phone"><img src="assets/app/protocolo.jpg" alt="A protocol open: day 27 of 30, its rhythm and each task" loading="lazy"></div></div>
       </article>
-      <article class="step reveal">
-        <p class="step-n">Step 2</p>
-        <h3>Check off your day</h3>
-        <p>What's left today, in each area. One tap and it's done.</p>
-        <div class="phone crop"><div class="screen"><img src="assets/tela-inicio.webp" alt="The Home screen: the days of the week, today's tasks and the streak" loading="lazy"><span class="island"></span><span class="time">9:41</span></div></div>
+      <article class="row reveal">
+        <div class="copy">
+          <p class="kicker">Your day</p>
+          <h2>A few taps. <em>A bad day doesn't reset you.</em></h2>
+          <p class="lead">Today puts every active protocol on one screen. Check your first task and your streak lights up.</p>
+          <ul class="ticks"><li><b>Weekly shield:</b> missed a day? It covers it.</li><li><b>Reminder</b> at the time you choose.</li><li><b>Milestones</b> from your first week.</li></ul>
+        </div>
+        <div class="media"><div class="phone"><img src="assets/app/inicio.jpg" alt="The Today screen: the streak, the week and today's tasks" loading="lazy"></div></div>
       </article>
-      <article class="step reveal">
-        <p class="step-n">Step 3</p>
-        <h3>Watch it grow</h3>
-        <p>Your last 30 days, your rhythm and what the app has learned about you.</p>
-        <div class="phone crop"><div class="screen"><img src="assets/tela-progresso.webp" alt="The Progress screen: tasks from the last 30 days, patterns and rhythm" loading="lazy"><span class="island"></span><span class="time">9:41</span></div></div>
+      <article class="row reveal">
+        <div class="copy">
+          <p class="kicker">Progress</p>
+          <h2>See the progress <em>you couldn't see.</em></h2>
+          <p class="lead">Everything you do over the last 30 days adds up, area by area. And the app learns from what you check and when.</p>
+          <ul class="ticks"><li><b>Patterns:</b> which task sets up a good day, how many fit, your weakest day of the week.</li><li><b>Rhythm:</b> a calendar of what you did, by week, month and year.</li></ul>
+        </div>
+        <div class="media"><div class="phone"><img src="assets/app/progresso.jpg" alt="The Progress screen: tasks from the last 30 days by area and a pattern the app found" loading="lazy"></div></div>
+      </article>
+      <article class="row reveal">
+        <div class="copy">
+          <p class="kicker">Completed</p>
+          <h2>Finish a protocol. <em>Keep it.</em></h2>
+          <p class="lead">Finished protocols stay in Completed as metal cards, from Graphite to Black. Proof of what you did, not just a checkbox.</p>
+        </div>
+        <div class="media"><div class="phone"><img src="assets/app/concluidos.jpg" alt="The Completed screen: a finished protocol as a Graphite card, 100% rhythm" loading="lazy"></div></div>
+      </article>
+      <article class="row reveal">
+        <div class="copy">
+          <p class="kicker">Studio</p>
+          <h2>Post your progress. <em>Real numbers.</em></h2>
+          <p class="lead">The Studio turns your own numbers into a sticker for a photo or a story: your day, your week or your challenge.</p>
+        </div>
+        <div class="media"><div class="phone"><img src="assets/app/estudio.jpg" alt="The Studio: a sticker with the day's numbers on a photo" loading="lazy"></div></div>
       </article>
     </div>
-    <div class="cta-row reveal"><a class="btn btn-primary js-cta only-waitlist" href="#lista">Get notified</a><a class="btn btn-primary js-store only-store" href="#">Download on the App Store</a></div>
   </div>
 </section>
 
-<!-- RECURSOS -->
-<section class="block" id="recursos">
+<section class="block" id="areas">
   <div class="wrap">
     <div class="head reveal">
-      <h2>Made to keep you going. <em>And to show it.</em></h2>
-      <p class="lead">Every finished day counts for something you can see.</p>
+      <h2>Six areas. <em>One screen.</em></h2>
+      <p class="lead">The areas people try to fix all at once. Pick one to start, add the others when you're ready.</p>
     </div>
-
-    <div class="bento">
-      <article class="card tile wide reveal">
-        <h3>A guide for every area</h3>
-        <p>Up to 4 at once, one for each area. You just pick one and start today.</p>
-        <div class="areas">
-          <div class="area"><img src="assets/tema-health.webp" alt="" loading="lazy"><span>Body</span></div>
-          <div class="area"><img src="assets/tema-mind.webp" alt="" loading="lazy"><span>Routine and focus</span></div>
-          <div class="area"><img src="assets/tema-work.webp" alt="" loading="lazy"><span>Work</span></div>
-          <div class="area"><img src="assets/tema-study.webp" alt="" loading="lazy"><span>Studies</span></div>
-          <div class="area"><img src="assets/tema-money.webp" alt="" loading="lazy"><span>Money</span></div>
-          <div class="area"><img src="assets/tema-social.webp" alt="" loading="lazy"><span>Relationships</span></div>
-          <div class="area"><img src="assets/tema-grooming.webp" alt="" loading="lazy"><span>Appearance</span></div>
-        </div>
-      </article>
-
-      <article class="card tile reveal">
-        <h3>Keep your streak alive</h3>
-        <p>Every finished day lights the flame. 9 mascots on the way to day 27, and three rare ones for those who go far.</p>
-        <div class="flames">
-          <div class="flame-row">
-            <figure><img src="assets/chama-1.webp" alt="Day 1 mascot" style="width:52%" loading="lazy"><figcaption>Day 1</figcaption></figure>
-            <figure><img src="assets/chama-3.webp" alt="Day 6 mascot" style="width:64%" loading="lazy"><figcaption>6</figcaption></figure>
-            <figure><img src="assets/chama-5.webp" alt="Day 12 mascot" style="width:76%" loading="lazy"><figcaption>12</figcaption></figure>
-            <figure><img src="assets/chama-7.webp" alt="Day 18 mascot" style="width:88%" loading="lazy"><figcaption>18</figcaption></figure>
-            <figure><img src="assets/chama-9.webp" alt="Day 27 mascot" style="width:100%" loading="lazy"><figcaption>27</figcaption></figure>
-          </div>
-          <div class="rares">
-            <figure><img src="assets/raro-50.webp" alt="Rare mascot for 50 days" loading="lazy"><figcaption><b>50</b> days</figcaption></figure>
-            <figure><img src="assets/raro-100.webp" alt="Rare mascot for 100 days" loading="lazy"><figcaption><b>100</b> days</figcaption></figure>
-            <figure><img src="assets/raro-365.webp" alt="Phoenix, the rare mascot for 365 days" loading="lazy"><figcaption><b>365</b> days</figcaption></figure>
-          </div>
-        </div>
-      </article>
-
-      <article class="card tile reveal">
-        <h3>Tasks become habits</h3>
-        <p>Keep a task long enough and it earns a material: Graphite at 15 days, all the way to Black at 120.</p>
-        <div class="wallet" role="img" aria-label="Five example habits, one in each material: Graphite, Steel, Titanium, Gold and Black">
-          <div class="metal m-grafite"><div class="m-top"><span>Habit</span><span>Graphite</span></div><div class="m-name">Drink 3L of water</div></div>
-          <div class="metal m-aco"><div class="m-top"><span>Habit</span><span>Steel</span></div><div class="m-name">Read 20 pages</div></div>
-          <div class="metal m-titanio"><div class="m-top"><span>Habit</span><span>Titanium</span></div><div class="m-name">Strength training</div></div>
-          <div class="metal m-ouro"><div class="m-top"><span>Habit</span><span>Gold</span></div><div class="m-name">Morning skincare</div></div>
-          <div class="metal m-black"><div class="m-top"><span>Habit</span><span>Black</span></div><div><div class="m-name">Wake up at the same time</div><div class="m-n">120 days</div></div></div>
-        </div>
-      </article>
-
-      <article class="card tile wide reveal">
-        <h3>The app shows you your patterns</h3>
-        <p>The day you get the least done, the task that pulls the others along, how long you take to come back after stopping.</p>
-        <div class="phone crop"><div class="screen"><img src="assets/tela-padroes.webp" alt="The Patterns screen: the task that drives your day and your weakest day" loading="lazy"><span class="island"></span><span class="time">9:41</span></div></div>
-      </article>
-    </div>
-
-    <div class="more reveal">
-      <div><h3>Close the day</h3><p>All done? The day closes and your streak goes up.</p></div>
-      <div><h3>Weekly goals</h3><p>For what isn't daily, like working out 4 times.</p></div>
-      <div><h3>Reminder</h3><p>A nudge at the time you choose.</p></div>
-      <div><h3>Rhythm</h3><p>One square per day. Your consistency at a glance.</p></div>
-      <div><h3>Last 30 days</h3><p>How many tasks you completed, split by area.</p></div>
-      <div><h3>Your way</h3><p>Create your own tasks and protocols, whenever you want.</p></div>
+    <div class="areas">
+      <div class="area reveal"><img src="assets/tema-health.webp" alt="" loading="lazy"><div><h3>Health and wellbeing</h3><p>Workouts, protein, steps, skin care.</p></div></div>
+      <div class="area reveal"><img src="assets/tema-mind.webp" alt="" loading="lazy"><div><h3>Focus</h3><p>Less phone, a clearer head.</p></div></div>
+      <div class="area reveal"><img src="assets/tema-work.webp" alt="" loading="lazy"><div><h3>Work and projects</h3><p>Time on the project, the next step written down.</p></div></div>
+      <div class="area reveal"><img src="assets/tema-study.webp" alt="" loading="lazy"><div><h3>Studies</h3><p>Study blocks, mixed questions, review.</p></div></div>
+      <div class="area reveal"><img src="assets/tema-money.webp" alt="" loading="lazy"><div><h3>Money</h3><p>Save part of what comes in, wait before buying.</p></div></div>
+      <div class="area reveal"><img src="assets/tema-grooming.webp" alt="" loading="lazy"><div><h3>Routine</h3><p>Plan tomorrow, mornings in order, always put-together.</p></div></div>
     </div>
   </div>
 </section>
 
-<!-- STICKERS -->
-<section class="block" id="postar">
+<section class="block" id="widgets">
   <div class="wrap">
     <div class="head reveal">
-      <h2>Share your progress.</h2>
-      <p class="lead">Your numbers become stickers for your stories: your day, your week, your challenge or your last 30 days.</p>
+      <h2>Your day, <em>without opening the app.</em></h2>
+      <p class="lead">Check off tasks and see your streak from the Home Screen and the Lock Screen.</p>
     </div>
-    <div class="stories">
-      <div class="story reveal"><img class="ph" src="assets/foto-treino.webp" alt="Workout photo with the Today 5 of 7 sticker" loading="lazy"><img class="st" src="assets/sticker-hoje.webp" alt="" loading="lazy"></div>
-      <div class="story reveal"><img class="ph" src="assets/foto-estudo.webp" alt="Study photo with the last 30 days sticker" loading="lazy"><img class="st" src="assets/sticker-30-dias.webp" alt="" loading="lazy"></div>
-      <div class="story reveal"><img class="ph" src="assets/foto-glowup.webp" alt="Photo with the Day 23 of 30 sticker" loading="lazy"><img class="st" src="assets/sticker-dia-23.webp" alt="" loading="lazy"></div>
-      <div class="story reveal"><img class="ph" src="assets/foto-computador.webp" alt="Work photo with the week sticker" loading="lazy"><img class="st" src="assets/sticker-semana.webp" alt="" loading="lazy"></div>
+    <div class="widgets reveal" aria-hidden="true">
+      <div class="widget"><p class="w-title">Consistency. <span>Every day you show up.</span></p><div class="grid-days"><i></i><i></i><i></i><i class="off"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="off"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="off"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+      <div class="widget"><p class="w-title">Streak</p><p class="streak-n">23<small>days</small></p>
+        <div><p class="w-check"><i class="on"></i>Protein at 2 meals</p><p class="w-check"><i></i>6,000 steps or 20 min</p></div></div>
     </div>
-    <p class="note">Example photos and numbers, the same ones shown inside the app.</p>
   </div>
 </section>
 
-<!-- PERGUNTAS -->
 <section class="block" id="perguntas">
   <div class="wrap">
-    <div class="head reveal"><h2>Before you start</h2></div>
+    <div class="head reveal"><h2><em>Before you start</em></h2></div>
     <div class="faq reveal">
-      <details><summary>Do I have to follow a ready-made guide?</summary><p>No. You can start from a ready-made guide, build your own from scratch or mix the two.</p></details>
-      <details><summary>How many areas can I work on at once?</summary><p>Up to 4 active protocols. The Home screen shows what's left today in each one.</p></details>
-      <details class="only-waitlist"><summary>When can I download it?</summary><p>It's launching on iPhone first. Leave your email and we'll write to you on launch day, once. No spam.</p></details>
-      <details class="only-store"><summary>Which phone does it work on?</summary><p>iPhone, on the App Store.</p></details>
-      <details><summary>Do I need an account?</summary><p>You create it inside the app, in one tap with Apple. Leaving your email here only puts you on the launch list.</p></details>
+      <details><summary>Is it free?</summary><p>No. MyLifestyle is a subscription: annual, which starts with a 7-day free trial, or monthly. There is also a one-time Lifetime purchase. You cancel anytime in your Apple Account settings.</p></details>
+      <details><summary>Do I have to follow a ready-made protocol?</summary><p>No. Start from a ready-made one, build your own from scratch or mix the two. The protocol is a shortcut, not a rule.</p></details>
+      <details><summary>Which phone does it work on?</summary><p>iPhone. The widgets work on the Home Screen and the Lock Screen.</p></details>
+      <details><summary>Do I need an account?</summary><p>Yes, you create it in the app right after you start: with email, Apple or Google. Leaving your email here only puts you on the launch list.</p></details>
+      <details><summary>What happens to my data?</summary><p>No ads and no tracking. You can export or delete everything in the app, in Menu › Account and privacy.</p></details>
     </div>
   </div>
 </section>
 
-<!-- FECHO -->
 <section class="final" id="lista">
   <div class="wrap reveal">
-    <img class="wave" src="assets/pose-acenando.webp" alt="" loading="lazy">
-    <h2>Your whole life, <em>in one place.</em></h2>
+    <h2>Every area of your life. <em>One place.</em></h2>
     <p class="lead only-waitlist">Coming soon to iPhone. Be the first to know.</p>
     <form class="waitlist only-waitlist" data-place="final" novalidate>
       <label class="sr-only" for="email-final">Your email</label>
@@ -240,10 +198,10 @@
   <div class="wrap">
     <nav aria-label="Footer">
       <a href="#como-funciona">How it works</a>
-      <a href="#recursos">Features</a>
-      <a href="#perguntas">FAQ</a>
-      <a href="terms/">Terms</a> · <a href="privacy/">Privacy</a>
+      <a href="terms/">Terms</a>
+      <a href="privacy/">Privacy</a>
       <a href="support/">Support</a>
+      <a href="pt/" lang="pt-BR">Português</a>
     </nav>
     <span>© 2026 MyLifestyle</span>
   </div>

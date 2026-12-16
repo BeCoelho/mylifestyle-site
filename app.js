@@ -284,6 +284,19 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
+  /* A nav: transparente sobre o topo; depois de rolar, ganha fundo e troca para a paleta das faixas (data-stuck). */
+  const nav = root.querySelector(".nav");
+  if (nav) {
+    const top = nav.dataset.top, stuck = nav.dataset.stuck;
+    const onScroll = () => {
+      const s = scrollY > 24;
+      document.documentElement.classList.toggle("scrolled", s);
+      if (top !== stuck) { nav.classList.toggle("pal-" + stuck, s); nav.classList.toggle("pal-" + top, !s); }
+    };
+    addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+  }
+
   /* As seções aparecem uma vez, de leve. */
   const reveals = root.querySelectorAll(".reveal");
   if (reduceMotion || !("IntersectionObserver" in window)) {

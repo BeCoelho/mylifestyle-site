@@ -13,12 +13,19 @@
 // As telas são as capturas oficiais do app com os dados de demonstração (repo do app, midia/landing/, 16/12/2026),
 // copiadas para assets/app/tela-<nome>.webp; os widgets e os adesivos de postar também vêm de lá. Ainda só em inglês
 // (midia/README.md: falta o português nos dados de demonstração); quando houver, tela-<nome>-pt.webp entra sozinha.
+// 5ª rodada (dono, 16/12, em inglês): "I dont want these pre made protocol images, and I dont want protocol at first,
+// I want it in the 3rd-4th at least, widgets should come before them, progress, home page. The one I like the most is
+// the 3rd model [o preto], but the "MyLifestyle" text should be like the logo, My in white and Lifestyle in green".
+// Por isso: a paleta do site é "preto"; o nome no topo em dois tons como o logo; nada das telas do Explorar com as
+// artes dos protocolos; a ordem é o topo → Widgets → Progresso → Início (as tarefas de exemplo) → Protocolos →
+// Sequência → Concluídos. No topo: Postar, Início e Hábitos. A tela Protocols perdeu o cartão "Explore more" (a arte dos
+// protocolos prontos) e ganhou a barra de abas da tela Concluídos: assets/app/tela-protocolos.webp é essa versão.
 // Sem preço. No modo loja o botão vira o selo oficial da App Store (diretrizes de marketing da Apple) e o rodapé
 // tem a nota de marca da Apple.
 const fs = require('fs');
 const path = require('path');
 const out = process.argv[2];
-const THEME = process.argv[3] || 'esmeralda';
+const THEME = process.argv[3] || 'preto';
 const PREVIEW = process.argv[4] || null;
 
 const LOGO = (ink = '#FAFAFA') => `<svg viewBox="0 0 803 424" aria-hidden="true"><path fill="${ink}" d="M 374 30 L 352 20 L 230 20 L 215 25 L 203 36 L 21 374 L 20 383 L 26 396 L 37 402 L 156 402 L 168 397 L 177 387 L 268 215 L 282 206 L 292 209 L 298 215 L 378 337 L 387 341 L 394 336 L 470 205 L 475 187 L 471 171 Z"/><path fill="#2BD475" d="M 726 24 L 715 20 L 619 20 L 602 26 L 594 34 L 489 205 L 397 365 L 393 384 L 402 398 L 413 403 L 714 403 L 727 399 L 738 389 L 780 312 L 782 302 L 778 291 L 764 282 L 633 282 L 622 271 L 622 262 L 734 50 L 735 38 Z"/></svg>`;
@@ -32,14 +39,12 @@ const ICON = {
 /* As cores das áreas, as do app (src/theme/tokens.ts: color.area). Só no ponto ao lado de cada tarefa de exemplo. */
 const AREA_COLOR = { corpo: '#FB923C', foco: '#818CF8', trabalho: '#22D3EE', estudos: '#B5A3F2', dinheiro: '#60A5FA', rotina: '#F472B6' };
 
-/* As paletas de cada faixa. "esmeralda" é a escolhida para o site; as outras duas são as prévias pra comparar.
-   esmeralda: o topo verde, recursos em branco e verde claro, os widgets em preto, as ideias em verde.
-   preto:     o topo preto como o app, os widgets em verde, as ideias em preto.
-   contraste: o topo branco, os recursos alternando branco e preto, o verde só nos widgets e nas ideias. */
+/* As paletas de cada faixa, na ordem da página. "preto" é a do site (dono, 16/12); as outras são prévias.
+   widgets vem logo depois do topo; f: as quatro faixas de recurso (progresso, protocolos, sequência, concluídos); intro (Início) fica entre a 1ª e a 2ª. */
 const THEMES = {
-  esmeralda: { hero: 'emerald', stuck: 'white', intro: 'white', f: ['mint', 'white', 'mint', 'white'], dark: 'black', post: 'white', more: 'mint', sci: 'emerald', faq: 'white', final: 'mint' },
-  preto: { hero: 'black', stuck: 'black', intro: 'white', f: ['mint', 'white', 'mint', 'white'], dark: 'emerald', post: 'white', more: 'mint', sci: 'black', faq: 'white', final: 'black' },
-  contraste: { hero: 'white', stuck: 'white', intro: 'mint', f: ['black', 'white', 'black', 'white'], dark: 'emerald', post: 'white', more: 'black', sci: 'emerald', faq: 'white', final: 'black' },
+  preto: { hero: 'black', stuck: 'black', widgets: 'emerald', f: ['white', 'white', 'mint', 'white'], intro: 'mint', post: 'black', more: 'mint', sci: 'emerald', faq: 'white', final: 'black' },
+  esmeralda: { hero: 'emerald', stuck: 'white', widgets: 'black', f: ['white', 'white', 'mint', 'white'], intro: 'mint', post: 'white', more: 'mint', sci: 'emerald', faq: 'white', final: 'mint' },
+  contraste: { hero: 'white', stuck: 'white', widgets: 'emerald', f: ['black', 'white', 'black', 'white'], intro: 'mint', post: 'white', more: 'black', sci: 'emerald', faq: 'white', final: 'black' },
 };
 const P = THEMES[THEME];
 if (!P) throw new Error('tema desconhecido: ' + THEME);
@@ -50,37 +55,37 @@ const T = {
   en: {
     lang: 'en', base: '', other: 'pt/', otherLabel: 'PT', otherName: 'Português (Brasil)',
     title: 'MyLifestyle · Every area of your life, finally in one place',
-    desc: 'Ready-made protocols for health, focus, work, studies, money and routine. Check off your day in a few taps and watch each area grow. Coming to iPhone in January.',
+    desc: 'Health, focus, work, studies, money and routine in one app. Check off your day in a few taps, watch each area grow and see it on your Home Screen. Coming to iPhone in January.',
     skip: 'Skip to content',
     nav: ['Features', 'FAQ', 'Support'],
     notify: 'Get notified', download: 'Download',
     heroCta: 'Get notified at launch', badgeAlt: 'Download on the App Store',
     kick: 'Coming to iPhone · January 2027', kickStore: 'Now on iPhone',
     tagline: 'Every area of your life. Finally in one place.',
-    lead: 'Body, studies, work, money and routine in one simple app. Pick ready-made protocols, check off your day in a few taps and finally see yourself evolve.',
+    lead: 'Body, studies, work, money and routine in one simple app. Check off your day in a few taps, watch each area grow and finally see yourself evolve.',
     heroFine: 'iPhone · English and Português (Brasil)',
     alt: {
       inicio: 'The Home screen: today’s tasks from the Get lean, Deep work and Read every day protocols',
-      explorar: 'Explore: ready-made protocols for each area of life',
+      postar: 'Post progress: a 34-day streak sticker on a photo, ready for a story',
+      habitos: 'Habits: the tasks you keep, each with its metal, like Graphite and Steel',
       protocolos: 'Protocols: 3 of 4 active, each with its own rhythm',
-      'explorar-area': 'The Health and wellness area: protocols that start in 7 days and every-day routines',
       progresso: 'Progress: 120 tasks in the last 30 days, by area, and a pattern the app found',
       'progresso-total': 'Progress: a 34-day streak and a total of 227 tasks that only goes up',
       carteira: 'Completed: the Morning routine card in Steel, 65% rhythm',
       widgets: 'The iPhone Home Screen with the Consistency, Streak, Patterns and protocol widgets',
     },
 
-    introKick: 'Your protocols', introH: 'One protocol per area. <em>Up to 4 at once.</em>',
-    introLead: 'Body, focus, work, studies, money and routine. Choose where your energy goes right now, and every task you check lands in its area.',
+    introKick: 'Home', introH: 'Your whole day. <em>One screen.</em>',
+    introLead: 'Body, focus, work, studies, money and routine: today’s tasks from every area in one list, each checked off in a tap.',
     tasks: [['No sugar after 6pm', 'corpo'], ['2h of deep work', 'foco'], ['Read every day', 'estudos'], ['Plan tomorrow tonight', 'rotina'], ['Workout 45 min', 'corpo'], ['Wake up at 6:30', 'rotina'], ['Drink 3L of water', 'corpo'], ['25 min of study', 'estudos']],
 
     feats: [
-      { id: 'prontos', img: 'explorar-area', kick: 'Ready-made', h: 'Ready-made protocols. <em>Start today.</em>',
-        p: 'Pick a protocol for any area, from a 7-day start to a 30-day challenge or an every-day routine. Nothing to set up: every task says how to do it.',
-        li: ['Starts in 7 days', '30-day challenges', 'Every-day routines', 'Or build your own'] },
       { id: 'progresso', img: 'progresso', kick: 'Progress', h: 'Watch each area <em>grow.</em>',
         p: 'Everything you check adds up. Progress shows each area moving, and the app learns your patterns: which task sets up a good day.',
         li: ['Your tasks by area, last 30 days', 'Patterns from your own days', 'Your rhythm, week after week'] },
+      { id: 'protocolos', img: 'protocolos', kick: 'Protocols', h: 'Ready-made or your own. <em>Up to 4 at once.</em>',
+        p: 'One protocol per area, with daily tasks, weekly goals and a length. Start from a ready-made one or build your own, and see each one’s rhythm at a glance.',
+        li: ['One per area, up to 4 at once', 'Daily tasks and weekly goals', 'Ready-made or your own'] },
       { id: 'sequencia', img: 'progresso-total', kick: 'Streak', h: 'Missed a day? <em>Nothing resets.</em>',
         p: 'Your total only goes up. A weekly shield covers a missed day, so one bad day doesn’t erase your streak.',
         li: ['A total that only grows', 'One shield a week', 'A new mascot as your streak grows'] },
@@ -141,37 +146,37 @@ const T = {
   pt: {
     lang: 'pt-BR', base: '../', other: '../', otherLabel: 'EN', otherName: 'English',
     title: 'MyLifestyle · Todas as áreas da sua vida, enfim num lugar só',
-    desc: 'Protocolos prontos pra saúde, foco, trabalho, estudos, dinheiro e rotina. Marque o dia em poucos toques e veja cada área crescer. Chega no iPhone em janeiro.',
+    desc: 'Saúde, foco, trabalho, estudos, dinheiro e rotina num app só. Marque o dia em poucos toques, veja cada área crescer e acompanhe na tela inicial. Chega no iPhone em janeiro.',
     skip: 'Pular para o conteúdo',
     nav: ['Recursos', 'Perguntas', 'Suporte'],
     notify: 'Me avise', download: 'Baixar',
     heroCta: 'Me avise no lançamento', badgeAlt: 'Baixar na App Store',
     kick: 'Chega no iPhone · janeiro de 2027', kickStore: 'Já no iPhone',
     tagline: 'Todas as áreas da sua vida. Enfim num lugar só.',
-    lead: 'Corpo, estudos, trabalho, dinheiro e rotina num app só. Escolha protocolos prontos, marque o dia em poucos toques e, enfim, veja você evoluir.',
+    lead: 'Corpo, estudos, trabalho, dinheiro e rotina num app só. Marque o dia em poucos toques, veja cada área crescer e, enfim, veja você evoluir.',
     heroFine: 'iPhone · English e Português (Brasil)',
     alt: {
       inicio: 'A tela Início: as tarefas de hoje dos protocolos Get lean, Deep work e Read every day',
-      explorar: 'Explorar: protocolos prontos pra cada área da vida',
+      postar: 'Postar progresso: o adesivo da sequência de 34 dias numa foto, pronto pro story',
+      habitos: 'Hábitos: as tarefas que você mantém, cada uma com o seu metal, como Grafite e Aço',
       protocolos: 'Protocolos: 3 de 4 ativos, cada um com o seu ritmo',
-      'explorar-area': 'A área Saúde e bem-estar: protocolos que começam em 7 dias e rotinas de todo dia',
       progresso: 'Progresso: 120 tarefas nos últimos 30 dias, por área, e um padrão que o app achou',
       'progresso-total': 'Progresso: uma sequência de 34 dias e um total de 227 tarefas que só sobe',
       carteira: 'Concluídos: o cartão Morning routine em Aço, 65% de ritmo',
       widgets: 'A tela inicial do iPhone com os widgets Constância, Sequência, Padrões e do protocolo',
     },
 
-    introKick: 'Os seus protocolos', introH: 'Um protocolo por área. <em>Até 4 ao mesmo tempo.</em>',
-    introLead: 'Corpo, foco, trabalho, estudos, dinheiro e rotina. Escolha pra onde vai a sua energia agora, e cada tarefa marcada cai na área dela.',
+    introKick: 'Início', introH: 'O seu dia inteiro. <em>Numa tela só.</em>',
+    introLead: 'Corpo, foco, trabalho, estudos, dinheiro e rotina: as tarefas de hoje de todas as áreas numa lista só, cada uma marcada num toque.',
     tasks: [['Sem açúcar depois das 18h', 'corpo'], ['2h de trabalho focado', 'foco'], ['Ler todo dia', 'estudos'], ['Planejar o amanhã à noite', 'rotina'], ['Treino de 45 min', 'corpo'], ['Acordar às 6h30', 'rotina'], ['Beber 3L de água', 'corpo'], ['25 min de estudo', 'estudos']],
 
     feats: [
-      { id: 'prontos', img: 'explorar-area', kick: 'Prontos', h: 'Protocolos prontos. <em>Comece hoje.</em>',
-        p: 'Escolha um protocolo pra qualquer área, de um começo de 7 dias a um desafio de 30 ou uma rotina de todo dia. Nada pra montar: cada tarefa diz como fazer.',
-        li: ['Começos de 7 dias', 'Desafios de 30 dias', 'Rotinas de todo dia', 'Ou monte o seu'] },
       { id: 'progresso', img: 'progresso', kick: 'Progresso', h: 'Veja cada área <em>crescer.</em>',
         p: 'Tudo o que você marca se soma. O Progresso mostra cada área andando, e o app aprende os seus padrões: qual tarefa puxa um dia bom.',
         li: ['As suas tarefas por área, nos últimos 30 dias', 'Padrões dos seus próprios dias', 'O seu ritmo, semana a semana'] },
+      { id: 'protocolos', img: 'protocolos', kick: 'Protocolos', h: 'Prontos ou seus. <em>Até 4 ao mesmo tempo.</em>',
+        p: 'Um protocolo por área, com tarefas do dia, metas da semana e uma duração. Comece de um pronto ou monte o seu, e veja o ritmo de cada um num relance.',
+        li: ['Um por área, até 4 ao mesmo tempo', 'Tarefas do dia e metas da semana', 'Prontos ou seus'] },
       { id: 'sequencia', img: 'progresso-total', kick: 'Sequência', h: 'Perdeu um dia? <em>Nada zera.</em>',
         p: 'O seu total só sobe. O escudo da semana cobre um dia perdido, e um dia ruim não apaga a sua sequência.',
         li: ['Um total que só cresce', 'Um escudo por semana', 'Um mascote novo conforme a sequência cresce'] },
@@ -241,6 +246,20 @@ function page(t) {
     if (!f) throw new Error('falta a tela ' + name);
     return `<figure class="phone ${cls}"><img src="${b}assets/app/${f}" alt="${t.alt[name]}" width="750" height="1631"${lazy ? ' loading="lazy"' : ''}></figure>`;
   };
+  const featBand = (f, i) => `<section class="band feat pal-${P.f[i]}${i % 2 ? ' flip' : ''}" id="${f.id}">
+  <div class="wrap feat-in">
+    <div class="feat-art reveal">${phone(f.img, 'tilt')}</div>
+    <div class="feat-copy reveal">
+      <p class="kick">${f.kick}</p>
+      <h2>${f.h}</h2>
+      <p class="lead">${f.p}</p>
+      <ul class="ticks">
+${f.li.map((x) => `        <li><i>${ICON.check}</i>${x}</li>`).join('\n')}
+      </ul>
+    </div>
+  </div>
+</section>
+`;
   const head = (kick, h, lead, cls = '') => `<div class="head ${cls} reveal"><p class="kick">${kick}</p><h2>${h}</h2>${lead ? `<p class="lead">${lead}</p>` : ''}</div>`;
   const badge = `<a class="store-badge js-store only-store" href="#"><img src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/${en ? 'en-us' : 'pt-br'}" alt="${t.badgeAlt}" width="168" height="56"></a>`;
   const cta = (label, place, extra = '') => `<a class="btn btn-primary magnetic js-cta only-waitlist${extra}" href="#lista" data-place="${place}"><span>${label}</span></a>${badge}`;
@@ -290,7 +309,7 @@ function page(t) {
      midia/landing/). -->
 <header class="nav pal-${P.hero}" data-top="${P.hero}" data-stuck="${P.stuck}">
   <div class="wrap nav-in">
-    <a class="brand" href="#topo" aria-label="MyLifestyle"><span class="mark">${LOGO()}</span><span>MyLifestyle</span></a>
+    <a class="brand" href="#topo" aria-label="MyLifestyle"><span class="mark">${LOGO()}</span><span class="wordmark"><span class="w-my">My</span><span class="w-life">Lifestyle</span></span></a>
     <nav class="nav-links" aria-label="${en ? 'Sections' : 'Seções'}">
       <a href="#recursos">${t.nav[0]}</a>
       <a href="#perguntas">${t.nav[1]}</a>
@@ -308,21 +327,34 @@ function page(t) {
   <div class="wrap hero-in">
     <div class="hero-copy">
       <p class="kick"><span class="only-waitlist">${t.kick}</span><span class="only-store">${t.kickStore}</span></p>
-      <h1>MyLifestyle</h1>
+      <h1 class="wordmark"><span class="w-my">My</span><span class="w-life">Lifestyle</span></h1>
       <p class="tagline">${t.tagline.replace('. ', '.<br>')}</p>
       <p class="lead">${t.lead}</p>
       <div class="cta-row left">${cta(t.heroCta, 'hero', ' btn-lg')}</div>
       <p class="fine">${t.heroFine}</p>
     </div>
     <div class="hero-phones">
-      ${phone('explorar', 'side left', false)}
+      ${phone('postar', 'side left', false)}
       ${phone('inicio', 'front', false)}
-      ${phone('protocolos', 'side right', false)}
+      ${phone('habitos', 'side right', false)}
     </div>
   </div>
 </section>
 
-<section class="band intro pal-${P.intro}" id="recursos">
+<section class="band dark pal-${P.widgets}" id="recursos">
+  <div class="wrap">
+    ${head(t.darkKick, t.darkH, t.darkLead)}
+    <div class="widget-stage reveal">
+      <img class="widget-img w-left" src="${art('widget-sequencia-pequeno')}" alt="${t.wAlt[0]}" width="489" height="490" loading="lazy">
+      ${phone('widgets', 'tilt')}
+      <img class="widget-img w-right" src="${art('widget-padroes-medio')}" alt="${t.wAlt[1]}" width="700" height="327" loading="lazy">
+    </div>
+  </div>
+</section>
+
+${featBand(t.feats[0], 0)}
+
+<section class="band intro pal-${P.intro}" id="inicio">
   <div class="wrap">
     ${head(t.introKick, t.introH, t.introLead)}
     <ul class="tasks reveal">
@@ -331,27 +363,14 @@ ${t.tasks.map(([task, a]) => `      <li><i style="background:${AREA_COLOR[a]}"><
   </div>
 </section>
 
-${t.feats.map((f, i) => `<section class="band feat pal-${P.f[i]}${i % 2 ? ' flip' : ''}" id="${f.id}">
-  <div class="wrap feat-in">
-    <div class="feat-art reveal">${phone(f.img, 'tilt')}</div>
-    <div class="feat-copy reveal">
-      <p class="kick">${f.kick}</p>
-      <h2>${f.h}</h2>
-      <p class="lead">${f.p}</p>
-      <ul class="ticks">
-${f.li.map((x) => `        <li><i>${ICON.check}</i>${x}</li>`).join('\n')}
-      </ul>
-    </div>
-  </div>
-</section>
-`).join('\n')}
-<section class="band dark pal-${P.dark}" id="widgets">
+
+${t.feats.slice(1).map((f, i) => featBand(f, i + 1)).join('\n')}
+
+<section class="band post pal-${P.post}" id="postar">
   <div class="wrap">
-    ${head(t.darkKick, t.darkH, t.darkLead)}
-    <div class="widget-stage reveal">
-      <img class="widget-img w-left" src="${art('widget-sequencia-pequeno')}" alt="${t.wAlt[0]}" width="489" height="490" loading="lazy">
-      ${phone('widgets', 'tilt')}
-      <img class="widget-img w-right" src="${art('widget-padroes-medio')}" alt="${t.wAlt[1]}" width="700" height="327" loading="lazy">
+    ${head(t.postKick, t.postH, t.postLead)}
+    <div class="posts reveal">
+${t.posts.map(([img, alt]) => `      <figure class="tilt"><img src="${art(img)}" alt="${alt}" width="600" height="995" loading="lazy"></figure>`).join('\n')}
     </div>
     <!-- O VÍDEO DE DEMONSTRAÇÃO. Quando estiver pronto: salve em assets/demo.mp4 (e um pôster em assets/demo.jpg) e troque o
          <div class="video-slot"> abaixo por:
@@ -364,15 +383,6 @@ ${f.li.map((x) => `        <li><i>${ICON.check}</i>${x}</li>`).join('\n')}
         <span class="play">${ICON.play}</span>
         <p>${t.videoSoon}</p>
       </div>
-    </div>
-  </div>
-</section>
-
-<section class="band post pal-${P.post}" id="postar">
-  <div class="wrap">
-    ${head(t.postKick, t.postH, t.postLead)}
-    <div class="posts reveal">
-${t.posts.map(([img, alt]) => `      <figure class="tilt"><img src="${art(img)}" alt="${alt}" width="600" height="995" loading="lazy"></figure>`).join('\n')}
     </div>
   </div>
 </section>

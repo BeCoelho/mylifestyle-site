@@ -136,6 +136,11 @@ html.scrolled .nav {
 .hero-in { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); align-items: end; gap: 64px; min-height: 760px; padding-top: 120px; }
 .hero-copy { padding-bottom: 130px; align-self: center; }
 .hero h1 { font-size: clamp(60px, 8.4vw, 116px); letter-spacing: -0.04em; line-height: .92; color: var(--fg); }
+/* O nome como o logo (dono, 16/12): "My" na cor do texto, "Lifestyle" no verde do app. No preto, branco e verde. */
+.wordmark .w-my { color: var(--fg); }
+.wordmark .w-life { color: var(--wm-life, #2BD475); }
+.pal-white .wordmark .w-life, .pal-mint .wordmark .w-life { color: #0A7A43; }
+.pal-emerald .wordmark .w-life { color: #FAFAFA; }
 .hero .tagline { font-family: var(--display); font-weight: 700; font-size: clamp(24px, 2.5vw, 33px); line-height: 1.12; letter-spacing: -0.015em; margin: 22px 0 18px; max-width: 16em; }
 .hero .lead { color: var(--fg2); font-size: 18px; max-width: 30em; margin-bottom: 32px; }
 .hero-phones { position: relative; height: 640px; display: flex; justify-content: center; }

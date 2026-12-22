@@ -179,10 +179,11 @@ html.scrolled .nav {
 .video h3 { font-size: clamp(26px, 3vw, 34px); margin-bottom: 26px; }
 .video-slot { position: relative; aspect-ratio: 16 / 9; display: grid; place-content: center; justify-items: center; gap: 16px; border-radius: 28px; overflow: hidden; background: var(--card); border: 1px solid var(--line); }
 .video-slot video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.vbtn { position: absolute; right: 14px; bottom: 14px; z-index: 3; display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%; background: rgba(9, 9, 11, .72); color: #fafafa; cursor: pointer; }
+.vbtn[hidden], .vbtn.paused svg:first-child, .vbtn:not(.paused) svg:last-child { display: none; }
+.vbtn svg { width: 20px; height: 20px; }
+.vbtn:focus-visible { outline: 2px solid #fafafa; outline-offset: 3px; }
 .video-slot #sound { position: absolute; right: 18px; bottom: 18px; z-index: 3; }
-.play { display: grid; place-items: center; width: 80px; height: 80px; border-radius: 50%; background: var(--btn-bg); color: var(--btn-fg); }
-.play svg { width: 30px; height: 30px; margin-left: 4px; }
-.video-slot p { color: var(--fg2); font-size: 16px; }
 
 /* ---------- Postar ---------- */
 .posts { display: flex; justify-content: center; align-items: center; gap: 28px; }
@@ -389,6 +390,8 @@ html.js-ready .final .in .app-icon, html.js-ready .final .reveal.in > .app-icon 
   .help-links .btn { flex: 1; }
 }
 @media (max-width: 520px) {
+  /* O vídeo em pé, o mesmo corte do app.js. */
+  .video-slot { aspect-ratio: 9 / 16; max-width: 320px; margin-inline: auto; }
   .more-grid { grid-template-columns: 1fr; }
   /* No celular a nav fica com o logo, Suporte e o botão; a língua e as perguntas ficam no rodapé e na página. */
   .lang, .nav-links a:nth-child(2) { display: none; }

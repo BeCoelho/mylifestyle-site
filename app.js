@@ -245,15 +245,35 @@ document.addEventListener("DOMContentLoaded", () => {
 
   /* Vídeo do topo: o pôster pinta primeiro e o arquivo só baixa quando o vídeo aparece na tela. Com
      "Reduzir movimento" ou economia de dados, não toca sozinho: mostra os controles. Começa mudo (regra
-     do navegador); a pessoa liga o som. */
+     do navegador); a pessoa liga o som. No celular toca a versão em pé (data-src-m). O botão pausa, e quem
+     pausou não vê o vídeo voltar sozinho ao rolar a página. */
   const video = root.querySelector("#ad");
   const sound = root.querySelector("#sound");
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const saveData = Boolean(navigator.connection && navigator.connection.saveData);
   const loadVideo = () => {
     if (!video || video.getAttribute("src") || !video.dataset.src) return;
-    video.src = video.dataset.src;
+    video.src = upright && video.dataset.srcM ? video.dataset.srcM : video.dataset.src;
   };
+  const upright = matchMedia("(max-width: 520px)").matches; // o mesmo corte do .video-slot no styles.css
+  const pause = root.querySelector("#pause");
+  let stopped = false;
+  if (video && video.dataset.poster) video.poster = upright && video.dataset.posterM ? video.dataset.posterM : video.dataset.poster;
+  if (pause && video) {
+    const paint = () => {
+      pause.classList.toggle("paused", video.paused);
+      pause.setAttribute("aria-label", video.paused ? pause.dataset.play : pause.dataset.pause);
+    };
+    video.addEventListener("play", paint);
+    video.addEventListener("pause", paint);
+    pause.addEventListener("click", () => {
+      loadVideo();
+      stopped = !video.paused;
+      if (stopped) video.pause();
+      else { const p = video.play(); if (p) p.catch(() => undefined); }
+    });
+    paint();
+  }
   if (sound && video) {
     sound.addEventListener("click", () => {
       loadVideo();
@@ -271,11 +291,13 @@ document.addEventListener("DOMContentLoaded", () => {
     video.muted = true;
     if (reduceMotion || saveData || !("IntersectionObserver" in window)) {
       video.controls = true;
+      if (pause) pause.hidden = true;
       loadVideo();
     } else {
       new IntersectionObserver((entries) => {
         if (entries.some((e) => e.isIntersecting)) {
           loadVideo();
+          if (stopped) return;
           const p = video.play(); if (p) p.catch(() => undefined);
         } else if (video.getAttribute("src")) {
           video.pause();

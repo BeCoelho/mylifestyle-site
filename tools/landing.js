@@ -32,6 +32,7 @@ const PREVIEW = process.argv[4] || null;
 const LOGO = (ink = '#FAFAFA') => `<svg viewBox="0 0 803 424" aria-hidden="true"><path fill="${ink}" d="M 374 30 L 352 20 L 230 20 L 215 25 L 203 36 L 21 374 L 20 383 L 26 396 L 37 402 L 156 402 L 168 397 L 177 387 L 268 215 L 282 206 L 292 209 L 298 215 L 378 337 L 387 341 L 394 336 L 470 205 L 475 187 L 471 171 Z"/><path fill="#2BD475" d="M 726 24 L 715 20 L 619 20 L 602 26 L 594 34 L 489 205 L 397 365 L 393 384 L 402 398 L 413 403 L 714 403 L 727 399 L 738 389 L 780 312 L 782 302 L 778 291 L 764 282 L 633 282 L 622 271 L 622 262 L 734 50 L 735 38 Z"/></svg>`;
 const ICON = {
   check: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  pause: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.4v14H7zM13.6 5H17v14h-3.4z" fill="currentColor"/></svg>',
   play: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>',
   arrow: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   plus: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>',
@@ -98,7 +99,7 @@ const T = {
     darkKick: 'Widgets', darkH: 'Widgets that <em>check it off.</em>',
     darkLead: 'Check off a task, see your streak and find your weakest day right on the Home Screen and the Lock Screen.',
     wAlt: ['The Streak widget: 26 days, done today', 'The Patterns widget: on Sundays, you leave more tasks undone'],
-    videoH: 'See the app in a minute.', videoSoon: 'The demo video is coming soon.',
+    videoH: 'See the app in a minute.', videoAlt: 'MyLifestyle in 44 seconds, without sound: a protocol, the day, the milestones, the patterns, the widgets and the posts.', videoPlay: 'Play the video', videoPause: 'Pause the video',
 
     postKick: 'Post progress', postH: 'Share the days <em>you showed up.</em>',
     postLead: 'Your real numbers on your own photo: your streak, your day or your month, ready for a story.',
@@ -189,7 +190,7 @@ const T = {
     darkKick: 'Widgets', darkH: 'Widgets que <em>marcam por você.</em>',
     darkLead: 'Marque uma tarefa, veja a sua sequência e descubra o seu dia mais fraco direto na tela inicial e na tela bloqueada.',
     wAlt: ['O widget Sequência: 26 dias, feito hoje', 'O widget Padrões: aos domingos, você deixa mais tarefas sem fazer'],
-    videoH: 'Veja o app em 1 minuto.', videoSoon: 'O vídeo de demonstração chega em breve.',
+    videoH: 'Veja o app em 1 minuto.', videoAlt: 'O MyLifestyle em 44 segundos, sem som: um protocolo, o dia, os marcos, os padrões, os widgets e os posts.', videoPlay: 'Tocar o vídeo', videoPause: 'Pausar o vídeo',
 
     postKick: 'Postar progresso', postH: 'Mostre os dias <em>em que você apareceu.</em>',
     postLead: 'Os seus números de verdade na sua própria foto: a sequência, o dia ou o mês, prontos pro story.',
@@ -374,16 +375,11 @@ ${t.feats.slice(1).map((f, i) => featBand(f, i + 1)).join('\n')}
     <div class="posts reveal stagger">
 ${t.posts.map(([img, alt]) => `      <figure class="tilt"><img src="${art(img)}" alt="${alt}" width="600" height="992" loading="lazy"></figure>`).join('\n')}
     </div>
-    <!-- O VÍDEO DE DEMONSTRAÇÃO. Quando estiver pronto: salve em assets/demo.mp4 (e um pôster em assets/demo.jpg) e troque o
-         <div class="video-slot"> abaixo por:
-         <div class="video-slot"><video id="ad" data-src="${b}assets/demo.mp4" poster="${b}assets/demo.jpg" playsinline muted loop preload="none"></video>
-         <button id="sound" class="btn btn-ghost btn-sm" type="button" aria-pressed="false">${en ? 'Sound on' : 'Ligar o som'}</button></div>
-         O app.js já toca o vídeo quando ele aparece na tela e cuida do botão de som. -->
     <div class="video reveal">
       <h3>${t.videoH}</h3>
-      <div class="video-slot" role="img" aria-label="${t.videoSoon}">
-        <span class="play">${ICON.play}</span>
-        <p>${t.videoSoon}</p>
+      <div class="video-slot">
+        <video id="ad" aria-label="${t.videoAlt}" data-src="${b}assets/demo.mp4" data-poster="${b}assets/demo.jpg" data-src-m="${b}assets/demo-m.mp4" data-poster-m="${b}assets/demo-m.jpg" playsinline muted loop preload="none"></video>
+        <button id="pause" class="vbtn" type="button" aria-label="${t.videoPause}" data-play="${t.videoPlay}" data-pause="${t.videoPause}">${ICON.pause}${ICON.play}</button>
       </div>
     </div>
   </div>

@@ -170,16 +170,11 @@
       <figure class="tilt"><img src="../assets/app/hoje.webp" alt="O adesivo Hoje: 3 de 6 tarefas feitas" width="600" height="992" loading="lazy"></figure>
       <figure class="tilt"><img src="../assets/app/mes.webp" alt="O adesivo Mês: 22 dias em dezembro" width="600" height="992" loading="lazy"></figure>
     </div>
-    <!-- O VÍDEO DE DEMONSTRAÇÃO. Quando estiver pronto: salve em assets/demo.mp4 (e um pôster em assets/demo.jpg) e troque o
-         <div class="video-slot"> abaixo por:
-         <div class="video-slot"><video id="ad" data-src="../assets/demo.mp4" poster="../assets/demo.jpg" playsinline muted loop preload="none"></video>
-         <button id="sound" class="btn btn-ghost btn-sm" type="button" aria-pressed="false">Ligar o som</button></div>
-         O app.js já toca o vídeo quando ele aparece na tela e cuida do botão de som. -->
     <div class="video reveal">
       <h3>Veja o app em 1 minuto.</h3>
-      <div class="video-slot" role="img" aria-label="O vídeo de demonstração chega em breve.">
-        <span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span>
-        <p>O vídeo de demonstração chega em breve.</p>
+      <div class="video-slot">
+        <video id="ad" aria-label="O MyLifestyle em 44 segundos, sem som: um protocolo, o dia, os marcos, os padrões, os widgets e os posts." data-src="../assets/demo.mp4" data-poster="../assets/demo.jpg" data-src-m="../assets/demo-m.mp4" data-poster-m="../assets/demo-m.jpg" playsinline muted loop preload="none"></video>
+        <button id="pause" class="vbtn" type="button" aria-label="Pausar o vídeo" data-play="Tocar o vídeo" data-pause="Pausar o vídeo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.4v14H7zM13.6 5H17v14h-3.4z" fill="currentColor"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></button>
       </div>
     </div>
   </div>

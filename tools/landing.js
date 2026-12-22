@@ -10,16 +10,17 @@
 // com o ícone e o botão. Pedidos da rodada anterior que continuam: inglês primeiro (a raiz é inglês, /pt/ é a
 // segunda língua), 3 iPhones com 3 telas diferentes no topo, as áreas pequenas (só os exemplos de tarefa), 3 ou 4
 // recursos, nada de mascote e objeto repetidos.
-// As telas são as capturas oficiais do app com os dados de demonstração (repo do app, midia/landing/, 16/12/2026),
-// copiadas para assets/app/tela-<nome>.webp; os widgets e os adesivos de postar também vêm de lá. Ainda só em inglês
-// (midia/README.md: falta o português nos dados de demonstração); quando houver, tela-<nome>-pt.webp entra sozinha.
+// As telas são as capturas oficiais do app com os dados de demonstração (22/12/2026: os padrões novos,
+// as imagens em grafite e os widgets sem porcentagem). As telas cruas ficam em mylifestyle-workspace,
+// midia/telas/2026-12-22/; scripts/landing-telas.py (lá) gera tudo em assets/app/.
+// As imagens do app ficam sempre em inglês, também na página em português (dono, 22/12/2026); só o texto traduz.
 // 5ª rodada (dono, 16/12, em inglês): "I dont want these pre made protocol images, and I dont want protocol at first,
 // I want it in the 3rd-4th at least, widgets should come before them, progress, home page. The one I like the most is
 // the 3rd model [o preto], but the "MyLifestyle" text should be like the logo, My in white and Lifestyle in green".
 // Por isso: a paleta do site é "preto"; o nome no topo em dois tons como o logo; nada das telas do Explorar com as
 // artes dos protocolos; a ordem é o topo → Widgets → Progresso → Início (as tarefas de exemplo) → Protocolos →
-// Sequência → Concluídos. No topo: Postar, Início e Hábitos. A tela Protocols perdeu o cartão "Explore more" (a arte dos
-// protocolos prontos) e ganhou a barra de abas da tela Concluídos: assets/app/tela-protocolos.webp é essa versão.
+// Sequência → Concluídos. No topo: Postar, Início e Hábitos. A tela Protocolos volta inteira em 22/12: o "Explore more"
+// agora é a faixa da estrada em grafite, sem a arte colorida que o dono não queria.
 // Sem preço. No modo loja o botão vira o selo oficial da App Store (diretrizes de marketing da Apple) e o rodapé
 // tem a nota de marca da Apple.
 const fs = require('fs');
@@ -49,7 +50,7 @@ const THEMES = {
 const P = THEMES[THEME];
 if (!P) throw new Error('tema desconhecido: ' + THEME);
 
-const shot = (name, lang) => [`tela-${name}-${lang}.webp`, `tela-${name}.webp`].find((f) => fs.existsSync(path.join(out, 'assets', 'app', f)));
+const shot = (name) => [`tela-${name}.webp`].find((f) => fs.existsSync(path.join(out, 'assets', 'app', f)));
 
 const T = {
   en: {
@@ -66,12 +67,12 @@ const T = {
     heroFine: 'iPhone · English and Português (Brasil)',
     alt: {
       inicio: 'The Home screen: today’s tasks from the Get lean, Deep work and Read every day protocols',
-      postar: 'Post progress: a 34-day streak sticker on a photo, ready for a story',
+      postar: 'Post progress: a 26-day streak sticker on a photo, ready for a story',
       habitos: 'Habits: the tasks you keep, each with its metal, like Graphite and Steel',
       protocolos: 'Protocols: 3 of 4 active, each with its own rhythm',
-      progresso: 'Progress: 120 tasks in the last 30 days, by area, and a pattern the app found',
-      'progresso-total': 'Progress: a 34-day streak and a total of 227 tasks that only goes up',
-      carteira: 'Completed: the Morning routine card in Steel, 65% rhythm',
+      progresso: 'Progress: 119 tasks in the last 30 days, by area, and a pattern: when you do 2h of deep work, your day gets better',
+      'progresso-total': 'Progress: a 26-day streak and a total of 223 tasks that only goes up',
+      carteira: 'Completed: the Morning routine card in Steel, 61% rhythm',
       widgets: 'The iPhone Home Screen with the Consistency, Streak, Patterns and protocol widgets',
     },
 
@@ -96,12 +97,12 @@ const T = {
 
     darkKick: 'Widgets', darkH: 'Widgets that <em>check it off.</em>',
     darkLead: 'Check off a task, see your streak and find your weakest day right on the Home Screen and the Lock Screen.',
-    wAlt: ['The Streak widget: 34 days, done today', 'The Patterns widget: Sunday is your weakest day'],
+    wAlt: ['The Streak widget: 26 days, done today', 'The Patterns widget: on Sundays, you leave more tasks undone'],
     videoH: 'See the app in a minute.', videoSoon: 'The demo video is coming soon.',
 
     postKick: 'Post progress', postH: 'Share the days <em>you showed up.</em>',
-    postLead: 'Your real numbers on your own photo: your streak, your week or your month, ready for a story.',
-    posts: [['sequencia', 'The Streak sticker: 34 days'], ['semana', 'The This week sticker: 3 of 7 days'], ['mes', 'The Month sticker']],
+    postLead: 'Your real numbers on your own photo: your streak, your day or your month, ready for a story.',
+    posts: [['sequencia', 'The Streak sticker: 26 days'], ['hoje', 'The Today sticker: 3 of 6 tasks done'], ['mes', 'The Month sticker: 22 days in December']],
 
     moreKick: 'And there’s more', moreH: 'Made for the way <em>you actually live.</em>',
     more: [
@@ -126,8 +127,8 @@ const T = {
       ['What is a protocol?', 'A set of daily tasks and weekly goals for one area of your life, like body, studies or money, with an aim and a length: 7 days, 30 days or more, or ongoing. You can have up to 4 active at once.'],
       ['How long does it take to start?', 'A few minutes. You answer a few questions, create your account and pick ready-made protocols, or build your own. No templates to set up and no heavy tutorial.'],
       ['Do I need a protocol? Can’t I just add my own tasks?', 'Every task lives inside a protocol: that’s how the app shows your progress by area. But it doesn’t have to be one of ours. Create your own protocol with your own tasks, or start from a ready-made one and change what you want.'],
-      ['How does the free trial work?', 'The 7 free days come with the yearly plan. You pay nothing to start. If you don’t cancel, the yearly price is charged on day 7 and it renews every year. With notifications on, we remind you on day 5. The App Store gives one free trial per Apple ID.'],
-      ['What’s the difference between the plans?', 'Yearly: 7 days free, then billed once a year. Monthly: billed from the start and every month, no trial. Lifetime: one payment, no renewal, for as long as MyLifestyle is offered on the App Store. All three unlock the same app.'],
+      ['How does the free trial work?', 'The yearly plan starts with 7 free days and the weekly plan with 3. You pay nothing to start. If you don’t cancel, the plan’s price is charged when the trial ends and it renews every year or every week. With notifications on, we remind you before the trial ends. The App Store gives one free trial per Apple ID.'],
+      ['What’s the difference between the plans?', 'Yearly: 7 days free, then billed once a year. Weekly: 3 days free, then billed every week. Lifetime: one payment, no renewal, for as long as MyLifestyle is offered on the App Store. All three unlock the same app.'],
       ['How do I cancel?', 'Anytime: in your iPhone Settings › your name › Subscriptions, or in the app at Menu › Subscription. Cancel at least 24 hours before it renews and you won’t be charged again. You keep access until the end of the period you paid for, or of the trial.'],
       ['What happens to my data?', 'Your protocols and checks are saved to your account, so you don’t lose them when you change phones. No ads, no selling your data, no tracking across other apps. In Menu you can export everything or delete your account; it’s erased right away (backups clear within 30 days).'],
       ['I already paid, or changed phones. Now what?', 'Tap Restore purchase on the plans screen in the app. The purchase belongs to your Apple ID, so it comes back on any iPhone signed in to it.'],
@@ -157,12 +158,12 @@ const T = {
     heroFine: 'iPhone · English e Português (Brasil)',
     alt: {
       inicio: 'A tela Início: as tarefas de hoje dos protocolos Get lean, Deep work e Read every day',
-      postar: 'Postar progresso: o adesivo da sequência de 34 dias numa foto, pronto pro story',
+      postar: 'Postar progresso: o adesivo da sequência de 26 dias numa foto, pronto pro story',
       habitos: 'Hábitos: as tarefas que você mantém, cada uma com o seu metal, como Grafite e Aço',
       protocolos: 'Protocolos: 3 de 4 ativos, cada um com o seu ritmo',
-      progresso: 'Progresso: 120 tarefas nos últimos 30 dias, por área, e um padrão que o app achou',
-      'progresso-total': 'Progresso: uma sequência de 34 dias e um total de 227 tarefas que só sobe',
-      carteira: 'Concluídos: o cartão Morning routine em Aço, 65% de ritmo',
+      progresso: 'Progresso: 119 tarefas nos últimos 30 dias, por área, e um padrão: quando você faz 2h de trabalho focado, seu dia melhora',
+      'progresso-total': 'Progresso: uma sequência de 26 dias e um total de 223 tarefas que só sobe',
+      carteira: 'Concluídos: o cartão Morning routine em Aço, 61% de ritmo',
       widgets: 'A tela inicial do iPhone com os widgets Constância, Sequência, Padrões e do protocolo',
     },
 
@@ -187,12 +188,12 @@ const T = {
 
     darkKick: 'Widgets', darkH: 'Widgets que <em>marcam por você.</em>',
     darkLead: 'Marque uma tarefa, veja a sua sequência e descubra o seu dia mais fraco direto na tela inicial e na tela bloqueada.',
-    wAlt: ['O widget Sequência: 34 dias, feito hoje', 'O widget Padrões: domingo é o seu dia mais fraco'],
+    wAlt: ['O widget Sequência: 26 dias, feito hoje', 'O widget Padrões: aos domingos, você deixa mais tarefas sem fazer'],
     videoH: 'Veja o app em 1 minuto.', videoSoon: 'O vídeo de demonstração chega em breve.',
 
     postKick: 'Postar progresso', postH: 'Mostre os dias <em>em que você apareceu.</em>',
-    postLead: 'Os seus números de verdade na sua própria foto: a sequência, a semana ou o mês, prontos pro story.',
-    posts: [['sequencia', 'O adesivo Sequência: 34 dias'], ['semana', 'O adesivo Semana: 3 de 7 dias'], ['mes', 'O adesivo Mês']],
+    postLead: 'Os seus números de verdade na sua própria foto: a sequência, o dia ou o mês, prontos pro story.',
+    posts: [['sequencia', 'O adesivo Sequência: 26 dias'], ['hoje', 'O adesivo Hoje: 3 de 6 tarefas feitas'], ['mes', 'O adesivo Mês: 22 dias em dezembro']],
 
     moreKick: 'E tem mais', moreH: 'Feito pro jeito que <em>você vive de verdade.</em>',
     more: [
@@ -217,8 +218,8 @@ const T = {
       ['O que é um protocolo?', 'Um conjunto de tarefas do dia e metas da semana para uma área da sua vida, como corpo, estudos ou dinheiro, com um objetivo e uma duração: 7 dias, 30 dias ou mais, ou contínuo. Dá pra ter até 4 ativos ao mesmo tempo.'],
       ['Quanto tempo leva pra começar?', 'Poucos minutos. Você responde algumas perguntas, cria a conta e escolhe protocolos prontos, ou monta os seus. Nada pra configurar e sem tutorial pesado.'],
       ['Preciso de um protocolo? Não dá pra só pôr as minhas tarefas?', 'Toda tarefa mora dentro de um protocolo: é assim que o app mostra o seu progresso por área. Mas ele não precisa ser um dos nossos. Crie o seu protocolo com as suas tarefas, ou comece de um pronto e mude o que quiser.'],
-      ['Como funciona o teste grátis?', 'Os 7 dias grátis vêm no plano anual. Pra começar você não paga nada. Se não cancelar, o valor do anual é cobrado no 7º dia e renova todo ano. Com as notificações ligadas, a gente avisa no 5º dia. A App Store dá um teste grátis por Apple ID.'],
-      ['Qual a diferença entre os planos?', 'Anual: 7 dias grátis, depois uma cobrança por ano. Mensal: cobrado desde o início e todo mês, sem teste. Vitalício: um pagamento só, sem renovação, enquanto o MyLifestyle estiver na App Store. Os três liberam o mesmo app.'],
+      ['Como funciona o teste grátis?', 'O plano anual começa com 7 dias grátis e o semanal com 3. Pra começar você não paga nada. Se não cancelar, o valor do plano é cobrado quando o teste acaba e renova todo ano ou toda semana. Com as notificações ligadas, a gente avisa antes do teste acabar. A App Store dá um teste grátis por Apple ID.'],
+      ['Qual a diferença entre os planos?', 'Anual: 7 dias grátis, depois uma cobrança por ano. Semanal: 3 dias grátis, depois uma cobrança por semana. Vitalício: um pagamento só, sem renovação, enquanto o MyLifestyle estiver na App Store. Os três liberam o mesmo app.'],
       ['Como eu cancelo?', 'Quando quiser: nos Ajustes do iPhone › seu nome › Assinaturas, ou no app em Menu › Assinatura. Cancele até 24 horas antes da renovação e não há nova cobrança. O acesso continua até o fim do período pago, ou do teste.'],
       ['O que acontece com os meus dados?', 'Seus protocolos e checks ficam guardados na sua conta, para você não perder nada ao trocar de celular. Sem anúncios, sem vender seus dados, sem rastrear você em outros apps. No Menu dá pra exportar tudo ou excluir a conta; ela é apagada na hora (as cópias de segurança somem em até 30 dias).'],
       ['Já paguei ou troquei de celular. E agora?', 'Na tela de planos do app, toque em Restaurar compra. A compra é do seu Apple ID, então volta em qualquer iPhone com ele.'],
@@ -239,10 +240,9 @@ const T = {
 function page(t) {
   const b = t.base;
   const en = t.lang === 'en';
-  const L = en ? 'en' : 'pt';
   const art = (name) => `${b}assets/app/${name}.webp`;
   const phone = (name, cls = '', lazy = true) => {
-    const f = shot(name, L);
+    const f = shot(name);
     if (!f) throw new Error('falta a tela ' + name);
     return `<figure class="phone ${cls}"><img src="${b}assets/app/${f}" alt="${t.alt[name]}" width="750" height="1631"${lazy ? ' loading="lazy"' : ''}></figure>`;
   };
@@ -347,9 +347,9 @@ ${f.li.map((x) => `        <li><i>${ICON.check}</i>${x}</li>`).join('\n')}
   <div class="wrap">
     ${head(t.darkKick, t.darkH, t.darkLead)}
     <div class="widget-stage reveal">
-      <img class="widget-img w-left" src="${art('widget-sequencia-pequeno')}" alt="${t.wAlt[0]}" width="489" height="490" loading="lazy">
+      <img class="widget-img w-left" src="${art('widget-sequencia-pequeno')}" alt="${t.wAlt[0]}" width="488" height="488" loading="lazy">
       ${phone('widgets', 'tilt')}
-      <img class="widget-img w-right" src="${art('widget-padroes-medio')}" alt="${t.wAlt[1]}" width="700" height="327" loading="lazy">
+      <img class="widget-img w-right" src="${art('widget-padroes-medio')}" alt="${t.wAlt[1]}" width="1045" height="488" loading="lazy">
     </div>
   </div>
 </section>
@@ -372,7 +372,7 @@ ${t.feats.slice(1).map((f, i) => featBand(f, i + 1)).join('\n')}
   <div class="wrap">
     ${head(t.postKick, t.postH, t.postLead)}
     <div class="posts reveal stagger">
-${t.posts.map(([img, alt]) => `      <figure class="tilt"><img src="${art(img)}" alt="${alt}" width="600" height="995" loading="lazy"></figure>`).join('\n')}
+${t.posts.map(([img, alt]) => `      <figure class="tilt"><img src="${art(img)}" alt="${alt}" width="600" height="992" loading="lazy"></figure>`).join('\n')}
     </div>
     <!-- O VÍDEO DE DEMONSTRAÇÃO. Quando estiver pronto: salve em assets/demo.mp4 (e um pôster em assets/demo.jpg) e troque o
          <div class="video-slot"> abaixo por:

@@ -7,6 +7,9 @@
 const CONFIG = {
   // No lançamento: "https://apps.apple.com/app/idXXXXXXXXXX". Enquanto for null, a página é lista de espera.
   appStoreUrl: null,
+  // O número do provedor (pt) dos links de campanha: App Store Connect > Análise > Aquisição > Campanhas. Com ele, cada
+  // origem (?utm_source=tiktok|instagram|youtube|reddit|waitlist, e o utm_campaign) aparece separada na Apple.
+  appStoreProvider: null,
   // Se um dia sair no Android: "https://play.google.com/store/apps/details?id=...".
   playStoreUrl: null,
   // Supabase do app nativo. A chave é a pública (publishable): só consegue inserir na lista.
@@ -14,7 +17,7 @@ const CONFIG = {
   supabaseKey: "sb_publishable_3b7Ce_BBNUm1gb6FS26tBg_IWMfCEjJ",
   // PostHog: o projeto do app nativo ("MyLifestyle App", 772785), só para contar visitas e inscrições (nunca manda o e-mail).
   posthogKey: "phc_m5cDyyeiATz9abtxbst9QKcgx6yHfVsg9rHNjaBhjRCu",
-  pageVersion: "site_2026_12",
+  pageVersion: "site_2026_12_b44",
 };
 
 const isStore = Boolean(CONFIG.appStoreUrl);
@@ -214,7 +217,15 @@ function setupPointerEffects(root) {
 function storeUrl() {
   const ua = navigator.userAgent || "";
   if (/android/i.test(ua) && CONFIG.playStoreUrl) return CONFIG.playStoreUrl;
-  return CONFIG.appStoreUrl;
+  if (!CONFIG.appStoreProvider) return CONFIG.appStoreUrl;
+  // Repassa a origem para a Apple: ct aceita até 30 caracteres; aqui só letras, números, ponto, hífen e sublinhado.
+  const attr = attribution();
+  const ct = [attr.source || "site", attr.campaign].filter(Boolean).join("_").replace(/[^A-Za-z0-9._-]/g, "-").slice(0, 30);
+  const url = new URL(CONFIG.appStoreUrl);
+  url.searchParams.set("pt", CONFIG.appStoreProvider);
+  url.searchParams.set("ct", ct);
+  url.searchParams.set("mt", "8");
+  return url.toString();
 }
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -226,7 +237,7 @@ document.addEventListener("DOMContentLoaded", () => {
     document.querySelectorAll(".js-store").forEach((a) => {
       a.href = url;
       a.rel = "noopener";
-      a.addEventListener("click", () => track("landing_store_clicked", { store: url.includes("apple.com") ? "app_store" : "play" }));
+      a.addEventListener("click", () => track("landing_store_clicked", { store: url.includes("apple.com") ? "app_store" : "play", ...attribution() }));
     });
     document.querySelectorAll(".js-cta").forEach((a) => { a.href = url; });
   } else {
@@ -253,7 +264,8 @@ document.addEventListener("DOMContentLoaded", () => {
   const saveData = Boolean(navigator.connection && navigator.connection.saveData);
   const loadVideo = () => {
     if (!video || video.getAttribute("src") || !video.dataset.src) return;
-    video.src = upright && video.dataset.srcM ? video.dataset.srcM : video.dataset.src;
+    const d = video.dataset; // depois do lançamento, o vídeo que termina em "Out now on the App Store"
+    video.src = upright ? (isStore && d.srcStoreM) || d.srcM || d.src : (isStore && d.srcStore) || d.src;
   };
   const upright = matchMedia("(max-width: 520px)").matches; // o mesmo corte do .video-slot no styles.css
   const pause = root.querySelector("#pause");
@@ -367,17 +379,6 @@ document.addEventListener("DOMContentLoaded", () => {
   addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(paint); } }, { passive: true });
   addEventListener("resize", paint, { passive: true });
   paint();
-
-  /* Com mouse, os iPhones do topo inclinam alguns graus pro lado do cursor (até 6° de lado, 4° de cima). */
-  if (hero && !reduceMotion && matchMedia("(hover: hover) and (pointer: fine)").matches) {
-    const stage = hero.querySelector(".hero-phones");
-    hero.addEventListener("pointermove", (e) => {
-      const r = hero.getBoundingClientRect();
-      stage.style.setProperty("--hx", (((e.clientX - r.left) / r.width - .5) * 12).toFixed(2) + "deg");
-      stage.style.setProperty("--hy", (((e.clientY - r.top) / r.height - .5) * -8).toFixed(2) + "deg");
-    });
-    hero.addEventListener("pointerleave", () => { stage.style.setProperty("--hx", "0deg"); stage.style.setProperty("--hy", "0deg"); });
-  }
 
   /* Os três efeitos de mouse (dono, 16/12): só com mouse fino e sem "Reduzir movimento". No toque, nada se mexe. */
   const finePointer = matchMedia("(hover: hover) and (pointer: fine)").matches;

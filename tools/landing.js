@@ -12,7 +12,7 @@
 // recursos, nada de mascote e objeto repetidos.
 // As telas são as capturas oficiais do app com os dados de demonstração (22/12/2026: os padrões novos,
 // as imagens em grafite e os widgets sem porcentagem). As telas cruas ficam em mylifestyle-workspace,
-// midia/telas/2026-12-22/; scripts/landing-telas.py (lá) gera tudo em assets/app/.
+// midia/telas/2026-12-30/; scripts/landing-telas-44.py (lá) gera tudo em assets/app/.
 // As imagens do app ficam sempre em inglês, também na página em português (dono, 22/12/2026); só o texto traduz.
 // 5ª rodada (dono, 16/12, em inglês): "I dont want these pre made protocol images, and I dont want protocol at first,
 // I want it in the 3rd-4th at least, widgets should come before them, progress, home page. The one I like the most is
@@ -21,6 +21,9 @@
 // artes dos protocolos; a ordem é o topo → Widgets → Progresso → Início (as tarefas de exemplo) → Protocolos →
 // Sequência → Concluídos. No topo: Postar, Início e Hábitos. A tela Protocolos volta inteira em 22/12: o "Explore more"
 // agora é a faixa da estrada em grafite, sem a arte colorida que o dono não queria.
+// 6ª rodada (dono, 30/12/2026, quadro "Loja e site com o app de hoje", LJ-8 e LJ-9): no topo, a frase da loja e o vídeo de
+// lançamento (o mesmo da busca da App Store) no lugar do nome grande e das três telas; "Dia pesado" no lugar de Concluídos;
+// telas, widgets e adesivos do beta 44. O vídeo sai de mylifestyle-workspace/scripts/lanca-loja.py.
 // Sem preço. No modo loja o botão vira o selo oficial da App Store (diretrizes de marketing da Apple) e o rodapé
 // tem a nota de marca da Apple.
 const fs = require('fs');
@@ -56,25 +59,22 @@ const shot = (name) => [`tela-${name}.webp`].find((f) => fs.existsSync(path.join
 const T = {
   en: {
     lang: 'en', base: '', other: 'pt/', otherLabel: 'PT', otherName: 'Português (Brasil)',
-    title: 'MyLifestyle · Every area of your life, finally in one place',
-    desc: 'Health, focus, work, studies, money and routine in one app. Check off your day in a few taps, watch each area grow and see it on your Home Screen. Coming to iPhone in January.',
+    title: 'MyLifestyle · Work on every area of your life in one place',
+    desc: 'Work on every area of your life in one place. Health, work, study, money and routine in one app for iPhone: check off your day, see what makes it better and watch it all add up.',
     skip: 'Skip to content',
     nav: ['Features', 'FAQ', 'Support'],
     notify: 'Get notified', download: 'Download',
     heroCta: 'Get notified at launch', badgeAlt: 'Download on the App Store',
     kick: 'Coming to iPhone · January 2027', kickStore: 'Now on iPhone',
-    tagline: 'Every area of your life. Finally in one place.',
-    lead: 'Body, studies, work, money and routine in one simple app. Check off your day in a few taps, watch each area grow and finally see yourself evolve.',
+    h1: 'Work on every area of your life <em>in one place.</em>',
+    lead: 'Health, work, study, money and routine in one app. Check off your day, see what makes it better and watch it all add up.',
     heroFine: 'iPhone · English and Português (Brasil)',
     alt: {
-      inicio: 'The Home screen: today’s tasks from the Get lean, Deep work and Read every day protocols',
-      postar: 'Post progress: a 26-day streak sticker on a photo, ready for a story',
-      habitos: 'Habits: the tasks you keep, each with its metal, like Graphite and Steel',
-      protocolos: 'Protocols: 3 of 4 active, each with its own rhythm',
-      progresso: 'Progress: 119 tasks in the last 30 days, by area, and a pattern: when you do 2h of deep work, your day gets better',
-      'progresso-total': 'Progress: a 26-day streak and a total of 223 tasks that only goes up',
-      carteira: 'Completed: the Morning routine card in Steel, 61% rhythm',
-      widgets: 'The iPhone Home Screen with the Consistency, Streak, Patterns and protocol widgets',
+      'pesado': 'The Heavy day sheet: keep No sugar after 6pm, 2h of deep work and Read 5 pages; the other 2 rest and come back tomorrow',
+      'protocolos': 'Protocols: Deep work, Read every day and Get lean, each with its own rhythm',
+      'progresso': 'Progress: 32 days in a row, 23 active days in December and 121 tasks in 30 days, by area',
+      'progresso-total': 'Progress: when you do 2h of deep work, your day gets better, and a total of 226 tasks that only goes up',
+      'widgets': 'The iPhone Home Screen with the areas, Streak, Consistency and protocol widgets',
     },
 
     introKick: 'Home', introH: 'Your whole day. <em>One screen.</em>',
@@ -86,30 +86,30 @@ const T = {
         p: 'Everything you check adds up. Progress shows each area moving, and the app learns your patterns: which task sets up a good day.',
         li: ['Your tasks by area, last 30 days', 'Patterns from your own days', 'Your rhythm, week after week'] },
       { id: 'protocolos', img: 'protocolos', kick: 'Protocols', h: 'Ready-made or your own. <em>Up to 4 at once.</em>',
-        p: 'One protocol per area, with daily tasks, weekly goals and a length. Start from a ready-made one or build your own, and see each one’s rhythm at a glance.',
-        li: ['One per area, up to 4 at once', 'Daily tasks and weekly goals', 'Ready-made or your own'] },
+        p: 'One protocol per area, with daily and weekly tasks and a length. Start from a ready-made one or build your own, and see each one’s rhythm at a glance.',
+        li: ['One per area, up to 4 at once', 'Daily and weekly tasks', 'Ready-made or your own'] },
       { id: 'sequencia', img: 'progresso-total', kick: 'Streak', h: 'Missed a day? <em>Nothing resets.</em>',
         p: 'Your total only goes up. A weekly shield covers a missed day, so one bad day doesn’t erase your streak.',
-        li: ['A total that only grows', 'One shield a week', 'A new mascot as your streak grows'] },
-      { id: 'cartoes', img: 'carteira', kick: 'Completed', h: 'Finish a protocol. <em>Keep the card.</em>',
-        p: 'Each protocol you finish becomes a metal card with your rhythm on it. The tasks you keep become habits you collect.',
-        li: ['A card for every protocol you finish', 'Habits you collect', 'Everything saved to your account'] },
+        li: ['One shield a week', 'Weekends are free when you show up during the week', 'A lost streak can come back in 2 days'] },
+      { id: 'pesado', img: 'pesado', kick: 'Heavy day', h: 'Heavy day? <em>Just keep these.</em>',
+        p: 'When it all feels like too much, keep just a few tasks and let the rest go for today.',
+        li: ['The app suggests what to keep', 'You can pick others', 'The rest comes back tomorrow'] },
     ],
 
     darkKick: 'Widgets', darkH: 'Widgets that <em>check it off.</em>',
     darkLead: 'Check off a task, see your streak and find your weakest day right on the Home Screen and the Lock Screen.',
-    wAlt: ['The Streak widget: 26 days, done today', 'The Patterns widget: on Sundays, you leave more tasks undone'],
-    videoH: 'See the app in a minute.', videoAlt: 'MyLifestyle in 44 seconds, without sound: a protocol, the day, the milestones, the patterns, the widgets and the posts.', videoPlay: 'Play the video', videoPause: 'Pause the video',
+    wAlt: ['The Streak widget: 32 days, one dot a day', 'The Consistency widget: 28 active days in the last 30, one ray a day'],
+    videoAlt: 'MyLifestyle in 29 seconds, without sound: gym, work, exams, money and skin become one day in the app, then the widgets, the progress, the patterns, a heavy day and a 7-day protocol.', videoPlay: 'Play the video', videoPause: 'Pause the video',
 
     postKick: 'Post progress', postH: 'Share the days <em>you showed up.</em>',
     postLead: 'Your real numbers on your own photo: your streak, your day or your month, ready for a story.',
-    posts: [['sequencia', 'The Streak sticker: 26 days'], ['hoje', 'The Today sticker: 3 of 6 tasks done'], ['mes', 'The Month sticker: 22 days in December']],
+    posts: [['sequencia', 'The Streak sticker: 32 days'], ['hoje', 'The Today sticker: 3 of 6 tasks done'], ['mes', 'The Month sticker: 28 days in December']],
 
     moreKick: 'And there’s more', moreH: 'Made for the way <em>you actually live.</em>',
     more: [
-      ['Weekly goals', 'Goals for the week, next to your daily tasks.'],
+      ['Weekly tasks', 'Tasks for the week, next to your daily ones.'],
       ['Patterns', 'The day and the time you do your best.'],
-      ['Habits', 'The tasks you keep become habits you collect.'],
+      ['Start with 7 days', 'Pick a ready-made 7-day protocol and begin today.'],
       ['Mascots', 'A new one shows up as your streak grows.'],
       ['Your own protocols', 'Your tasks, your length, your area.'],
       ['Reminders', 'A nudge at the time you choose.'],
@@ -125,7 +125,7 @@ const T = {
     faq: [
       ['When does it launch?', 'In January 2027, on iPhone, in English and Brazilian Portuguese, in the US and Brazil. Leave your email and we’ll let you know on launch day.'],
       ['Is it a fitness app?', 'No. The gym is one area among many: health, focus, work, studies, money and routine. Each protocol is built around a goal in one of them.'],
-      ['What is a protocol?', 'A set of daily tasks and weekly goals for one area of your life, like body, studies or money, with an aim and a length: 7 days, 30 days or more, or ongoing. You can have up to 4 active at once.'],
+      ['What is a protocol?', 'A set of daily and weekly tasks for one area of your life, like body, studies or money, with an aim and a length: 7 days, 30 days or more, or ongoing. You can have up to 4 active at once.'],
       ['How long does it take to start?', 'A few minutes. You answer a few questions, create your account and pick ready-made protocols, or build your own. No templates to set up and no heavy tutorial.'],
       ['Do I need a protocol? Can’t I just add my own tasks?', 'Every task lives inside a protocol: that’s how the app shows your progress by area. But it doesn’t have to be one of ours. Create your own protocol with your own tasks, or start from a ready-made one and change what you want.'],
       ['How does the free trial work?', 'The yearly plan starts with 7 free days and the weekly plan with 3. You pay nothing to start. If you don’t cancel, the plan’s price is charged when the trial ends and it renews every year or every week. With notifications on, we remind you before the trial ends. The App Store gives one free trial per Apple ID.'],
@@ -139,33 +139,30 @@ const T = {
     legalLine: 'Subscriptions renew automatically until cancelled. By subscribing you agree to the <a href="terms/">Terms of Use</a> and the <a href="privacy/">Privacy Policy</a>.',
 
     finalH: 'Get MyLifestyle.', finalLead: 'Coming to iPhone in January. Leave your email and we’ll let you know on launch day. One email, nothing else.',
-    finalStore: 'Every area of your life, in one place. On iPhone.',
+    finalStore: 'Work on every area of your life in one place.',
     finalFine: 'iPhone · English and Português (Brasil) · US and Brazil',
     email: 'Your email',
-    foot: [['privacy/', 'Privacy'], ['terms/', 'Terms'], ['support/', 'Support'], ['support/#delete', 'Delete account'], ['mailto:support@mylifestyle.pro', 'Contact']],
+    foot: [['privacy/', 'Privacy'], ['terms/', 'Terms'], ['support/', 'Support'], ['support/#delete', 'Delete account'], ['mailto:support@mylifestyle.pro', 'Contact'], ['https://www.instagram.com/mylifestyle.app/', 'Instagram']],
     tm: 'Apple, iPhone and App Store are trademarks of Apple Inc., registered in the U.S. and other countries.',
   },
   pt: {
     lang: 'pt-BR', base: '../', other: '../', otherLabel: 'EN', otherName: 'English',
-    title: 'MyLifestyle · Todas as áreas da sua vida, enfim num lugar só',
-    desc: 'Saúde, foco, trabalho, estudos, dinheiro e rotina num app só. Marque o dia em poucos toques, veja cada área crescer e acompanhe na tela inicial. Chega no iPhone em janeiro.',
+    title: 'MyLifestyle · Trabalhe todas as áreas da sua vida num só lugar',
+    desc: 'Trabalhe todas as áreas da sua vida num só lugar. Saúde, trabalho, estudos, dinheiro e rotina num app só para iPhone: marque o dia, veja o que deixa ele melhor e acompanhe tudo somando.',
     skip: 'Pular para o conteúdo',
     nav: ['Recursos', 'Perguntas', 'Suporte'],
     notify: 'Me avise', download: 'Baixar',
     heroCta: 'Me avise no lançamento', badgeAlt: 'Baixar na App Store',
     kick: 'Chega no iPhone · janeiro de 2027', kickStore: 'Já no iPhone',
-    tagline: 'Todas as áreas da sua vida. Enfim num lugar só.',
-    lead: 'Corpo, estudos, trabalho, dinheiro e rotina num app só. Marque o dia em poucos toques, veja cada área crescer e, enfim, veja você evoluir.',
+    h1: 'Trabalhe todas as áreas da sua vida <em>num só lugar.</em>',
+    lead: 'Saúde, trabalho, estudos, dinheiro e rotina num app só. Marque o dia, veja o que deixa ele melhor e acompanhe tudo somando.',
     heroFine: 'iPhone · English e Português (Brasil)',
     alt: {
-      inicio: 'A tela Início: as tarefas de hoje dos protocolos Get lean, Deep work e Read every day',
-      postar: 'Postar progresso: o adesivo da sequência de 26 dias numa foto, pronto pro story',
-      habitos: 'Hábitos: as tarefas que você mantém, cada uma com o seu metal, como Grafite e Aço',
-      protocolos: 'Protocolos: 3 de 4 ativos, cada um com o seu ritmo',
-      progresso: 'Progresso: 119 tarefas nos últimos 30 dias, por área, e um padrão: quando você faz 2h de trabalho focado, seu dia melhora',
-      'progresso-total': 'Progresso: uma sequência de 26 dias e um total de 223 tarefas que só sobe',
-      carteira: 'Concluídos: o cartão Morning routine em Aço, 61% de ritmo',
-      widgets: 'A tela inicial do iPhone com os widgets Constância, Sequência, Padrões e do protocolo',
+      'pesado': 'A folha do dia pesado: ficam três tarefas, e as outras 2 descansam e voltam amanhã',
+      'protocolos': 'Protocolos: Deep work, Read every day e Get lean, cada um com o seu ritmo',
+      'progresso': 'Progresso: 32 dias seguidos, 23 dias ativos em dezembro e 121 tarefas em 30 dias, por área',
+      'progresso-total': 'Progresso: quando você faz 2h de trabalho focado, seu dia melhora, e um total de 226 tarefas que só sobe',
+      'widgets': 'A tela inicial do iPhone com os widgets de áreas, Sequência, Constância e do protocolo',
     },
 
     introKick: 'Início', introH: 'O seu dia inteiro. <em>Numa tela só.</em>',
@@ -177,30 +174,30 @@ const T = {
         p: 'Tudo o que você marca se soma. O Progresso mostra cada área andando, e o app aprende os seus padrões: qual tarefa puxa um dia bom.',
         li: ['As suas tarefas por área, nos últimos 30 dias', 'Padrões dos seus próprios dias', 'O seu ritmo, semana a semana'] },
       { id: 'protocolos', img: 'protocolos', kick: 'Protocolos', h: 'Prontos ou seus. <em>Até 4 ao mesmo tempo.</em>',
-        p: 'Um protocolo por área, com tarefas do dia, metas da semana e uma duração. Comece de um pronto ou monte o seu, e veja o ritmo de cada um num relance.',
-        li: ['Um por área, até 4 ao mesmo tempo', 'Tarefas do dia e metas da semana', 'Prontos ou seus'] },
+        p: 'Um protocolo por área, com tarefas do dia e da semana e uma duração. Comece de um pronto ou monte o seu, e veja o ritmo de cada um num relance.',
+        li: ['Um por área, até 4 ao mesmo tempo', 'Tarefas do dia e da semana', 'Prontos ou seus'] },
       { id: 'sequencia', img: 'progresso-total', kick: 'Sequência', h: 'Perdeu um dia? <em>Nada zera.</em>',
         p: 'O seu total só sobe. O escudo da semana cobre um dia perdido, e um dia ruim não apaga a sua sequência.',
-        li: ['Um total que só cresce', 'Um escudo por semana', 'Um mascote novo conforme a sequência cresce'] },
-      { id: 'cartoes', img: 'carteira', kick: 'Concluídos', h: 'Terminou um protocolo? <em>O cartão é seu.</em>',
-        p: 'Cada protocolo concluído vira um cartão de metal com o seu ritmo. As tarefas que você mantém viram hábitos que você coleciona.',
-        li: ['Um cartão pra cada protocolo concluído', 'Hábitos que você coleciona', 'Tudo guardado na sua conta'] },
+        li: ['Um escudo por semana', 'O fim de semana é livre quando você aparece durante a semana', 'Uma sequência perdida pode voltar em 2 dias'] },
+      { id: 'pesado', img: 'pesado', kick: 'Dia pesado', h: 'Hoje tá pesado? <em>Fique só com isto.</em>',
+        p: 'Quando parece demais, fique só com algumas tarefas e deixe o resto pra lá por hoje.',
+        li: ['O app sugere o que manter', 'Você pode escolher outras', 'O resto volta amanhã'] },
     ],
 
     darkKick: 'Widgets', darkH: 'Widgets que <em>marcam por você.</em>',
     darkLead: 'Marque uma tarefa, veja a sua sequência e descubra o seu dia mais fraco direto na tela inicial e na tela bloqueada.',
-    wAlt: ['O widget Sequência: 26 dias, feito hoje', 'O widget Padrões: aos domingos, você deixa mais tarefas sem fazer'],
-    videoH: 'Veja o app em 1 minuto.', videoAlt: 'O MyLifestyle em 44 segundos, sem som: um protocolo, o dia, os marcos, os padrões, os widgets e os posts.', videoPlay: 'Tocar o vídeo', videoPause: 'Pausar o vídeo',
+    wAlt: ['O widget Sequência: 32 dias, um ponto por dia', 'O widget Constância: 28 dias ativos nos últimos 30, um raio por dia'],
+    videoAlt: 'O MyLifestyle em 29 segundos, sem som: treino, trabalho, provas, dinheiro e pele viram um dia só no app, depois os widgets, o progresso, os padrões, o dia pesado e um protocolo de 7 dias.', videoPlay: 'Tocar o vídeo', videoPause: 'Pausar o vídeo',
 
     postKick: 'Postar progresso', postH: 'Mostre os dias <em>em que você apareceu.</em>',
     postLead: 'Os seus números de verdade na sua própria foto: a sequência, o dia ou o mês, prontos pro story.',
-    posts: [['sequencia', 'O adesivo Sequência: 26 dias'], ['hoje', 'O adesivo Hoje: 3 de 6 tarefas feitas'], ['mes', 'O adesivo Mês: 22 dias em dezembro']],
+    posts: [['sequencia', 'O adesivo Sequência: 32 dias'], ['hoje', 'O adesivo Hoje: 3 de 6 tarefas feitas'], ['mes', 'O adesivo Mês: 28 dias em dezembro']],
 
     moreKick: 'E tem mais', moreH: 'Feito pro jeito que <em>você vive de verdade.</em>',
     more: [
-      ['Metas da semana', 'Metas da semana, junto das tarefas do dia.'],
+      ['Tarefas da semana', 'As da semana, junto das do dia.'],
       ['Padrões', 'O dia e a hora em que você rende mais.'],
-      ['Hábitos', 'As tarefas que você mantém viram hábitos que você coleciona.'],
+      ['Comece com 7 dias', 'Escolha um protocolo pronto de 7 dias e comece hoje.'],
       ['Mascotes', 'Um novo aparece conforme a sequência cresce.'],
       ['Os seus protocolos', 'As suas tarefas, a sua duração, a sua área.'],
       ['Lembretes', 'Um toque na hora que você escolher.'],
@@ -216,7 +213,7 @@ const T = {
     faq: [
       ['Quando lança?', 'Em janeiro de 2027, no iPhone, em inglês e em português, nos EUA e no Brasil. Deixe o seu e-mail e a gente avisa no dia do lançamento.'],
       ['É um app de treino?', 'Não. A academia é uma área entre várias: saúde, foco, trabalho, estudos, dinheiro e rotina. Cada protocolo é feito em volta de uma meta numa delas.'],
-      ['O que é um protocolo?', 'Um conjunto de tarefas do dia e metas da semana para uma área da sua vida, como corpo, estudos ou dinheiro, com um objetivo e uma duração: 7 dias, 30 dias ou mais, ou contínuo. Dá pra ter até 4 ativos ao mesmo tempo.'],
+      ['O que é um protocolo?', 'Um conjunto de tarefas do dia e da semana para uma área da sua vida, como corpo, estudos ou dinheiro, com um objetivo e uma duração: 7 dias, 30 dias ou mais, ou contínuo. Dá pra ter até 4 ativos ao mesmo tempo.'],
       ['Quanto tempo leva pra começar?', 'Poucos minutos. Você responde algumas perguntas, cria a conta e escolhe protocolos prontos, ou monta os seus. Nada pra configurar e sem tutorial pesado.'],
       ['Preciso de um protocolo? Não dá pra só pôr as minhas tarefas?', 'Toda tarefa mora dentro de um protocolo: é assim que o app mostra o seu progresso por área. Mas ele não precisa ser um dos nossos. Crie o seu protocolo com as suas tarefas, ou comece de um pronto e mude o que quiser.'],
       ['Como funciona o teste grátis?', 'O plano anual começa com 7 dias grátis e o semanal com 3. Pra começar você não paga nada. Se não cancelar, o valor do plano é cobrado quando o teste acaba e renova todo ano ou toda semana. Com as notificações ligadas, a gente avisa antes do teste acabar. A App Store dá um teste grátis por Apple ID.'],
@@ -230,14 +227,15 @@ const T = {
     legalLine: 'A assinatura renova sozinha até ser cancelada. Ao assinar, você aceita os <a href="../termos/">Termos de Uso</a> e a <a href="../privacidade/">Política de Privacidade</a>.',
 
     finalH: 'Baixe o MyLifestyle.', finalLead: 'Chega no iPhone em janeiro. Deixe o seu e-mail e a gente avisa no dia do lançamento. Um e-mail só, mais nada.',
-    finalStore: 'Todas as áreas da sua vida, num lugar só. No iPhone.',
+    finalStore: 'Trabalhe todas as áreas da sua vida num só lugar.',
     finalFine: 'iPhone · English e Português (Brasil) · EUA e Brasil',
     email: 'Seu e-mail',
-    foot: [['../privacidade/', 'Privacidade'], ['../termos/', 'Termos'], ['../support/', 'Suporte'], ['../support/#delete', 'Excluir conta'], ['mailto:support@mylifestyle.pro', 'Contato']],
+    foot: [['../privacidade/', 'Privacidade'], ['../termos/', 'Termos'], ['../support/', 'Suporte'], ['../support/#delete', 'Excluir conta'], ['mailto:support@mylifestyle.pro', 'Contato'], ['https://www.instagram.com/mylifestyle.app/', 'Instagram']],
     tm: 'Apple, iPhone e App Store são marcas da Apple Inc., registradas nos EUA e em outros países.',
   },
 };
 
+const VERSAO = 'b44a';
 function page(t) {
   const b = t.base;
   const en = t.lang === 'en';
@@ -330,16 +328,14 @@ ${f.li.map((x) => `        <li><i>${ICON.check}</i>${x}</li>`).join('\n')}
   <div class="wrap hero-in">
     <div class="hero-copy">
       <p class="kick ld" style="--d:0"><span class="only-waitlist">${t.kick}</span><span class="only-store">${t.kickStore}</span></p>
-      <h1 class="wordmark"><span class="w-my ld" style="--d:1">My</span><span class="w-life ld" style="--d:2">Lifestyle</span></h1>
-      <p class="tagline ld" style="--d:3">${t.tagline.replace('. ', '.<br>')}</p>
-      <p class="lead ld" style="--d:4">${t.lead}</p>
-      <div class="cta-row left ld" style="--d:5">${cta(t.heroCta, 'hero', ' btn-lg')}</div>
-      <p class="fine ld" style="--d:6">${t.heroFine}</p>
+      <h1 class="ld" style="--d:1">${t.h1}</h1>
+      <p class="lead ld" style="--d:2">${t.lead}</p>
+      <div class="cta-row ld" style="--d:3">${cta(t.heroCta, 'hero', ' btn-lg')}</div>
+      <p class="fine ld" style="--d:4">${t.heroFine}</p>
     </div>
-    <div class="hero-phones">
-      ${phone('postar', 'side left', false)}
-      ${phone('inicio', 'front', false)}
-      ${phone('habitos', 'side right', false)}
+    <div class="video-slot ld" style="--d:5">
+      <video id="ad" aria-label="${t.videoAlt}" data-src="${b}assets/demo.mp4" data-poster="${b}assets/demo.jpg" data-src-m="${b}assets/demo-m.mp4" data-poster-m="${b}assets/demo-m.jpg" data-src-store="${b}assets/demo-loja.mp4" data-src-store-m="${b}assets/demo-loja-m.mp4" playsinline muted loop preload="none"></video>
+      <button id="pause" class="vbtn" type="button" aria-label="${t.videoPause}" data-play="${t.videoPlay}" data-pause="${t.videoPause}">${ICON.pause}${ICON.play}</button>
     </div>
   </div>
 </section>
@@ -350,7 +346,7 @@ ${f.li.map((x) => `        <li><i>${ICON.check}</i>${x}</li>`).join('\n')}
     <div class="widget-stage reveal">
       <img class="widget-img w-left" src="${art('widget-sequencia-pequeno')}" alt="${t.wAlt[0]}" width="488" height="488" loading="lazy">
       ${phone('widgets', 'tilt')}
-      <img class="widget-img w-right" src="${art('widget-padroes-medio')}" alt="${t.wAlt[1]}" width="1045" height="488" loading="lazy">
+      <img class="widget-img w-right" src="${art('widget-constancia-medio')}" alt="${t.wAlt[1]}" width="1045" height="488" loading="lazy">
     </div>
   </div>
 </section>
@@ -374,13 +370,6 @@ ${t.feats.slice(1).map((f, i) => featBand(f, i + 1)).join('\n')}
     ${head(t.postKick, t.postH, t.postLead)}
     <div class="posts reveal stagger">
 ${t.posts.map(([img, alt]) => `      <figure class="tilt"><img src="${art(img)}" alt="${alt}" width="600" height="992" loading="lazy"></figure>`).join('\n')}
-    </div>
-    <div class="video reveal">
-      <h3>${t.videoH}</h3>
-      <div class="video-slot">
-        <video id="ad" aria-label="${t.videoAlt}" data-src="${b}assets/demo.mp4" data-poster="${b}assets/demo.jpg" data-src-m="${b}assets/demo-m.mp4" data-poster-m="${b}assets/demo-m.jpg" playsinline muted loop preload="none"></video>
-        <button id="pause" class="vbtn" type="button" aria-label="${t.videoPause}" data-play="${t.videoPlay}" data-pause="${t.videoPause}">${ICON.pause}${ICON.play}</button>
-      </div>
     </div>
   </div>
 </section>
@@ -448,7 +437,9 @@ ${t.foot.map(([h, l]) => `      <a href="${h}">${l}</a>`).join('\n')}
 
 </body>
 </html>
-`.replace(/\n{3,}/g, '\n\n');
+`.replace(/\n{3,}/g, '\n\n')
+    // a versão no endereço faz quem já visitou o site baixar o arquivo novo: mude VERSAO quando trocar imagem, vídeo, estilo ou script
+    .replace(/("(?:\.\.\/)?(?:styles\.css|app\.js|assets\/(?:app\/|demo)[\w./-]+))"/g, `$1?v=${VERSAO}"`);
 }
 
 if (PREVIEW) {

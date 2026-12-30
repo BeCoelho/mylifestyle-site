@@ -2,9 +2,9 @@
 
 A landing do app MyLifestyle em **mylifestyle.pro**: HTML estático, sem build, hospedado no GitHub Pages.
 
-- `index.html` (inglês) e `pt/index.html` (português) · `styles.css` · `app.js` — a landing do app nativo (dez/2026). Os dois HTML saem de `tools/landing.js` (`node tools/landing.js .`): mude o texto lá e rode de novo, para as duas línguas ficarem iguais. O conteúdo segue a página da loja (`mylifestyle-app/docs/lojas/PAGINA_DA_LOJA_2026-12.md`): sem preço.
-- `assets/app/` — as telas, os widgets e os adesivos do app na landing (22/12/2026), sempre em inglês, também na página em português (dono, 22/12/2026). Saem das telas cruas em `mylifestyle-workspace/midia/telas/2026-12-22/` com `scripts/landing-telas.py` (lá). `assets/og-en.png` e `og-pt.png` são a imagem de compartilhamento (`scripts/landing-og.py`, lá).
-- `assets/demo.mp4` (computador) e `assets/demo-m.mp4` (celular, em pé), com as capas `.jpg` — o vídeo de lançamento, sem som, na faixa dos posts. Saem de `mylifestyle-workspace/midia/video/mylifestyle-lancamento-*.mp4`, comprimidos para a web.
+- `index.html` (inglês) e `pt/index.html` (português) · `styles.css` · `app.js` — a landing do app nativo (dez/2026). Os dois HTML saem de `tools/landing.js` (`node tools/landing.js .`): mude o texto lá e rode de novo, para as duas línguas ficarem iguais. O conteúdo segue a página da loja (`mylifestyle-app/docs/lojas/PAGINA_DA_LOJA.md`): sem preço.
+- `assets/app/` — as telas, os widgets e os adesivos do beta 44, sempre em inglês, também na página em português (dono, 22/12/2026). Saem das telas cruas em `mylifestyle-workspace/midia/telas/2026-12-30/` com `scripts/landing-telas-44.py` (lá). `assets/og-en.png` e `og-pt.png` são a imagem de compartilhamento (`scripts/landing-og-44.py`, lá).
+- `assets/demo.mp4` (computador, 3:2) e `assets/demo-m.mp4` (celular, em pé), com as capas `.jpg` — o filme de lançamento, sem som e em laço, no topo da página. `demo-loja.mp4` e `demo-loja-m.mp4` são iguais, mas terminam em "Out now on the App Store": o `app.js` só os usa quando `appStoreUrl` estiver preenchido. Saem de `mylifestyle-workspace/scripts/lanca-loja.py`, comprimidos para a web.
 - `privacy/` — Termos e Privacidade (o texto do app, `mylifestyle-app/src/app/termos.tsx`, + a seção da lista de espera). É o link de política de privacidade da App Store.
 - `support/` — o link de suporte da App Store.
 - `book/` e `livro/` — páginas do ebook (vieram do PWA).
@@ -18,7 +18,7 @@ pública: só consegue inserir. Para ver a lista: Supabase → Table Editor → 
 
 ## No dia do lançamento
 
-1. Em `app.js`, preencher `CONFIG.appStoreUrl` (e `playStoreUrl`, se houver Android).
+1. Em `app.js`, preencher `CONFIG.appStoreUrl` e `CONFIG.appStoreProvider` (App Store Connect › Análise › Campanhas; sem ele a Apple não conta de onde a pessoa veio).
 2. Em `index.html`, descomentar o `<meta name="apple-itunes-app">` com o id do app.
 3. Trocar os botões "Download on the App Store" pelo selo oficial da Apple (Apple Marketing Tools).
 

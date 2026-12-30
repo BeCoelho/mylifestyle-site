@@ -1,11 +1,21 @@
 # MyLifestyle
 
-> Pick a ready-made guide, check off your day in a few taps and watch every area of your life grow. Coming soon to iPhone.
+> Work on every area of your life in one place. An iPhone app for health, focus, work, study, money and routine. Launching in January 2027, in the US and Brazil, in English and Brazilian Portuguese.
 
-MyLifestyle is a habit app with short, ready-made protocols for health, work, study, mind, social life and more. You check off daily tasks, keep a streak and see your progress over time.
+MyLifestyle is for people taking care of several areas of life at once. You check off your day in a few taps, in the app or right from a Home Screen widget, and see what it all adds up to.
+
+- Every area, one screen: today's tasks from every area in one list.
+- Widgets that check it off: mark a task on the Home Screen and watch your streak and your consistency light up.
+- Patterns that learn from you: which task sets up a good day, your best hours and the day that slips away.
+- Missed a day? Your total only goes up. Show up during the week and the weekend is free. A weekly shield covers a missed day, and a streak of 7 days or more can come back in 2.
+- Heavy day? Keep just a few tasks and let the rest go for today.
+- Start with 7 days: pick a ready-made protocol or build your own. Up to 4 at once, with daily and weekly tasks.
+
+Subscription, with a free trial on the yearly plan (7 days) and the weekly plan (3 days), or a one-time lifetime purchase.
 
 ## Pages
 
 - [Home](https://mylifestyle.pro/): What MyLifestyle is and how to join the launch list.
-- [Terms and privacy](https://mylifestyle.pro/privacy/): Terms of use and privacy policy (Portuguese).
+- [Home in Portuguese](https://mylifestyle.pro/pt/)
+- [Privacy](https://mylifestyle.pro/privacy/) and [Terms](https://mylifestyle.pro/terms/)
 - [Support](https://mylifestyle.pro/support/): How to get help, delete your account or export your data.

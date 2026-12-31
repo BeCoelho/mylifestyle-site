@@ -22,6 +22,10 @@ const CONFIG = {
 
 const isStore = Boolean(CONFIG.appStoreUrl);
 
+/* A página de download (/app e /pt/app) põe data-page="link_page" no <html>: usa este mesmo arquivo, e os eventos dela
+   saem com outro nome, para a conta de visitas da landing não mudar. */
+const PAGE = document.documentElement.dataset.page || "landing";
+
 /* As frases do formulário nas duas línguas da página (o <html lang> decide). */
 const PT = (document.documentElement.lang || "").toLowerCase().startsWith("pt");
 const MSG = PT ? {
@@ -217,6 +221,10 @@ function setupPointerEffects(root) {
 function storeUrl() {
   const ua = navigator.userAgent || "";
   if (/android/i.test(ua) && CONFIG.playStoreUrl) return CONFIG.playStoreUrl;
+  return appleUrl();
+}
+
+function appleUrl() {
   if (!CONFIG.appStoreProvider) return CONFIG.appStoreUrl;
   // Repassa a origem para a Apple: ct aceita até 30 caracteres; aqui só letras, números, ponto, hífen e sublinhado.
   const attr = attribution();
@@ -237,7 +245,7 @@ document.addEventListener("DOMContentLoaded", () => {
     document.querySelectorAll(".js-store").forEach((a) => {
       a.href = url;
       a.rel = "noopener";
-      a.addEventListener("click", () => track("landing_store_clicked", { store: url.includes("apple.com") ? "app_store" : "play", ...attribution() }));
+      a.addEventListener("click", () => track(PAGE + "_store_clicked", { store: url.includes("apple.com") ? "app_store" : "play", ...attribution() }));
     });
     document.querySelectorAll(".js-cta").forEach((a) => { a.href = url; });
   } else {
@@ -385,6 +393,8 @@ document.addEventListener("DOMContentLoaded", () => {
   if (finePointer && !reduceMotion) setupPointerEffects(root);
 
   // PostHog depois do resto, pra não disputar a primeira pintura.
-  const start = () => { loadPostHog(); track("landing_viewed", { mode: isStore ? "store" : "waitlist" }); };
-  if ("requestIdleCallback" in window) requestIdleCallback(start, { timeout: 2500 }); else setTimeout(start, 1200);
+  const start = () => { loadPostHog(); track(PAGE + "_viewed", { mode: isStore ? "store" : "waitlist" }); };
+  // Na página de download a pessoa toca no botão em menos de um segundo: conta logo.
+  if (PAGE === "link_page") start();
+  else if ("requestIdleCallback" in window) requestIdleCallback(start, { timeout: 2500 }); else setTimeout(start, 1200);
 });

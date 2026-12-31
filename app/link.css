@@ -1,0 +1,62 @@
+/* A página do link (/app e /pt/app): uma tela só no celular. Cores, fontes, botões e o campo de e-mail vêm do
+   styles.css (paleta .pal-black); aqui fica só o que é desta página. */
+.link-page { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; position: relative; }
+.link-page > header, .link-page > footer { width: 100%; position: relative; z-index: 1; }
+.link-page .lang { display: inline-flex; justify-content: center; min-width: 44px; margin-right: -9px; }
+
+.link-page .hero { flex: 1; width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px; padding-block: 24px; text-align: center; }
+.link-page .hero > :not(.hero-fx) { position: relative; z-index: 1; }
+.link-page .hero h1 { max-width: 12em; }
+.link-page .g1 { right: auto; left: 50%; top: 30%; margin-left: -360px; opacity: .7; }
+.link-page .hero .lead { font-size: 17px; margin: 0 auto 22px; }
+.nb { white-space: nowrap; }
+.get { display: flex; flex-direction: column; align-items: center; gap: 12px; width: 100%; }
+.get .waitlist { width: 100%; }
+.get .waitlist input:not([aria-invalid="true"]) { border-color: var(--dim); }
+.get [hidden] { display: none; }
+/* O selo do Google vem com sobra transparente dentro da imagem (a arte ocupa ~192 de 250 px): o recorte deixa os dois
+   selos com a mesma altura. */
+.play-badge { display: flex; align-items: center; height: 56px; overflow: hidden; }
+.play-badge img { flex: none; height: 73px; width: auto; max-width: none; }
+.android { color: var(--fg2); font-size: 15px; }
+.help-open { min-height: 44px; padding: 0 16px; border: 0; background: none; color: var(--fg); font: 600 16px/1.2 Inter, system-ui, sans-serif; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+
+.link-page footer { padding-block: 0 max(16px, env(safe-area-inset-bottom)); }
+.link-page footer nav a { font-family: inherit; text-transform: none; letter-spacing: 0; }
+.link-page .tm { margin-top: 0; font-size: 12px; text-wrap: balance; }
+
+/* A folha de ajuda: sobe de baixo no celular, fica no meio na tela larga. link.js põe .in para entrar e tira para sair. */
+.sheet { width: 100%; max-width: 480px; max-height: 92vh; margin: auto auto 0; padding: 0; border: 1px solid var(--line); border-bottom: 0; border-radius: 28px 28px 0 0; background: var(--card); color: var(--fg); overflow-y: auto; transform: translateY(100%); transition: transform .32s var(--out); }
+.sheet.in { transform: none; }
+.sheet::backdrop { background: rgba(0, 0, 0, .6); opacity: 0; transition: opacity .25s; }
+.sheet.in::backdrop { opacity: 1; }
+.sheet-in { padding: 20px 24px max(24px, env(safe-area-inset-bottom)); }
+.sheet-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.sheet h2 { color: var(--fg); font-size: 26px; }
+.sheet-close { flex: none; display: grid; place-items: center; width: 44px; height: 44px; margin-right: -10px; border: 0; background: none; color: var(--fg2); cursor: pointer; }
+.sheet-close svg { width: 24px; height: 24px; }
+.sheet-lead { color: var(--fg2); font-size: 16px; margin-top: 6px; }
+.steps { counter-reset: s; margin: 16px 0 22px; }
+.steps li { counter-increment: s; display: flex; align-items: center; gap: 14px; min-height: 56px; font-size: 17px; line-height: 1.35; }
+.steps li + li { border-top: 1px solid var(--line); }
+.steps li::before { content: counter(s); flex: none; width: 1em; font: 800 22px/1 var(--display); color: var(--kick); }
+.dots3 { flex: none; width: 24px; height: 24px; margin-left: auto; }
+.sheet .btn { width: 100%; }
+.copy-msg { min-height: 24px; margin-top: 12px; text-align: center; font-size: 15px; color: var(--fg2); }
+.copy-msg.ok { color: var(--kick); font-weight: 600; }
+.copy-link { width: 100%; min-height: 44px; margin-top: 8px; padding: 0 14px; border: 1px solid var(--dim); border-radius: 12px; background: var(--bg); color: var(--fg); font: 400 16px Inter, system-ui, sans-serif; }
+.copy-link[hidden] { display: none; }
+@media (min-width: 600px) { .sheet { margin: auto; border-bottom: 1px solid var(--line); border-radius: 28px; transform: translateY(40px); opacity: 0; transition: transform .32s var(--out), opacity .2s; } .sheet.in { opacity: 1; } }
+@media (max-width: 599px) { .get .waitlist .btn { flex-basis: 100%; } }
+@media (prefers-reduced-motion: reduce) { .sheet, .sheet::backdrop { transition: none; } }
+/* Dentro do Instagram sobra menos altura: aperta os espaços para continuar cabendo numa tela. */
+@media (max-height: 720px) and (max-width: 599px) {
+  .link-page .hero { gap: 20px; padding-block: 8px 12px; }
+  .link-page .hero h1 { font-size: 36px; }
+  .link-page .hero .lead { font-size: 16px; margin-bottom: 16px; }
+}
+@media (max-height: 600px) and (max-width: 599px) {
+  .link-page .nav-in { min-height: 52px; }
+  .link-page .hero { padding-block: 0 4px; }
+  .link-page .hero h1 { font-size: 32px; }
+}

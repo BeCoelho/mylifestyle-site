@@ -156,8 +156,9 @@
       host ? L(`Depois você volta para ${host}. Se não foi você que pediu, não permita.`, `You will go back to ${host}. If you did not ask for this, do not allow it.`) : L('Se não foi você que pediu, não permita.', 'If you did not ask for this, do not allow it.'),
       el('fieldset', {}, el('legend', { textContent: L('O que ela pode fazer', 'What it can do') }), ...modePicker(mode, 'mode', (v) => { mode = v; })),
       el('p', { className: 'sees', textContent: L(
-        'Ela vê seus protocolos, tarefas e marcações, e recebe o e-mail da sua conta. Não vê fotos, idade, peso nem pagamento. Não marca tarefas por você e não apaga seu histórico.',
-        'It sees your protocols, tasks and check-ins, and receives your account email. It does not see photos, age, weight or billing. It cannot check tasks off for you or delete your history.') }),
+        'Ela vê seus protocolos, tarefas e marcações, e recebe os dados da sua conta: e-mail e, se tiver, nome e foto de perfil. Não vê suas outras fotos, idade, peso nem pagamento. Não marca tarefas por você e não apaga seu histórico.',
+        'It sees your protocols, tasks and check-ins, and receives your account details: email and, if you have them, name and profile picture. It does not see your other photos, age, weight or billing. It cannot check tasks off for you or delete your history.') }),
+      el('p', { className: 'sees' }, el('a', { href: L('/privacidade/', '/privacy/'), target: '_blank', rel: 'noopener', textContent: L('Política de Privacidade', 'Privacy Policy') })),
       el('div', { className: 'actions' },
         button(L('Permitir', 'Allow'), 'main', async () => {
           const isNew = await saveConnection(client, mode);

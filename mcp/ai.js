@@ -98,11 +98,31 @@
 
   // ── Chegar sem pedido nenhum (mylifestyle.pro/mcp) ──────────────────────────
   const address = `${config.url}/functions/v1/mcp`;
+  /** Alguns navegadores (o de dentro de outro app, por exemplo) recusam `navigator.clipboard`: aí vale a cópia antiga. */
+  async function copy(node) {
+    try {
+      await navigator.clipboard.writeText(node.textContent);
+      return true;
+    } catch {
+      const selection = getSelection();
+      selection.selectAllChildren(node);
+      let done = false;
+      try { done = document.execCommand('copy'); } catch { /* fica selecionado para copiar à mão */ }
+      if (done) selection.removeAllRanges();
+      return done;
+    }
+  }
   const addressCard = () => {
-    const copied = el('p', { hidden: true, textContent: L('Copiado', 'Copied') });
-    copied.setAttribute('role', 'status');
-    return el('div', { className: 'card' }, el('p', { className: 'address', textContent: address }),
-      button(L('Copiar', 'Copy'), 'main', async () => { await navigator.clipboard.writeText(address); copied.hidden = false; }), copied);
+    const text = el('p', { className: 'address', textContent: address });
+    const status = el('p', { hidden: true });
+    status.setAttribute('role', 'status');
+    return el('div', { className: 'card' }, text,
+      button(L('Copiar', 'Copy'), 'main', async () => {
+        status.textContent = (await copy(text))
+          ? L('Copiado', 'Copied')
+          : L('Este navegador não deixa copiar pelo botão. O endereço já está selecionado: copie por ele.', 'This browser blocks the copy button. The address is already selected: copy it from there.');
+        status.hidden = false;
+      }), status);
   };
   function welcome() {
     const steps = [
